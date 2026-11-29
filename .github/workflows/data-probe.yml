@@ -1,11 +1,10 @@
-# Temporary: the dev sandbox cannot reach sports data hosts, so this runs tmp-probe/probe.mjs
-# from GitHub Actions on the feature branch and commits its output back for inspection.
-# Remove together with tmp-probe/ once the data-source research is done.
+# Temporary: runs the new ESPN fetch on the feature branch from GitHub Actions (the dev sandbox
+# cannot reach ESPN) and commits the data back to the branch for review. Remove before merging.
 name: Data probe
 on:
   push:
     branches: [claude/confident-babbage-j34g83]
-    paths: ["tmp-probe/*.mjs", ".github/workflows/data-probe.yml"]
+    paths: ["tmp-probe/run.txt"]
 
 permissions:
   contents: write
@@ -17,19 +16,23 @@ concurrency:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
         with: { ref: claude/confident-babbage-j34g83 }
       - uses: actions/setup-node@v7
-        with: { node-version: 22 }
-      - run: node tmp-probe/probe.mjs || echo "::warning::probe exited non-zero"
-        env:
-          CFBD_API_KEY: ${{ secrets.CFBD_API_KEY }}
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: |
+          set -o pipefail
+          mkdir -p tmp-probe/out
+          (time npm run fetch -- 2026) 2>&1 | tee tmp-probe/out/fetch.log
+          npm run compute 2>&1 | tee -a tmp-probe/out/fetch.log
+          npm run verify 2>&1 | tee -a tmp-probe/out/fetch.log
       - name: Commit output
         if: always()
         run: |
-          git add tmp-probe/out
+          git add tmp-probe/out data
           git diff --cached --quiet && exit 0
           git config user.name "rank-bot"
           git config user.email "rank-bot@users.noreply.github.com"
