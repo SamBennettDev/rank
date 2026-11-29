@@ -108,6 +108,31 @@ export interface SnapshotSpec {
   includePostseason: boolean;
   /** Calendar cutoff, limited to the latest known score-availability time. */
   asOf?: string;
+  /**
+   * The snapshot's own games (its regular-season week, or its postseason calendar week) and
+   * whether they are all in. A game with no result three days after kickoff, when later results
+   * exist, is counted as not played (cancelled or postponed) rather than pending.
+   */
+  status?: WeekStatus;
+}
+
+export interface WeekStatus {
+  /** True when every game of the week has a result (or was not played). */
+  final: boolean;
+  games: number;
+  completed: number;
+  notPlayed: number;
+  /** Games still waiting for a result, by kickoff. */
+  pending: PendingGame[];
+}
+
+export interface PendingGame {
+  id: number;
+  startDate: string;
+  homeId: number;
+  homeTeam: string;
+  awayId: number;
+  awayTeam: string;
 }
 
 export interface GameCounts {
@@ -224,7 +249,8 @@ export interface SeasonIndexEntry {
   label: string;
   demo: boolean;
   league?: "nfl";
-  snapshots: { id: string; label: string }[];
+  /** `final` is false while the snapshot's week still has games without a result. */
+  snapshots: { id: string; label: string; final?: boolean }[];
   /** True when rankings/<season>/players.json and teams/<id>.json are published. */
   players?: boolean;
 }

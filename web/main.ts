@@ -5,7 +5,6 @@ import {
   type View,
   href,
   makeCtx,
-  dataThrough,
   postseasonName,
   seasonLabel,
 } from "./ctx";
@@ -18,6 +17,7 @@ import { matchupsView } from "./views/matchups";
 import { playersView } from "./views/players";
 import { playerView } from "./views/player";
 import { applyLeaderTheme } from "./theme";
+import { weekStatusChip } from "./views/week-status";
 import { useLogos } from "./team";
 import type { SeasonIndexEntry } from "../src/engine/types";
 
@@ -159,7 +159,11 @@ function renderChrome(ctx: Ctx, view: View, teamId?: number, extra?: string) {
     ...[...ctx.entry.snapshots]
       .reverse()
       .map((x) =>
-        h("option", { value: x.id, selected: x.id === ctx.snapId }, x.label),
+        h(
+          "option",
+          { value: x.id, selected: x.id === ctx.snapId },
+          x.final === false ? `${x.label} (in progress)` : x.label,
+        ),
       ),
   );
   // The native select sits invisibly over a styled face, so narrow screens can show "Wk 4".
@@ -181,16 +185,9 @@ function renderChrome(ctx: Ctx, view: View, teamId?: number, extra?: string) {
     ),
     weekSel,
   );
-  const through = dataThrough(ctx);
   picker.replaceChildren(
     ...(leagueSwitch ? [leagueSwitch] : []),
-    through
-      ? h(
-          "span",
-          { class: "through", title: `Results counted through the latest game on ${through.long}` },
-          `Thru ${through.short}`,
-        )
-      : "",
+    weekStatusChip(ctx),
     sameLeague.length > 1
       ? h("div", { class: "sel season" }, seasonSel)
       : h("span", { class: "season-tag" }, seasonLabel(ctx.entry)),

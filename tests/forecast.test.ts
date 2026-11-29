@@ -5,7 +5,7 @@ import { evaluateSeason, forecastMetrics } from "../src/engine/evaluation";
 import { predictMatchup, rateTeams } from "../src/engine/model";
 import { winProbability } from "../src/engine/probability";
 import { fitMatchup, makeMatchupContext } from "../src/engine/matchup";
-import { buildEdges, listSnapshots } from "../src/engine/graph";
+import { buildEdges, listSnapshots, weekStatus } from "../src/engine/graph";
 import type { Game, SeasonConfig, Team } from "../src/engine/types";
 const config: SeasonConfig = { label: "Test", demo: true, ...DEFAULT_SETTINGS };
 const teams: Team[] = [0, 1, 2].map((i) => ({
@@ -169,5 +169,23 @@ describe("probabilities and uncertainty", () => {
     expect(metrics.brier).toBeCloseTo(0.04);
     expect(metrics.logLoss).toBeCloseTo(-Math.log(0.8));
     expect(metrics.calibration.reduce((s, b) => s + b.n, 0)).toBe(2);
+  });
+});
+
+describe("week status", () => {
+  const g = (id: number, start: string, completed: boolean): Game => ({
+    id, season: "t", week: 13, seasonType: "regular", startDate: start, neutralSite: false, completed,
+    homeId: 1, homeTeam: "A", homePoints: completed ? 21 : null, awayId: 2, awayTeam: "B", awayPoints: completed ? 14 : null,
+  });
+  const latest = Date.parse("2026-11-29T06:00:00Z");
+  it("is final only when every game of the week has a result", () => {
+    expect(weekStatus([g(1, "2026-11-28T17:00:00Z", true)], latest)).toEqual({ final: true, games: 1, completed: 1, notPlayed: 0, pending: [] });
+    const s = weekStatus([g(1, "2026-11-28T17:00:00Z", true), g(3, "2026-11-29T03:00:00Z", false), g(2, "2026-11-29T02:00:00Z", false)], latest);
+    expect(s.final).toBe(false);
+    expect(s.pending.map((p) => p.id)).toEqual([2, 3]);
+  });
+  it("counts a game with no result days after kickoff as not played", () => {
+    const s = weekStatus([g(1, "2026-11-28T17:00:00Z", true), g(2, "2026-11-21T17:00:00Z", false)], latest);
+    expect(s).toMatchObject({ final: true, notPlayed: 1, pending: [] });
   });
 });

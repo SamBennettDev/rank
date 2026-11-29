@@ -1,6 +1,7 @@
 import { type Ctx, fmtScore, rankLabel, record, teamHref } from "../ctx";
 import type { RankedTeam } from "../../src/engine/types";
 import { h } from "../dom";
+import { weekStatusNote } from "./week-status";
 import { searchIcon } from "../icons";
 import { logo, shortConf } from "../team";
 import { provisionalFlag } from "../visuals";
@@ -230,6 +231,7 @@ export function listView(ctx: Ctx, _onCleanup: (fn: () => void) => void) {
   };
 
   root.append(
+    weekStatusNote(ctx),
     h(
       "div",
       { class: "home-tools" },

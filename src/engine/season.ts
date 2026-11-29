@@ -17,7 +17,7 @@ import { RESUME_BENCHMARKS, rankByQuality } from "./springs";
 import { makeMatchupContext } from "./matchup";
 
 /** Bump when anything that changes output bytes changes (formatting, rounding, fields). */
-export const ENGINE_VERSION = "rank-engine-11";
+export const ENGINE_VERSION = "rank-engine-12";
 
 export interface SeasonFiles {
   season: string;
@@ -367,7 +367,7 @@ export async function computeSeason(
       label: config.label,
       demo: config.demo,
       ...(config.league ? { league: config.league } : {}),
-      snapshots: snapshots.map((s) => ({ id: s.id, label: s.label })),
+      snapshots: snapshots.map((s) => ({ id: s.id, label: s.label, final: s.status?.final ?? true })),
     },
   };
 }

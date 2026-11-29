@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "season": "2026",
-  "snapshot": {"id":"week-03","label":"Week 3","throughWeek":3,"includePostseason":true,"asOf":"2026-09-21T12:00:00.000Z"},
+  "snapshot": {"id":"week-03","label":"Week 3","throughWeek":3,"includePostseason":true,"asOf":"2026-09-21T12:00:00.000Z","status":{"final":true,"games":128,"completed":128,"notPlayed":0,"pending":[]}},
   "manifest": {
-    "engine": "rank-engine-11",
+    "engine": "rank-engine-12",
     "algorithmVersion": "quality-springs-2-sor",
     "springs": {
       "strengthShrink": 0.25,

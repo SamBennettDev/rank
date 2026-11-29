@@ -1,4 +1,4 @@
-import type { Edge, Game, GameCounts, SnapshotSpec } from "./types";
+import type { Edge, Game, GameCounts, SnapshotSpec, WeekStatus } from "./types";
 import { calendarWeekEnd, kickoff, RESULT_LAG_MS } from "./chronology";
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
@@ -59,7 +59,46 @@ export function listSnapshots(games: readonly Game[]): SnapshotSpec[] {
   const current = specs.at(-1);
   if (current && Date.parse(current.asOf!) < latest)
     current.asOf = new Date(latest).toISOString();
+  // Each snapshot's own games: its regular-season week, or its postseason calendar week.
+  for (const spec of specs) {
+    const own = spec.id.startsWith("week-")
+      ? games.filter((g) => g.seasonType === "regular" && g.week === spec.throughWeek)
+      : games.filter(
+          (g) =>
+            g.seasonType === "postseason" &&
+            calendarWeekEnd(startTime(g)) === calendarWeekEnd(Date.parse(spec.asOf!) - 1),
+        );
+    spec.status = weekStatus(own, latest);
+  }
   return specs;
+}
+
+/** Kickoff time, NaN when the date is missing (such games stay pending). */
+const startTime = (g: Game) => Date.parse(g.startDate);
+
+/** No result three days after kickoff, while later results exist: cancelled or postponed. */
+const NOT_PLAYED_MS = 3 * 24 * 60 * 60 * 1000;
+
+export function weekStatus(own: readonly Game[], latestResult: number): WeekStatus {
+  const done = (g: Game) => g.completed && g.homePoints !== null && g.awayPoints !== null;
+  const open = own.filter((g) => !done(g));
+  const pending = open.filter((g) => !(startTime(g) + NOT_PLAYED_MS < latestResult));
+  return {
+    final: pending.length === 0,
+    games: own.length,
+    completed: own.length - open.length,
+    notPlayed: open.length - pending.length,
+    pending: pending
+      .sort((a, b) => (startTime(a) || Infinity) - (startTime(b) || Infinity) || a.id - b.id)
+      .map((g) => ({
+        id: g.id,
+        startDate: g.startDate,
+        homeId: g.homeId,
+        homeTeam: g.homeTeam,
+        awayId: g.awayId,
+        awayTeam: g.awayTeam,
+      })),
+  };
 }
 
 function inWindow(g: Game, snap: SnapshotSpec): boolean {
