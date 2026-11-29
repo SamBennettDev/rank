@@ -65,12 +65,12 @@ The official ranking is résumé. Quality picks more next-week winners and has l
 
 ## Data
 
-College data comes from sportsdataverse's ESPN-based release files, public parquet files published on GitHub and refreshed about daily (`scripts/fetch-espn.ts`, `scripts/espn-players.ts`). No key is needed. Ids are ESPN's for teams, games and players.
+College data comes from ESPN's public JSON APIs, with sportsdataverse's ESPN-based release files (public parquet files on GitHub, refreshed about daily) as the schedule and the fallback (`scripts/fetch-espn.ts`, `scripts/espn-api.ts`, `scripts/espn-players.ts`). No key is needed. Ids are ESPN's for teams, games and players.
 
 - **teams.csv**: FBS and FCS programs from `espn_cfb_teams` (all-star and placeholder entries left out): school, abbreviation, conference (CFBD's naming), colour.
-- **games.csv**: every game with an FBS or FCS team from `cfb_schedules`: week, season type, kickoff, neutral site, score.
-- **plays.csv, players.csv**: from the `cfbfastR_cfb_pbp` play-by-play (about 99% of this season's FBS and FCS games) with our expected-points model (below). Defensive box scores (`espn_cfb_player_box`) cover games with an FBS team.
-- **roster.csv**: `espn_cfb_rosters` (every FBS team and most FCS teams); a player missing there keeps the name and position his plays carry.
+- **games.csv**: every game with an FBS or FCS team. The schedule (week, season type, kickoff, neutral site) comes from `cfb_schedules`; results come from ESPN's scoreboard, so a final is in within the hour. Games ESPN lists that the schedule file lacks yet (championship weeks, playoff rounds) are added. If ESPN cannot be reached, results come from `cfb_schedules`; a result already published is never taken back.
+- **plays.csv, players.csv**: ESPN's play-by-play for each finished game (down, distance, yards to the end zone, play type, and every player in the play with his role), with our expected-points model (below), and ESPN's box score for tackles, solo tackles, tackles for loss and QB hurries in every FBS and FCS game. A game is fetched once it is final and again for 36 hours, while ESPN corrects stats. If ESPN cannot give a game's plays, `cfbfastR_cfb_pbp` (and `espn_cfb_player_box`) fill in and ESPN is tried again on the next run; **sources.csv** records which source each game's plays came from.
+- **roster.csv**: `espn_cfb_rosters` (every FBS team and most FCS teams); a player missing there gets the name and jersey of the box score and the position his plays carry.
 
 The NCAA stats mirror (`ncaa_mfb_*`, a stats.ncaa.org scrape) is used only for its 2014–2025 history, to fit the expected-points model. `research/DATA.md` compares the sources.
 

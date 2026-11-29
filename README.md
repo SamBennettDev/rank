@@ -16,7 +16,7 @@ No home field or head-to-head rules.
 - **Every team starts at zero.** No preseason, polls, recruiting or conference bonus. FBS and FCS share one graph, and results against lower-division teams count.
 - **Explainable game by game.** Each team page walks through its rank in four steps with its own numbers: every game's spring, the solve, quality, and résumé.
 - **Players on one scale.** Position boards (QB, RB, WR, TE, K, DL, LB, DB) rate every FBS and FCS player against what an average player does against the same opponents, using our own expected-points model. Each player page shows the calculation step by step.
-- **Free public data.** College scores, play-by-play, box scores and rosters come from sportsdataverse's ESPN-based release files, published on GitHub. No API key.
+- **Free public data.** College scores, play-by-play and box scores come from ESPN's public APIs, with sportsdataverse's ESPN-based release files on GitHub for the schedule, rosters and as the fallback. No API key.
 - **Measured.** On 2014–2019, where the settings were chosen, the weekly résumé rankings pick 68.1% of next week's winners and the final ranking has the winner above the loser in 83.3% of games between teams of the same division (67.4% and 81.8% on 2021–2026). Quality, one board for both divisions, picks 71.7% of next week's winners with 81.5% season-end agreement over all games (70.0% and 80.4%). `research/springs.py` reproduces both; `research/QUALITY.md` and `research/resume.py` compare the alternatives.
 - **Reproduce every number.** The Node scripts and the browser share one engine; Recompute on the method page rebuilds every published file byte for byte.
 
@@ -59,7 +59,7 @@ Each ranking file lists ranked FBS/FCS teams in `teams` with their `height` (qua
 
 ## Update results
 
-College data comes from sportsdataverse's ESPN-based release files (`cfb_schedules`, `cfbfastR_cfb_pbp`, `espn_cfb_rosters`, `espn_cfb_teams`, `espn_cfb_player_box`), no key. They refresh about daily, so a Saturday's games usually arrive Saturday night or Sunday.
+College results and play-by-play come from ESPN's public APIs (scoreboard, play feed, box score), so a final usually reaches the site within the hour. sportsdataverse's ESPN-based release files (`cfb_schedules`, `espn_cfb_teams`, `espn_cfb_rosters`) give the schedule, teams and bios, and `cfbfastR_cfb_pbp` and `espn_cfb_player_box` fill in for any game ESPN cannot give. No key.
 
 ```sh
 npm run fetch -- 2026     # teams, games, plays, players and roster
