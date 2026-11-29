@@ -1,0 +1,67 @@
+probe start 2026-11-29T04:34:26.562Z
+
+== ESPN ==
+  site.api scoreboard FBS (browser UA): HTTP 200 in 125 ms, 841708 bytes
+  site.api scoreboard FCS (browser UA): HTTP 200 in 29 ms, 142150 bytes
+  site.web.api scoreboard (browser UA): HTTP 200 in 52 ms, 841708 bytes
+  site.api summary (browser UA): HTTP 200 in 33 ms, 528169 bytes
+  site.web.api summary (browser UA): HTTP 200 in 14 ms, 528169 bytes
+  cdn.espn.com scoreboard (browser UA): HTTP 202 in 315 ms, 0 bytes
+  cdn.espn.com scoreboard (plain UA): HTTP 200 in 244 ms, 582122 bytes
+  cdn.espn.com playbyplay (browser UA): HTTP 202 in 131 ms, 0 bytes
+  cdn.espn.com playbyplay (plain UA): HTTP 200 in 100 ms, 566323 bytes
+  core.api event (browser UA): HTTP 200 in 133 ms, 14209 bytes
+  core.api plays (browser UA): HTTP 200 in 137 ms, 877649 bytes
+  core.api week events (browser UA): HTTP 200 in 13 ms, 1362 bytes
+  now.core.api (browser UA): HTTP 200 in 278 ms, 19239 bytes
+  www.espn.com game page (browser UA): HTTP 202 in 75 ms, 0 bytes
+  www.espn.com game page (plain UA): HTTP 202 in 5 ms, 0 bytes
+
+== ncaa.com (sdataprod GraphQL) ==
+  scoreboard fbs week 13: HTTP 200 in 75 ms, 65551 bytes, 69 contests
+  scoreboard fcs week 13: HTTP 200 in 81 ms, 11391 bytes, 10 contests
+  ncaa: 2/12 missing games mentioned (context in ncaa_hits.txt)
+  Alabama-Auburn contest 6640744: {"__typename":"Contest","championshipId":null,"bracketId":null,"contestId":6640744,"url":"/game/6640744","gameState":"F","statusCodeDisplay":"final","currentPeriod":"FINAL","contestClock":"","finalMessage":"FINAL","startTimeEpoch":1795912200,"startTime":"19:30","startDate":"11/28/2026","hasStartTime":true,"broadcasterId":null,"broadcasterName":null,"roundNumber":null,"roundDescription":"","sportUrl":"football","stage":1,"tba":false,"isChampionship":false,"championshipGame":null,"teams":[{"__typename":"ContestTeam","isHome":true,"seoname":"alabama","nameShort":"Alabama","name6Char":"ALA","name8
+  play-by-play: HTTP 200 in 216 ms, 51828 bytes, 177 play groups
+  box score: HTTP 200 in 257 ms, 44763 bytes
+  legacy casablanca scoreboard: HTTP 404 in 586 ms, 349 bytes
+  henrygd ncaa-api (public instance) FBS: HTTP 200 in 86 ms, 51330 bytes
+  henrygd: 3/12 missing games mentioned (context in henrygd_hits.txt)
+
+== CollegeFootballData (repository key) ==
+  /info: HTTP 200 in 51 ms, 283 bytes {"patronLevel":0,"tierName":"Free","monthlyLimit":1000,"remainingCalls":629,"usedCalls":371,"resetAt":"2026-12-01T00:00:00.000Z","sharedPool":true,"products":["cfb","cbb"],"features":{"adjustedMetrics":false,"weather":false,"scoreboard":false,"livePlayByPlay":false,"graphQl":false}}
+  /games week 13 fbs: HTTP 200 in 72 ms, 53787 bytes, 69 games, 63 completed
+  /games week 13 fcs: HTTP 200 in 56 ms, 7979 bytes, 10 games, 9 completed
+    Auburn @ Alabama: final 30-23
+    Oklahoma @ Missouri: final 34-31
+    Tennessee @ Vanderbilt: final 26-12
+    Kansas @ Oklahoma State: final 47-49
+    Pittsburgh @ California: final 17-41
+    Purdue @ Indiana: final 14-41
+    Washington @ Oregon: final 33-27
+    Michigan State @ Rutgers: final 25-21
+    Boise State @ Colorado State: final 49-28
+    San Diego State @ Washington State: final 14-20
+    Illinois State @ Austin Peay: final 30-37
+    Incarnate Word @ Montana: not final undefined-undefined
+  /scoreboard fbs: HTTP 401 in 25 ms, 94 bytes
+  /plays Alabama week 13: HTTP 200 in 179 ms, 120338 bytes, 193 plays
+  /plays/stats Alabama-Auburn: HTTP 200 in 126 ms, 78902 bytes, 225 rows
+  /info after: {"patronLevel":0,"tierName":"Free","monthlyLimit":1000,"remainingCalls":625,"usedCalls":375,"resetAt":"2026-12-01T00:00:00.000Z","sharedPool":true,"products":["cfb","cbb"],"features":{"adjustedMetrics":false,"weather":false,"scoreboard":false,"livePlayByPlay":false,"graphQl":false}}
+
+== Others ==
+  yahoo: HTTP 404 in 109 ms, 340 bytes
+  fox: HTTP 200 in 66 ms, 51115 bytes
+  fox: 6/12 missing games mentioned (context in fox_hits.txt)
+  cbs: HTTP 200 in 99 ms, 4738069 bytes
+  cbs: 5/12 missing games mentioned (context in cbs_hits.txt)
+  massey: HTTP 403 in 90 ms, 5990 bytes
+  sportsref: HTTP 403 in 52 ms, 5897 bytes
+  thesportsdb: HTTP 403 in 64 ms, 153 bytes
+
+== sportsdataverse (current source) ==
+  cfb_schedules/cfb_schedules_2026.parquet: HTTP 200, last-modified Sun, 29 Nov 2026 00:38:17 GMT
+  cfbfastR_cfb_pbp/play_by_play_2026.parquet: HTTP 200, last-modified Sun, 29 Nov 2026 01:55:29 GMT
+  espn_cfb_schedules/espn_cfb_schedules_2026.parquet: HTTP 404, last-modified null
+
+probe done 2026-11-29T04:34:34.602Z
