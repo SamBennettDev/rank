@@ -66,3 +66,32 @@ ratings use only play-by-play credits, which every game has.
    (`/games`). About 4 calls a refresh, 2–3 refreshes a day: well under 1,000 a month.
 3. **ncaa.com as an emergency fallback for scores only.**
 4. **Keep the stats.ncaa mirror's history** for fitting the expected-points model (2014–2025, fixed).
+
+## Round 3: live scores and play-by-play (November 29, 2026)
+
+Saturday's late games (twelve kickoffs from 4 pm ET on, including Alabama–Auburn and
+Oregon–Washington) were still unplayed in `cfb_schedules`, which was last rebuilt at 00:38 UTC,
+eight minutes after the evening kickoffs. Probe run from GitHub Actions at 04:34 UTC, about half
+an hour after those games ended:
+
+| Source | From Actions | The 12 late games | Play-by-play | Notes |
+|---|---|---|---|---|
+| **ESPN site API** (`site.api.espn.com/apis/site/v2/.../scoreboard`, `summary`) | ✓ with a browser User-Agent | all final (FCS game in Montana shown live, in progress) | `summary` has drives, plays, box score | Same ESPN game, team and athlete ids the site already uses. FBS (`groups=80`) and FCS (`groups=81`). The November 22 probe's 403s came with the custom `User-Agent: rank-data-fetch`. |
+| **ESPN core API** (`sports.core.api.espn.com/v2/.../events/{id}/competitions/{id}/plays?limit=400`) | ✓ | — | **structured**: down, distance, yards to end zone at start and end, play type, offense/defense team, participants with athlete ids and roles (passer, rusher, receiver, tackler, assistedBy, sackedBy, passDefender, kicker, punter, returner, scorer, penalized) | One request a game (193 plays for Alabama–Auburn). This is the feed cfbfastR is built from, without the day's delay. |
+| ESPN `cdn.espn.com/core/...?xhr=1` | ✓ with a plain User-Agent (202 empty with a browser one) | same as above | same as `summary` | Second ESPN host if `site.api` blocks again. |
+| CFBD API (repository key) | ✓ | 11 of 12 final (the Montana game was still on) | `/plays` (down, distance, yard line, text) + `/plays/stats` (ESPN athlete ids) | Free tier 1,000 calls a month shared with CBB (625 left); `/scoreboard` and live plays need a paid tier. Good as a fallback for scores. |
+| ncaa.com (`sdataprod.ncaa.com` persisted queries) | ✓ | Alabama–Auburn final | text only (177 play groups) | Own contest ids (Alabama–Auburn is 6640744), no player ids. |
+| Fox Sports `bifrost`, CBS scoreboard page | ✓ | partial (6 and 5 of 12 named) | — | Unofficial; would need name matching. |
+| Yahoo, Massey, Sports Reference, TheSportsDB | ✗ 403/404 | — | — | — |
+
+### Recommendation
+
+- **Scores and schedule: ESPN's scoreboard API**, one request each for FBS and FCS per week (or per
+  date), every hour. Scores are final within minutes and the ids need no mapping. Keep
+  `cfb_schedules` as the fallback if ESPN starts refusing again, and CFBD `/games` (2 calls) as a
+  second fallback.
+- **Play-by-play: ESPN's core API plays**, one request per finished game, fetched once after the
+  game ends (about 80 requests on a full Saturday) and cached in `plays.csv` like today. Keep
+  `cfbfastR_cfb_pbp` as the fallback and for history.
+- Send a normal browser User-Agent, pause between requests, and retry with backoff; the API is
+  undocumented and can change, so the hourly job should keep the last good data when it fails.
