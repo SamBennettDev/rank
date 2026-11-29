@@ -678,7 +678,7 @@ id,season,week,season_type,start_date,neutral_site,completed,home_id,home_team,h
 401864545,2026,12,regular,2026-11-21T01:00:00.000Z,false,true,2005,Air Force,52,2638,UTEP,3
 401864546,2026,13,regular,2026-11-27T21:30:00.000Z,false,true,167,New Mexico,42,2005,Air Force,19
 401864547,2026,13,regular,2026-11-29T04:00:00.000Z,false,false,62,Hawai'i,,16,Sacramento State,
-401864548,2026,13,regular,2026-11-29T02:00:00.000Z,false,false,2439,UNLV,,2440,Nevada,
+401864548,2026,13,regular,2026-11-29T02:00:00.000Z,false,true,2439,UNLV,34,2440,Nevada,14
 401864549,2026,13,regular,2026-11-27T20:30:00.000Z,false,true,23,San José State,31,2449,North Dakota State,38
 401864550,2026,13,regular,2026-11-28T20:30:00.000Z,false,true,2459,Northern Illinois,31,2638,UTEP,24
 401864570,2026,1,regular,2026-08-29T23:00:00.000Z,false,true,52,Florida State,34,166,New Mexico State,17
@@ -1628,7 +1628,7 @@ id,season,week,season_type,start_date,neutral_site,completed,home_id,home_team,h
 401934099,2026,13,regular,2026-11-28T20:00:00.000Z,false,true,2692,Weber State,48,2710,Western Illinois,10
 401934100,2026,13,regular,2026-11-28T19:00:00.000Z,false,true,2635,Tennessee Tech,31,2168,Dayton,13
 401934101,2026,13,regular,2026-11-28T21:00:00.000Z,false,true,2464,Northern Arizona,49,2341,Long Island University,16
-401934102,2026,13,regular,2026-11-29T01:00:00.000Z,false,false,149,Montana,,2916,Incarnate Word,
+401934102,2026,13,regular,2026-11-29T01:00:00.000Z,false,true,149,Montana,48,2916,Incarnate Word,32
 401934103,2026,14,regular,2026-12-06T03:00:00.000Z,false,false,233,South Dakota,,2464,Northern Arizona,
 401934104,2026,14,regular,2026-12-05T17:00:00.000Z,false,false,2382,Mercer,,155,North Dakota,
 401934105,2026,14,regular,2026-12-05T20:00:00.000Z,false,false,147,Montana State,,108,Harvard,
