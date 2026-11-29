@@ -86,6 +86,9 @@ an hour after those games ended:
 
 ### Recommendation
 
+**Adopted (November 29, 2026)** in `scripts/espn-api.ts`: on the first run from Actions, 1,611 of
+1,612 played games came from ESPN (one fell back to cfbfastR) and all twelve late games were final.
+
 - **Scores and schedule: ESPN's scoreboard API**, one request each for FBS and FCS per week (or per
   date), every hour. Scores are final within minutes and the ids need no mapping. Keep
   `cfb_schedules` as the fallback if ESPN starts refusing again, and CFBD `/games` (2 calls) as a
