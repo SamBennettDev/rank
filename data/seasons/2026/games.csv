@@ -215,8 +215,8 @@ id,season,week,season_type,start_date,neutral_site,completed,home_id,home_team,h
 401856870,2026,12,regular,2026-11-22T03:15:00.000Z,false,true,9,Arizona State,27,197,Oklahoma State,30
 401856871,2026,12,regular,2026-11-21T20:30:00.000Z,false,true,239,Baylor,10,2641,Texas Tech,20
 401856872,2026,12,regular,2026-11-22T02:00:00.000Z,false,true,2628,TCU,17,254,Utah,38
-401856873,2026,13,regular,2026-11-29T02:00:00.000Z,false,false,12,Arizona,,9,Arizona State,
-401856874,2026,13,regular,2026-11-29T02:30:00.000Z,false,false,248,Houston,,239,Baylor,
+401856873,2026,13,regular,2026-11-29T02:00:00.000Z,false,true,12,Arizona,42,9,Arizona State,21
+401856874,2026,13,regular,2026-11-29T02:30:00.000Z,false,true,248,Houston,30,239,Baylor,27
 401856875,2026,13,regular,2026-11-28T19:00:00.000Z,false,true,38,Colorado,47,2116,UCF,28
 401856876,2026,13,regular,2026-11-28T20:30:00.000Z,false,true,252,BYU,42,2132,Cincinnati,10
 401856877,2026,13,regular,2026-11-28T23:15:00.000Z,false,true,197,Oklahoma State,49,2305,Kansas,47
@@ -521,8 +521,8 @@ id,season,week,season_type,start_date,neutral_site,completed,home_id,home_team,h
 401860924,2026,9,regular,2026-11-01T03:00:00.000Z,false,true,278,Fresno State,38,204,Oregon State,22
 401860925,2026,12,regular,2026-11-22T02:30:00.000Z,false,true,68,Boise State,20,21,San Diego State,22
 401860926,2026,13,regular,2026-11-28T23:00:00.000Z,false,true,36,Colorado State,28,68,Boise State,49
-401860927,2026,13,regular,2026-11-29T03:00:00.000Z,false,false,278,Fresno State,,204,Oregon State,
-401860928,2026,13,regular,2026-11-29T02:30:00.000Z,false,false,328,Utah State,,326,Texas State,
+401860927,2026,13,regular,2026-11-29T03:00:00.000Z,false,true,278,Fresno State,10,204,Oregon State,38
+401860928,2026,13,regular,2026-11-29T02:30:00.000Z,false,true,328,Utah State,37,326,Texas State,31
 401860929,2026,13,regular,2026-11-28T23:30:00.000Z,false,true,265,Washington State,20,21,San Diego State,14
 401861962,2026,1,regular,2026-09-05T16:00:00.000Z,false,true,41,UConn,56,322,Lafayette,7
 401861963,2026,3,regular,2026-09-19T23:00:00.000Z,false,true,2572,Southern Miss,20,41,UConn,48
@@ -1632,6 +1632,7 @@ id,season,week,season_type,start_date,neutral_site,completed,home_id,home_team,h
 401934103,2026,14,regular,2026-12-06T03:00:00.000Z,false,false,233,South Dakota,,2464,Northern Arizona,
 401934104,2026,14,regular,2026-12-05T17:00:00.000Z,false,false,2382,Mercer,,155,North Dakota,
 401934105,2026,14,regular,2026-12-05T20:00:00.000Z,false,false,147,Montana State,,108,Harvard,
+401934106,2026,14,regular,2026-12-05T21:00:00.000Z,false,false,2627,Tarleton State,,149,Montana,
 401934107,2026,14,regular,2026-12-05T20:00:00.000Z,false,false,2571,South Dakota State,,2692,Weber State,
 401934108,2026,14,regular,2026-12-05T19:00:00.000Z,false,false,2320,Lamar,,2046,Austin Peay,
 401934109,2026,14,regular,2026-12-05T19:00:00.000Z,false,false,2617,Stephen F. Austin,,2329,Lehigh,
