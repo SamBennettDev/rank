@@ -1613,6 +1613,7 @@ id,season,week,season_type,start_date,neutral_site,completed,home_id,home_team,h
 401874035,2026,1,regular,2026-08-27T23:00:00.000Z,false,true,110242,West Florida,34,79,Southern Illinois,31
 401874037,2026,7,regular,2026-10-17T18:00:00.000Z,false,true,110242,West Florida,37,2695,West Alabama,3
 401874042,2026,1,regular,2026-08-29T23:00:00.000Z,false,true,2382,Mercer,23,2837,East Texas A&M,15
+401874049,2026,14,regular,2026-12-05T02:00:00.000Z,false,false,167,New Mexico,,2449,North Dakota State,
 401891330,2026,12,regular,2026-11-21T19:00:00.000Z,false,true,253,Southern Utah,65,2130,Chicago State,3
 401891332,2026,1,regular,2026-08-29T23:00:00.000Z,false,true,2287,Illinois State,76,2595,St. Francis (IL),0
 401896383,2026,1,regular,2026-08-27T22:00:00.000Z,false,true,2413,Morehead State,40,2477,Ohio Dominican,42
