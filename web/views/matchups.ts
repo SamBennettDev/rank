@@ -4,6 +4,7 @@ import { h } from "../dom";
 import { searchIcon } from "../icons";
 import { logo, teamVars } from "../team";
 import { provisionalFlag } from "../visuals";
+import { comparePanel } from "./compare";
 
 export function matchupCard(ctx: Ctx, p: MatchupPrediction) {
   const home = ctx.byId.get(p.home)!,
@@ -77,7 +78,7 @@ export function matchupCard(ctx: Ctx, p: MatchupPrediction) {
   );
 }
 
-export function matchupsView(ctx: Ctx) {
+export function matchupsView(ctx: Ctx, extra?: string) {
   let query = "";
   const list = h("div", { class: "matchup-list" }),
     count = h("span", { class: "count", "aria-live": "polite" });
@@ -110,7 +111,7 @@ export function matchupsView(ctx: Ctx) {
           { class: "eyebrow" },
           `${seasonLabel(ctx.entry)} · ${ctx.ranking.snapshot.label}`,
         ),
-        h("h1", {}, "Up next"),
+        h("h1", {}, "Matchups"),
       ),
       h(
         "span",
@@ -119,6 +120,8 @@ export function matchupsView(ctx: Ctx) {
         "Current scores",
       ),
     ),
+    comparePanel(ctx, extra),
+    h("h2", { class: "cmp-upnext" }, "Scheduled games"),
     h(
       "div",
       { class: "toolbar schedule-tools" },

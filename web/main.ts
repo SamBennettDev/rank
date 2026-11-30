@@ -80,7 +80,7 @@ function renderChrome(ctx: Ctx, view: View, teamId?: number, extra?: string) {
       snap,
       view,
       view === "team" || view === "player" ? teamId : undefined,
-      view === "player" || view === "players" || view === "graph" ? extra : undefined,
+      view === "player" || view === "players" || view === "graph" || view === "matchups" ? extra : undefined,
     ));
   // College football and the NFL switch from the header at every screen width.
   const leagueOf = (x: SeasonIndexEntry) => x.league ?? "cfb";
@@ -222,7 +222,7 @@ async function route() {
     if (!["list", "graph", "team", "about", "matchups", "players", "player"].includes(view))
       view = "list";
     const teamId = view === "team" || view === "player" ? Number(parts[3]) : undefined;
-    const extra = view === "player" ? parts[4] : view === "players" || view === "graph" ? parts[3] : undefined;
+    const extra = view === "player" ? parts[4] : view === "players" || view === "graph" || view === "matchups" ? parts[3] : undefined;
 
     const [ranking, games, teams] = await Promise.all([
       loadRanking(season, snapId),
@@ -249,7 +249,7 @@ async function route() {
           : view === "about"
             ? aboutView(ctx)
             : view === "matchups"
-              ? matchupsView(ctx)
+              ? matchupsView(ctx, extra)
               : listView(ctx, (fn) => (cleanup = fn));
     app.replaceChildren(node);
     if (view !== "graph") window.scrollTo(0, 0);

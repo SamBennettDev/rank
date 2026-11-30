@@ -3,9 +3,7 @@ import { buildEdges, listSnapshots } from "./graph";
 import { sha256Hex } from "./hash";
 import { predictMatchup, rateTeams, rankValues, round6 } from "./model";
 import { kickoff, RESULT_LAG_MS } from "./chronology";
-import type { RatedGame } from "./rating";
 import type {
-  Edge,
   Manifest,
   RankedTeam,
   Ranking,
@@ -15,6 +13,7 @@ import type {
 import { fitUnits } from "./units";
 import { RESUME_BENCHMARKS, rankByQuality } from "./springs";
 import { makeMatchupContext } from "./matchup";
+import { ratedGames } from "./simulate";
 
 /** Bump when anything that changes output bytes changes (formatting, rounding, fields). */
 export const ENGINE_VERSION = "rank-engine-12";
@@ -35,24 +34,6 @@ export interface SeasonOutput {
   /** Serialized ranking files, keyed by snapshot id (file name is `${id}.json`). */
   files: { id: string; json: string }[];
   index: SeasonIndexEntry;
-}
-
-/** Edges as rated games, from the home team's side. */
-function rated(
-  edges: readonly Edge[],
-  index: Map<number, number>,
-): RatedGame[] {
-  return edges.map((e) => {
-    const home = e.winnerIsHome ? e.winner : e.loser;
-    const away = e.winnerIsHome ? e.loser : e.winner;
-    const diff = e.winnerPoints - e.loserPoints;
-    return {
-      home: index.get(home)!,
-      away: index.get(away)!,
-      margin: e.winnerIsHome ? diff : -diff,
-      neutral: e.neutralSite,
-    };
-  });
 }
 
 /**
@@ -152,7 +133,7 @@ export async function computeSeason(
       losses.set(e.loser, (losses.get(e.loser) ?? 0) + 1);
     }
 
-    const known = rated(edges, index);
+    const known = ratedGames(edges, index);
     const model = rateTeams(teams.length, known, config, context);
     const { homeField } = model.fit;
     const included = new Set(edges.map((e) => e.gameId));
