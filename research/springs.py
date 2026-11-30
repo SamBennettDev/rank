@@ -119,9 +119,12 @@ def strength_of_record(n, w, l, margin, top, division=None):
 
 
 def resume(n, w, l, margin, division=None):
-    """The ranking: strength of record averaged over a top-10, top-25, top-50, top-100 and average
-    team of the team's own division; FBS and FCS are ranked separately."""
-    return sum(strength_of_record(n, w, l, margin, t, division) for t in (10, 25, 50, 100, 0)) / 5
+    """The ranking: strength of record against the top-25 team of the team's own division, with
+    each team's opponents and benchmark rated without its games (research/resume_loo.py); FBS
+    and FCS are ranked separately."""
+    import resume_loo  # noqa: E402 (imports this module)
+    division = np.zeros(n, int) if division is None else division
+    return resume_loo.resume(n, w, l, margin, division, (25,), True, True)
 
 
 def evaluate(years):

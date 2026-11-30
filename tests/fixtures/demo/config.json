@@ -1,7 +1,7 @@
 {
   "label": "Demo season (fictional data)",
   "demo": true,
-  "algorithmVersion": "quality-springs-2-sor",
+  "algorithmVersion": "quality-springs-2-sor25-loo",
   "classifications": [
     "fbs"
   ],

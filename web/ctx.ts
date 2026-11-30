@@ -103,6 +103,8 @@ export interface GameLine {
   opponent: RankedTeam;
   where: -1 | 0 | 1;
   margin: number;
+  /** The opponent's strength from its other games (what résumé uses; its full strength if not published). */
+  opponentStrength: number;
   /** Chance a typical top-25 team would have won this game (against this opponent). */
   chance: number;
   /** Result against that benchmark: 1 − chance for a win, −chance for a loss. */
@@ -117,7 +119,10 @@ export function breakdown(ctx: Ctx, teamId: number) {
   const m = ctx.ranking.manifest;
   const division = ctx.byId.get(teamId)?.classification;
   const bench =
-    m.resumeBenchmarks?.find((b) => b.label === "Top-25 team" && b.classification === division)?.strength ?? 0;
+    ctx.byId.get(teamId)?.resumeBenchmark ??
+    m.resumeBenchmarks?.find((b) => b.label === "Top-25 team" && b.classification === division)?.strength ??
+    0;
+  const loo = new Map((ctx.byId.get(teamId)?.resumeOpponents ?? []).map((o) => [o.gameId, o.strength]));
   const lines: GameLine[] = ctx.edges
     .filter((e) => e.winner === teamId || e.loser === teamId)
     .map((edge) => {
@@ -128,8 +133,9 @@ export function breakdown(ctx: Ctx, teamId: number) {
         margin = won
           ? edge.winnerPoints - edge.loserPoints
           : edge.loserPoints - edge.winnerPoints;
-      const chance = quality(bench - (opponent.strength ?? 0), m.springs.qualityScale);
-      return { edge, won, opponent, where, margin, chance, value: (won ? 1 : 0) - chance };
+      const opponentStrength = loo.get(edge.gameId) ?? opponent.strength ?? 0;
+      const chance = quality(bench - opponentStrength, m.springs.qualityScale);
+      return { edge, won, opponent, where, margin, opponentStrength, chance, value: (won ? 1 : 0) - chance };
     });
   const wins = lines.filter((l) => l.won).length;
   const expected = lines.reduce((sum, l) => sum + l.chance, 0);
@@ -162,7 +168,7 @@ export const METRIC_HINT: Record<Metric, string> = {
   overall:
     "Quality, 0–100: 100 × the chance of beating an average team. It comes from a spring graph where every game wants its winner above its loser by the margin, each extra point counting a little less.",
   resume:
-    "Strength of record, 0–100: how unlikely this record would be for a good team of the same division against the same schedule, averaged over five benchmarks (its top-10, top-25, top-50 and top-100 team, and its average team). FBS and FCS are ranked separately.",
+    "Strength of record, 0–100: how unlikely this record would be for a typical top-25 team of the same division against the same schedule, with the benchmark and every opponent rated from games the team wasn't in. FBS and FCS are ranked separately.",
   schedule:
     "Strength of schedule: how many of these games an average team of the same division would be expected to win (fewer means harder). Ranked per game played, within each division.",
   offense:

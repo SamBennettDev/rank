@@ -165,10 +165,12 @@ export interface RankedTeam {
   height: number | null;
   /** Points better than an average team, from the margin SpringRank. */
   strength: number | null;
-  /** Résumé, 0–100: strength of record averaged over the benchmarks (see springs.ts). */
+  /** Résumé, 0–100: strength of record against its division's top-25 team (see springs.ts). */
   resume: number | null;
-  /** Strength of record against each of its division's manifest.resumeBenchmarks, in that order. */
-  resumeParts?: number[] | null;
+  /** The top-25 benchmark its résumé is scored against: from strengths without its games, itself left out. */
+  resumeBenchmark?: number | null;
+  /** Each counted game's opponent strength with this team's own games left out (what résumé and schedule use). */
+  resumeOpponents?: { gameId: number; strength: number }[] | null;
   resumeRank: number | null;
   /** Strength of schedule: games its division's average team would be expected to win against it (fewer = harder; ranked per game, within the division). */
   schedule: number | null;
@@ -207,7 +209,7 @@ export interface Manifest {
   playsSha256: string | null;
   /** Average scrimmage snaps per team per game, used to turn EPA per snap into points per game; null without plays. */
   snapsPerGame: number | null;
-  /** Each division's résumé benchmarks: its top-10, top-25, top-50 and top-100 team, and its average team. */
+  /** Each division's benchmarks: its top-25 team (résumé) and its average team (schedule). */
   resumeBenchmarks: { classification: string; label: string; strength: number }[];
   counts: GameCounts;
 }

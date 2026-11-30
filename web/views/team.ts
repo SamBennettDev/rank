@@ -557,6 +557,7 @@ function calcPanel(ctx: Ctx, teamId: number): HTMLElement {
   const me = ctx.byId.get(teamId)!;
   const sp = ctx.ranking.manifest.springs;
   const b = breakdown(ctx, teamId);
+  const sor = resumeSor(ctx, me);
   const lines = [...b.lines].sort(
     (x, y) =>
       (x.edge.seasonType === "postseason" ? 99 : x.edge.week) - (y.edge.seasonType === "postseason" ? 99 : y.edge.week) ||
@@ -632,55 +633,50 @@ function calcPanel(ctx: Ctx, teamId: number): HTMLElement {
       step(
         4,
         "Score the résumé: strength of record",
-        h("p", {}, `The ranking asks how hard ${me.wins}-${me.losses} would be for a good ${me.classification.toUpperCase()} team against this exact schedule. For each benchmark, every game's chance comes from the opponent's strength (as in step 3); together they give the benchmark's whole range of possible records. The score is 100 × (the chance it does worse + half the chance it does exactly as well). The résumé averages five ${me.classification.toUpperCase()} benchmarks, from a top-10 team to an average team, and ranks ${me.classification.toUpperCase()} teams against each other.`),
-        sorTable(ctx, me),
+        h("p", {}, `The ranking asks how hard ${me.wins}-${me.losses} would be for a typical top-25 ${me.classification.toUpperCase()} team playing this exact schedule. Each game's chance comes from the opponent's strength (as in step 3), with every opponent, and the benchmark, rated from games ${me.school} wasn't in, so its own margins can't move the bar it's judged against. Together the games give the benchmark's whole range of possible records. The score is 100 × (the chance it does worse + half the chance it does exactly as well), and ${me.classification.toUpperCase()} teams are ranked against each other.`),
+        sorTable(ctx, me, sor),
         eq(
-          ...(me.resumeParts ?? []).flatMap((v, k) => [...(k ? [op("+")] : []), term(v.toFixed(1), benchmarksFor(ctx, me)[k]?.label ?? "")]),
-          op("÷"),
-          term(String(me.resumeParts?.length ?? 5), "benchmarks"),
+          term(`${(100 * sor.worse).toFixed(1)}%`, "does worse"),
+          op("+"),
+          term(`½ × ${(100 * sor.same).toFixed(1)}%`, `also goes ${me.wins}-${me.losses}`),
           op("="),
           term(fmtScore(me.resume), `résumé · #${me.resumeRank ?? "—"} of ${ctx.ranked.filter((t) => t.classification === me.classification).length} ${me.classification.toUpperCase()}`, "hl"),
         ),
-        h("p", { class: "hint" }, `Game by game against a top-25 ${me.classification.toUpperCase()} team: ${b.wins} wins against ${b.expected.toFixed(2)} expected, in the chart below.`),
+        h("p", { class: "hint" }, `Game by game against that top-25 team: ${b.wins} wins against ${b.expected.toFixed(2)} expected, in the chart below.`),
       ),
     ),
   );
 }
 
-/** The team's division's résumé benchmarks, labelled with the division ("Top-25 FBS team"). */
-function benchmarksFor(ctx: Ctx, me: RankedTeam) {
-  const div = me.classification.toUpperCase();
-  return ctx.ranking.manifest.resumeBenchmarks
-    .filter((b) => b.classification === me.classification)
-    .map((b) => ({ ...b, label: b.label.replace(/ team$/, ` ${div} team`) }));
+/** The résumé's benchmark for the team's division ("Top-25 FBS team"). */
+function benchmarkFor(ctx: Ctx, me: RankedTeam) {
+  const bm = ctx.ranking.manifest.resumeBenchmarks.find((b) => b.classification === me.classification && b.label === "Top-25 team");
+  return { strength: me.resumeBenchmark ?? bm?.strength ?? 0, label: `Top-25 ${me.classification.toUpperCase()} team` };
 }
 
-/** Each benchmark's expected wins, chance of a worse or equal record, and score for this team. */
-function sorTable(ctx: Ctx, me: RankedTeam): HTMLElement {
-  const m = ctx.ranking.manifest;
-  const games = ctx.edges
-    .filter((e) => e.winner === me.id || e.loser === me.id)
-    .map((e) => ({ opponent: e.winner === me.id ? e.loser : e.winner, won: e.winner === me.id }));
-  const strength = new Map([...ctx.ranking.teams, ...(ctx.ranking.opponents ?? [])].map((t) => [t.id, t.strength ?? 0]));
-  const ids = [...new Set(games.map((g) => g.opponent))];
-  const s = ids.map((id) => strength.get(id) ?? 0);
-  const local = games.map((g) => ({ opponent: ids.indexOf(g.opponent), won: g.won }));
+/** Strength of record against the division's top-25 team, from the published leave-one-out opponent ratings. */
+export function resumeSor(ctx: Ctx, me: RankedTeam) {
+  const lines = breakdown(ctx, me.id).lines;
+  const games = lines.map((l, j) => ({ opponent: j, won: l.won }));
+  return strengthOfRecord(games, benchmarkFor(ctx, me).strength, lines.map((l) => l.opponentStrength), ctx.ranking.manifest.springs.qualityScale);
+}
+
+/** The benchmark's expected wins and chances of a worse or equal record. */
+function sorTable(ctx: Ctx, me: RankedTeam, r: ReturnType<typeof resumeSor>): HTMLElement {
+  const bm = benchmarkFor(ctx, me);
   return h(
     "div",
     { class: "atable k-sor" },
     h("div", { class: "arow ahead" }, ...["Benchmark", "Strength", "Expected wins", `${me.wins} wins vs expected`, "Score"].map((x, i) => h("span", { class: i ? "n" : "" }, x))),
-    ...benchmarksFor(ctx, me).map((bm, k) => {
-      const r = strengthOfRecord(local, bm.strength, s, m.springs.qualityScale);
-      return h(
-        "div",
-        { class: "arow" },
-        h("span", {}, bm.label),
-        h("span", { class: "n" }, bm.strength.toFixed(0)),
-        h("span", { class: "n" }, r.expectedWins.toFixed(2)),
-        h("span", { class: "n" }, `${r.wins - r.expectedWins >= 0 ? "+" : "−"}${Math.abs(r.wins - r.expectedWins).toFixed(2)}`),
-        h("span", { class: "n" }, h("b", {}, (me.resumeParts?.[k] ?? r.score).toFixed(1))),
-      );
-    }),
+    h(
+      "div",
+      { class: "arow" },
+      h("span", {}, bm.label),
+      h("span", { class: "n" }, bm.strength.toFixed(0)),
+      h("span", { class: "n" }, r.expectedWins.toFixed(2)),
+      h("span", { class: "n" }, `${r.wins - r.expectedWins >= 0 ? "+" : "−"}${Math.abs(r.wins - r.expectedWins).toFixed(2)}`),
+      h("span", { class: "n" }, h("b", {}, r.score.toFixed(1))),
+    ),
   );
 }
 

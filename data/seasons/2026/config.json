@@ -1,7 +1,7 @@
 {
   "label": "2026 season",
   "demo": false,
-  "algorithmVersion": "quality-springs-2-sor",
+  "algorithmVersion": "quality-springs-2-sor25-loo",
   "classifications": [
     "fbs",
     "fcs"

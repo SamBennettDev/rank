@@ -1,6 +1,6 @@
 # Methodology
 
-Rank publishes one ranking for FBS and FCS teams (`quality-springs-2-sor`, `src/engine/springs.ts`). **Quality** comes from one SpringRank with margins counted at gently diminishing returns. The official ranking is **résumé**, strength of record (0–100: how unlikely the record would be for a good team of the same division against the same schedule), ranked separately for FBS and FCS; quality, one board for both divisions, is the second board. **Schedule** is how many of a team's games an average team of its division would be expected to win. No home field or head-to-head rules. Every team starts the season at 0; no polls, preseason, recruiting or conference membership enter.
+Rank publishes one ranking for FBS and FCS teams (`quality-springs-2-sor25-loo`, `src/engine/springs.ts`). **Quality** comes from one SpringRank with margins counted at gently diminishing returns. The official ranking is **résumé**, strength of record (0–100: how unlikely the record would be for a typical top-25 team of the same division against the same schedule), ranked separately for FBS and FCS; quality, one board for both divisions, is the second board. **Schedule** is how many of a team's games an average team of its division would be expected to win. No home field or head-to-head rules. Every team starts the season at 0; no polls, preseason, recruiting or conference membership enter.
 
 ## Quality: SpringRank with margins
 
@@ -34,19 +34,31 @@ Quality, published as each team's `height`, is team strength and the second boar
 
 ## Résumé and schedule
 
-Résumé is **strength of record**. A benchmark team of strength `b` plays the team's exact schedule. Its chance of beating opponent `o` is the calibrated quality logistic of their difference, and those chances give its whole distribution of wins (Poisson-binomial, built game by game):
+Résumé is **strength of record**. A benchmark team of strength `b`, the average strength of the 25 strongest other teams in the team's own division, plays the team's exact schedule. Its chance of beating opponent `o` is the calibrated quality logistic of their difference, and those chances give its whole distribution of wins (Poisson-binomial, built game by game):
 
 ```text
-p[o]      = logistic(qualityScale × (b − s[o]))
-SOR(b)    = 100 × (P(benchmark wins fewer games) + ½ P(benchmark wins exactly as many))
-résumé    = average of SOR(b) over five benchmarks
+p[o]      = logistic(qualityScale × (b − s₋ᵢ[o]))
+résumé    = 100 × (P(benchmark wins fewer games) + ½ P(benchmark wins exactly as many))
 ```
 
-The benchmarks come from the team's own division: the average strength of its 10, 25, 50 and 100 strongest teams, and its average team (published per division in `manifest.resumeBenchmarks`). An FBS record is judged against FBS teams and an FCS record against FCS teams, and résumé is ranked within each division (`resumeRank`, `resumeChange`). Every game still counts, against opponents of any division, with strengths from the one combined quality model. The tough benchmarks separate the best records; the gentle ones separate the rest. Only wins and losses count: a win over a strong team counts for a lot, a loss to a strong team costs little, and a perfect record against a weak schedule still scores well, because even a top-25 team often drops a game in twelve.
+`s₋ᵢ[o]` is opponent `o`'s strength **with team i's own games left out of the solve** (leave-one-out), and the benchmark `b` comes from those same strengths with team i itself left out. Together they make résumé and schedule depend on a team's own games only through wins and losses: its margins cannot move the opponents or the bar it is judged against. With every game in, a blowout drags the beaten opponent down and an underwhelming win props it up, so a team's own margins leaked back into its résumé: running up the score lowered it slightly, and an extra easy win could too. Leaving the team's games out removes that; an opponent with no other game keeps its full strength. It costs no second solve: removing team i's k springs is a rank-k change to the system, so with the inverse of the full matrix each team needs one k×k Cholesky solve (Woodbury identity, `leaveOneOutOpponents`). The ratings are published per game in each team's `resumeOpponents`, and its benchmark in `resumeBenchmark`.
 
-A team's **schedule** is how many of its games its division's average team (the last benchmark) would be expected to win: the sum of `p[o]` over its opponents. Fewer means harder. It is ranked per game played within each division (`scheduleRank`), and does not change the ranking.
+An FBS record is judged against FBS teams and an FCS record against FCS teams, and résumé is ranked within each division (`resumeRank`, `resumeChange`). Every game still counts, against opponents of any division, with strengths from the one combined quality model. Only wins and losses count: a win over a strong team counts for a lot, a loss to a strong team costs little, and a perfect record against a weak schedule still scores well, because even a top-25 team often drops a game in twelve.
 
-Each game's `margin` is published in `springs`, the benchmark strengths in `manifest.resumeBenchmarks`, and each team's `height` (quality), `strength`, `resume`, `resumeParts` (strength of record against each benchmark), `resumeRank`, `schedule` and `scheduleRank` in `teams`, with `change`, `resumeChange` and `scheduleChange` giving places gained on each board since the previous snapshot. Published six-decimal qualities sort descending, with competition ranks for exact ties. A team with any counted result is ranked; only teams with no results are unranked. Team IDs break display-order ties. Filters preserve full-field ranks.
+Version 2 averaged five benchmarks (the division's top-10, top-25, top-50 and top-100 team and its average team). One top-25 benchmark is simpler to explain at a cost within noise. On 2014–2019, 2021–2026 and 2008–2013 together (16,959 next-week and 20,815 season games within a division), `python3 research/resume_loo.py <seasons>` (and `--bench` for the published row) gives:
+
+| Résumé | Next-week winners | Season end |
+|---|---:|---:|
+| Five benchmarks, every game (version 2) | 68.32% | 82.70% |
+| Five benchmarks, leave-one-out | 68.35% | 82.73% |
+| Top-50 team, leave-one-out | 68.19% | 82.66% |
+| Top-25 team, leave-one-out opponents | 68.09% | 82.53% |
+| **Top-25 team, leave-one-out opponents and benchmark (published)** | 68.15% | 82.50% |
+| Top-10 team, leave-one-out | 68.02% | 82.37% |
+
+A team's **schedule** is how many of its games its division's average team would be expected to win: the sum of `p[o]` over its opponents, with the same leave-one-out strengths. Fewer means harder. It is ranked per game played within each division (`scheduleRank`), and does not change the ranking. The division-wide benchmarks from every game are published in `manifest.resumeBenchmarks` ("Top-25 team" and "Average team") for reference.
+
+Each game's `margin` is published in `springs`, the benchmark strengths in `manifest.resumeBenchmarks`, and each team's `height` (quality), `strength`, `resume`, `resumeOpponents`, `resumeRank`, `schedule` and `scheduleRank` in `teams`, with `change`, `resumeChange` and `scheduleChange` giving places gained on each board since the previous snapshot. Published six-decimal qualities sort descending, with competition ranks for exact ties. A team with any counted result is ranked; only teams with no results are unranked. Team IDs break display-order ties. Filters preserve full-field ranks.
 
 ## Settings and accuracy
 

@@ -154,18 +154,48 @@ describe("résumé: strength of record", () => {
     expect(r.expectedWins).toBeCloseTo(p0 + p2, 12);
   });
 
-  it("averages the benchmarks, strongest teams first, then an average team", () => {
+  it("scores each record against the top-25 team, with opponents rated without that team's games", () => {
     const springs = [win(0, 1, 3), win(1, 2, 14), win(0, 2, 1), win(3, 2, 35)];
     const r = rankByQuality(4, springs, S);
-    // Without divisions, the average team is the mean strength of every team that played.
+    // Without divisions, the benchmarks come from every team that played; with four teams the
+    // "top-25" team is their mean, as is the average team.
     const mean = Array.from(r.strength).reduce((x, y) => x + y, 0) / 4;
-    expect(r.benchmarks.get(-1)!.at(-1)).toBeCloseTo(mean, 9);
+    expect(r.benchmarks.get(-1)).toHaveLength(2);
+    expect(r.benchmarks.get(-1)![0]).toBeCloseTo(mean, 9);
+    expect(r.benchmarks.get(-1)![1]).toBeCloseTo(mean, 9);
     for (let i = 0; i < 4; i++) {
-      const parts = r.resumeParts[i]!;
-      expect(parts).toHaveLength(5);
-      expect(r.resume[i]).toBeCloseTo(parts.reduce((a, b) => a + b, 0) / 5, 12);
+      const g = springs.flatMap((s) => (s.winner === i ? [{ opponent: s.loser, won: true }] : s.loser === i ? [{ opponent: s.winner, won: false }] : []));
+      expect(r.resume[i]).toBeCloseTo(strengthOfRecord(g, r.ownBenchmarks[i]![0]!, r.strength, S.qualityScale, r.opponents[i]).score, 12);
     }
     expect(r.resume[0]!).toBeGreaterThan(r.resume[2]!);
+  });
+
+  it("rates a team's opponents exactly as a solve without its games would", () => {
+    let seed = 7;
+    const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+    const n = 30;
+    const springs = Array.from({ length: 120 }, () => {
+      const a = Math.floor(rnd() * n);
+      return win(a, (a + 1 + Math.floor(rnd() * (n - 1))) % n, 1 + Math.floor(rnd() * 40));
+    });
+    const r = rankByQuality(n, springs, S);
+    for (let i = 0; i < n; i++) {
+      const without = solveStrength(n, springs.filter((s) => s.winner !== i && s.loser !== i), S);
+      const mine = springs.filter((s) => s.winner === i || s.loser === i);
+      mine.forEach((s, k) => expect(r.opponents[i]![k]).toBeCloseTo(without[s.winner === i ? s.loser : s.winner]!, 9));
+    }
+  });
+
+  it("lets no margin of a team's own games move the ratings its record is judged by", () => {
+    const base = [win(0, 1, 7), win(1, 2, 7), win(2, 3, 7), win(3, 4, 7), win(4, 0, 7), win(1, 3, 3), win(2, 4, 10)];
+    const blowouts = base.map((s) => (s.winner === 0 ? { ...s, margin: 60 } : s));
+    const a = rankByQuality(5, base, S),
+      b = rankByQuality(5, blowouts, S);
+    b.opponents[0]!.forEach((v, k) => expect(v).toBeCloseTo(a.opponents[0]![k]!, 9));
+    expect(b.strength[0]!).toBeGreaterThan(a.strength[0]!);
+    // Quality moves; résumé and schedule do not: only wins and losses reach them.
+    expect(b.resume[0]).toBeCloseTo(a.resume[0]!, 9);
+    expect(b.schedule[0]).toBeCloseTo(a.schedule[0]!, 9);
   });
 
   it("scores each division against its own benchmarks", () => {
@@ -173,22 +203,25 @@ describe("résumé: strength of record", () => {
     const springs = [win(0, 1, 7), win(1, 2, 7), win(0, 2, 14), win(3, 4, 7), win(4, 5, 7), win(3, 5, 14), win(2, 3, 3)];
     const group = [0, 0, 0, 1, 1, 1];
     const r = rankByQuality(6, springs, S, group);
-    // With three teams per division, a "top-10" benchmark is the division's mean.
+    // With three teams per division, a "top-25" benchmark is the division's mean.
     const top0 = (r.strength[0]! + r.strength[1]! + r.strength[2]!) / 3;
     const top1 = (r.strength[3]! + r.strength[4]! + r.strength[5]!) / 3;
     expect(r.benchmarks.get(0)![0]).toBeCloseTo(top0, 9);
     expect(r.benchmarks.get(1)![0]).toBeCloseTo(top1, 9);
     expect(r.benchmarks.get(1)![0]!).toBeLessThan(r.benchmarks.get(0)![0]!);
-    // Team 3's record is judged against division 1's benchmarks.
+    // Team 3's record is judged against division 1's other teams, rated without its games.
+    const without = solveStrength(6, springs.filter((s) => s.winner !== 3 && s.loser !== 3), S);
+    expect(r.ownBenchmarks[3]![0]).toBeCloseTo((without[4]! + without[5]!) / 2, 9);
     const g3 = springs.flatMap((s) => (s.winner === 3 ? [{ opponent: s.loser, won: true }] : s.loser === 3 ? [{ opponent: s.winner, won: false }] : []));
-    expect(r.resumeParts[3]![0]).toBeCloseTo(strengthOfRecord(g3, r.benchmarks.get(1)![0]!, r.strength, S.qualityScale).score, 12);
+    expect(r.resume[3]).toBeCloseTo(strengthOfRecord(g3, r.ownBenchmarks[3]![0]!, r.strength, S.qualityScale, r.opponents[3]).score, 12);
   });
 
   it("counts the games an average team would win against each schedule", () => {
     const springs = [win(0, 1, 3), win(1, 2, 14), win(0, 2, 1), win(3, 2, 35)];
     const r = rankByQuality(4, springs, S);
     const avg = r.benchmarks.get(-1)!.at(-1)!;
-    const expected = quality(avg - r.strength[1]!, S.qualityScale) + quality(avg - r.strength[2]!, S.qualityScale);
+    const [o1, o2] = r.opponents[0]!;
+    const expected = quality(avg - o1!, S.qualityScale) + quality(avg - o2!, S.qualityScale);
     expect(r.schedule[0]).toBeCloseTo(expected, 12);
     expect(r.scheduleShare[0]).toBeCloseTo(expected / 2, 12);
     // Team 2 lost to everyone and faced the strongest teams: the hardest schedule.

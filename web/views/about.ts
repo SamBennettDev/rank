@@ -151,13 +151,13 @@ export function aboutView(ctx: Ctx): HTMLElement {
         "p",
         {},
         h("b", {}, "Résumé, the ranking. "),
-        "Strength of record, 0–100. A benchmark team plays this team’s exact schedule: its chance of winning each game comes from the opponent’s strength, and together those give its whole range of possible records. The score is 100 × (the chance it does worse + half the chance it does exactly as well). The résumé averages five benchmarks from the team’s own division: its top-10, top-25, top-50 and top-100 team, and its average team. FBS and FCS are ranked separately; quality is one board for both. Beating strong teams counts most, a loss to a strong team costs little, and a perfect record against a weak schedule still counts for a lot.",
+        "Strength of record, 0–100. A benchmark team plays this team’s exact schedule: its chance of winning each game comes from the opponent’s strength, and together those give its whole range of possible records. The benchmark is a typical top-25 team of the team’s own division, and the benchmark and every opponent are rated from games the team wasn’t in, so only its wins and losses count, never its margins. The score is 100 × (the chance the benchmark does worse + half the chance it does exactly as well). FBS and FCS are ranked separately; quality is one board for both. Beating strong teams counts most, a loss to a strong team costs little, and a perfect record against a weak schedule still counts for a lot.",
       ),
       h(
         "p",
         {},
         h("b", {}, "Schedule. "),
-        "How many of a team’s games an average team of its division would be expected to win against the same opponents (fewer means harder), ranked per game played within FBS and within FCS.",
+        "How many of a team’s games an average team of its division would be expected to win against the same opponents (each rated from its other games; fewer means harder), ranked per game played within FBS and within FCS.",
       ),
       h(
         "p",

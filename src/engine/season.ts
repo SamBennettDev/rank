@@ -11,12 +11,12 @@ import type {
   Team,
 } from "./types";
 import { fitUnits } from "./units";
-import { RESUME_BENCHMARKS, rankByQuality } from "./springs";
+import { BENCHMARKS, rankByQuality } from "./springs";
 import { makeMatchupContext } from "./matchup";
 import { ratedGames } from "./simulate";
 
 /** Bump when anything that changes output bytes changes (formatting, rounding, fields). */
-export const ENGINE_VERSION = "rank-engine-12";
+export const ENGINE_VERSION = "rank-engine-13";
 
 export interface SeasonFiles {
   season: string;
@@ -149,6 +149,12 @@ export async function computeSeason(
       // Résumé benchmarks within each ranked division (FBS, FCS, …).
       resultTeams.map((t) => config.classifications.indexOf(t.classification)),
     );
+    // Each team's counted games, in the springs' order (the order graph.opponents uses).
+    const gamesOf: number[][] = resultTeams.map(() => []);
+    for (const e of resultEdges) {
+      gamesOf[resultIndex.get(e.winner)!]!.push(e.gameId);
+      gamesOf[resultIndex.get(e.loser)!]!.push(e.gameId);
+    }
     const onGraph = (id: number) => wins.has(id) || losses.has(id);
     const at = (values: ArrayLike<number>, id: number) =>
       onGraph(id) ? round6(values[resultIndex.get(id)!]!) : null;
@@ -232,8 +238,12 @@ export async function computeSeason(
         height,
         strength: at(graph.strength, t.id),
         resume: at(graph.resume, t.id),
-        resumeParts: onGraph(t.id)
-          ? graph.resumeParts[resultIndex.get(t.id)!]!.map(round6)
+        resumeBenchmark: onGraph(t.id) ? round6(graph.ownBenchmarks[resultIndex.get(t.id)!]![0]!) : null,
+        resumeOpponents: onGraph(t.id)
+          ? gamesOf[resultIndex.get(t.id)!]!.map((gameId, k) => ({
+              gameId,
+              strength: round6(graph.opponents[resultIndex.get(t.id)!]![k]!),
+            }))
           : null,
         resumeRank: resumeRanks[i] ?? null,
         schedule: at(graph.schedule, t.id),
@@ -312,7 +322,7 @@ export async function computeSeason(
       playsSha256,
       snapsPerGame: units ? round6(units.snapsPerGame) : null,
       resumeBenchmarks: config.classifications.flatMap((c, g) =>
-        RESUME_BENCHMARKS.map((b, j) => ({
+        BENCHMARKS.map((b, j) => ({
           classification: c,
           label: b.label,
           strength: round6(graph.benchmarks.get(g)![j]!),
