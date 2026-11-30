@@ -1480,7 +1480,7 @@ id,season,week,season_type,start_date,neutral_site,completed,home_id,home_team,h
 401869532,2026,14,regular,2026-12-06T01:00:00.000Z,false,false,2636,UTSA,,249,North Texas,
 401869533,2026,14,regular,2026-12-05T01:00:00.000Z,true,false,254,Utah,,2641,Texas Tech,
 401869534,2026,14,regular,2026-12-06T01:00:00.000Z,true,false,26,UCLA,,84,Indiana,
-401869535,2026,14,regular,2026-12-05T00:00:00.000Z,false,false,2335,Liberty,,55,Jacksonville State,
+401869535,2026,14,regular,2026-12-04T23:00:00.000Z,false,false,2335,Liberty,,55,Jacksonville State,
 401869536,2026,14,regular,2026-12-05T17:00:00.000Z,true,false,2084,Buffalo,,2649,Toledo,
 401869542,2026,14,regular,2026-12-05T01:00:00.000Z,false,false,68,Boise State,,21,San Diego State,
 401869545,2026,14,regular,2026-12-05T21:00:00.000Z,true,false,61,Georgia,,251,Texas,
