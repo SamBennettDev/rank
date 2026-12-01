@@ -1,0 +1,22 @@
+ok sec 500
+FAIL 404 sec 500-dark
+ok big_12 500
+FAIL 404 big_12 500-dark
+ok big_ten 500
+FAIL 404 big_ten 500-dark
+ok acc 500
+FAIL 404 acc 500-dark
+ok pac_12 500
+FAIL 404 pac_12 500-dark
+ok american 500
+FAIL 404 american 500-dark
+ok sun_belt 500
+FAIL 404 sun_belt 500-dark
+ok mountain_west 500
+FAIL 404 mountain_west 500-dark
+ok conference_usa 500
+FAIL 404 conference_usa 500-dark
+ok mid_american 500
+FAIL 404 mid_american 500-dark
+ok fbs_independents 500
+FAIL 404 fbs_independents 500-dark
