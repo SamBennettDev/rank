@@ -137,7 +137,7 @@
         {
           "id": "week-12",
           "label": "Week 12",
-          "final": false
+          "final": true
         }
       ]
     }
