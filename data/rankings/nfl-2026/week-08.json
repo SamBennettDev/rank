@@ -27,7 +27,7 @@
       "nfl"
     ],
     "teamsSha256": "ef1d4955ed8845b4a298a45b834267d66a843afe598bd99760de8ad5c19ed5db",
-    "gamesSha256": "9469ec7e993568e61c515335e4a9ed81f79c36a998e68cf01b9cb35b1b9e1002",
+    "gamesSha256": "6969714a87634b8c99209c98058b1fc53bd5cc701c336193aec18a0865a28b93",
     "playsSha256": null,
     "snapsPerGame": null,
     "resumeBenchmarks": [
@@ -135,8 +135,8 @@
     {"gameId":401873115,"home":29,"away":18,"startDate":"2026-12-13T18:00:00.000Z","neutralSite":false,"strengthEdge":3.717645,"homeProbability":0.573093,"provisional":false},
     {"gameId":401873116,"home":33,"away":27,"startDate":"2026-12-13T18:00:00.000Z","neutralSite":false,"strengthEdge":-6.570896,"homeProbability":0.372063,"provisional":false},
     {"gameId":401873117,"home":8,"away":10,"startDate":"2026-12-13T18:00:00.000Z","neutralSite":false,"strengthEdge":16.189386,"homeProbability":0.783206,"provisional":false},
+    {"gameId":401873119,"home":4,"away":12,"startDate":"2026-12-13T18:00:00.000Z","neutralSite":false,"strengthEdge":3.809798,"homeProbability":0.574674,"provisional":false},
     {"gameId":401873118,"home":13,"away":24,"startDate":"2026-12-13T21:05:00.000Z","neutralSite":false,"strengthEdge":9.817687,"homeProbability":0.686591,"provisional":false},
-    {"gameId":401873119,"home":4,"away":12,"startDate":"2026-12-13T21:25:00.000Z","neutralSite":false,"strengthEdge":3.809798,"homeProbability":0.574674,"provisional":false},
     {"gameId":401873120,"home":25,"away":14,"startDate":"2026-12-13T21:25:00.000Z","neutralSite":false,"strengthEdge":7.435718,"homeProbability":0.64426,"provisional":false},
     {"gameId":401873121,"home":26,"away":19,"startDate":"2026-12-13T21:25:00.000Z","neutralSite":false,"strengthEdge":9.427249,"homeProbability":0.67758,"provisional":false},
     {"gameId":401873122,"home":9,"away":2,"startDate":"2026-12-14T01:20:00.000Z","neutralSite":false,"strengthEdge":-3.422218,"homeProbability":0.432607,"provisional":false},
