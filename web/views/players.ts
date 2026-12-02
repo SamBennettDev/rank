@@ -30,16 +30,18 @@ export function playersView(ctx: Ctx, groupParam?: string): HTMLElement {
       { class: "page-head" },
       h("div", { class: "eyebrow" }, "Players · FBS + FCS"),
       h("h1", {}, GROUP_NAME[group]),
+      h("p", { class: "lede" }, `Every ${GROUP_ONE[group]} in Division I on one scale.`),
       h(
-        "p",
-        { class: "lede" },
-        `Every ${GROUP_ONE[group]} in Division I on one scale. ${
+        "details",
+        { class: "cmp-how" },
+        h("summary", {}, "How players are rated"),
+        h("p", { class: "hint" }, `${
           isDefense(group)
             ? "Each game's sacks, interceptions, pass breakups and tackles are credited at the expected points they save, then weighted by how good the opponent was."
             : group === "K"
               ? "Every field goal is judged against our model's chance of making a kick from that distance."
               : "Every play is judged against what an average player gains against that same defense, so production against weak defenses counts for less."
-        }`,
+        }`),
       ),
       h(
         "nav",

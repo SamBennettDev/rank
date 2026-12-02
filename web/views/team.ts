@@ -1,7 +1,6 @@
 import type { Edge, Ranking } from "../../src/engine/types";
 import {
   type Ctx,
-  type GameLine,
   METRIC_HINT,
   METRIC_LABEL,
   board,
@@ -16,10 +15,11 @@ import {
 } from "../ctx";
 import { h, svg } from "../dom";
 import { arrowLeft } from "../icons";
-import { logo, shortConf, svgLogo, teamVars } from "../team";
+import { logo, shortConf, teamVars } from "../team";
 import { loadRanking } from "../store";
 import { matchupCard } from "./matchups";
-import { marginGap, strengthOfRecord } from "../../src/engine/springs";
+import { explainer } from "./how";
+import { strengthOfRecord } from "../../src/engine/springs";
 import type { RankedTeam } from "../../src/engine/types";
 import {
   GROUPS,
@@ -62,7 +62,6 @@ export function teamView(ctx: Ctx, teamId: number): HTMLElement {
 
   const stat = (label: string, value: Node | string, note?: string) =>
     h("div", { class: "tstat" }, h("b", {}, value), h("span", {}, label), note ? h("small", {}, note) : "");
-  const of = `of ${ctx.ranked.length}`;
   const div = team.classification.toUpperCase();
   const ofDivision = `of ${ctx.ranked.filter((t) => t.classification === team.classification).length} ${div}`;
   const hero = h(
@@ -95,35 +94,24 @@ export function teamView(ctx: Ctx, teamId: number): HTMLElement {
       ),
       h(
         "div",
-        { class: "tstats" },
+        { class: "tstats four" },
         stat(
           "Rank",
           team.resumeRank === null ? "—" : `#${team.resumeRank}`,
-          `${ofDivision} · by résumé`,
+          team.resumeChange
+            ? `${team.resumeChange > 0 ? "▲" : "▼"}${Math.abs(team.resumeChange)} this week`
+            : `${ofDivision}`,
         ),
-        stat("Record", record(team)),
-        stat("Résumé", fmtScore(team.resume), team.resumeRank === null ? "" : `#${team.resumeRank} ${ofDivision}`),
+        stat("Record", record(team), `Résumé ${fmtScore(team.resume, 1)}`),
         stat(
           "Quality",
-          team.height === null ? "—" : team.height.toFixed(2),
-          team.rank === null ? "" : `#${rankLabel(team.rank, team.tied)} ${of}`,
+          team.height === null ? "—" : team.height.toFixed(1),
+          team.rank === null ? "" : `#${rankLabel(team.rank, team.tied)} strength`,
         ),
         stat(
           "Schedule",
-          team.schedule === null ? "—" : `${team.schedule.toFixed(1)}/${team.wins + team.losses}`,
-          team.scheduleRank === null ? "" : `avg ${div} team's wins · #${team.scheduleRank} ${ofDivision}`,
-        ),
-        stat(
-          "This week",
-          team.resumeChange === null
-            ? "New"
-            : team.resumeChange === 0
-              ? "—"
-              : h(
-                  "span",
-                  { class: team.resumeChange > 0 ? "upc" : "downc" },
-                  `${team.resumeChange > 0 ? "▲" : "▼"}${Math.abs(team.resumeChange)}`,
-                ),
+          team.scheduleRank === null ? "—" : `#${team.scheduleRank}`,
+          team.schedule === null ? "" : `hardest · ${team.schedule.toFixed(1)}/${team.wins + team.losses} avg wins`,
         ),
       ),
     ),
@@ -183,11 +171,18 @@ export function teamView(ctx: Ctx, teamId: number): HTMLElement {
             ),
           )
         : "",
-      calcPanel(ctx, teamId),
-      h("div", { class: "tgrid" }, whyPanel(ctx, teamId), history),
-      unitsPanel(ctx, teamId),
-      ...(ctx.entry.players ? [playersPanel(ctx, teamId)] : []),
       gameLog(ctx, teamId, games),
+      history,
+      h(
+        "section",
+        { class: "team-how" },
+        h("div", { class: "section-heading" }, h("h2", {}, `How ${team.school}'s numbers are built`), h("a", { class: "scope-label", href: href(ctx.entry.season, ctx.snapId, "about", teamId) }, "Method →")),
+        explainer(ctx, { teamId, picker: false }),
+      ),
+      unitsPanel(ctx, teamId),
+      ...(ctx.entry.players
+        ? [h("details", { class: "method-accordion team-leaders" }, h("summary", {}, "Team leaders and passing & rushing"), playersPanel(ctx, teamId))]
+        : []),
     ),
   );
 }
@@ -249,122 +244,6 @@ function unitsPanel(ctx: Ctx, teamId: number): HTMLElement | "" {
       card("special"),
     ),
   );
-}
-
-// ---------------------------------------------------------------------------
-// How the height is built: one spring per game.
-function whyPanel(ctx: Ctx, teamId: number): HTMLElement {
-  const me = ctx.byId.get(teamId)!;
-  const b = breakdown(ctx, teamId);
-  const order = (l: GameLine) =>
-    (l.edge.seasonType === "postseason" ? 99 : l.edge.week) * 1e9 +
-    l.edge.gameId;
-  const lines = [...b.lines].sort((x, y) => order(x) - order(y));
-  const above = b.wins - b.expected;
-  return h(
-    "div",
-    { class: "panel why" },
-    h("h2", {}, `Résumé: game by game against a top-25 ${me.classification.toUpperCase()} team`),
-    h(
-      "div",
-      { class: "spring-equation" },
-      h("div", {}, h("b", {}, String(b.wins)), h("small", {}, "Wins")),
-      h("span", { "aria-hidden": "true" }, "−"),
-      h("div", {}, h("b", {}, b.expected.toFixed(2)), h("small", {}, `A top-25 ${me.classification.toUpperCase()} team’s expected wins`)),
-      h("span", { "aria-hidden": "true" }, "="),
-      h(
-        "div",
-        { class: "total" },
-        h("b", { class: above < 0 ? "neg" : "" }, `${above >= 0 ? "+" : "−"}${Math.abs(above).toFixed(2)}`),
-        h("small", {}, `Résumé ${fmtScore(me.resume)}, #${me.resumeRank ?? "—"}`),
-      ),
-    ),
-    breakdownChart(ctx, lines),
-    h(
-      "details",
-      { class: "quiet-details" },
-      h("summary", {}, "How résumé, quality and schedule work"),
-      h(
-        "p",
-        {},
-        `Résumé is the ranking. It asks how hard this record would be for a good team against the same schedule. Each bar is one game: a typical top-25 team’s chance of winning it, from the opponent’s strength, set against what this team did. A win over a strong opponent counts for a lot, a win over a weak one for little, and a loss to a strong team costs little. Quality measures team strength from margins: every game is a spring that wants the winner 100 × margin^0.75 points above the loser. Schedule is how many of these games an average ${me.classification.toUpperCase()} team would be expected to win${me.schedule === null ? "" : ` (${me.schedule.toFixed(1)} of ${me.wins + me.losses} here, #${me.scheduleRank ?? "—"} in ${me.classification.toUpperCase()})`}; fewer means harder.`,
-      ),
-    ),
-  );
-}
-
-/** Each game's result against a top-25 team: +(1 − chance) for a win, −chance for a loss. */
-function breakdownChart(ctx: Ctx, lines: GameLine[]): SVGSVGElement {
-  const W = 560;
-  const row = 30;
-  const pad = { l: 178, r: 24, t: 24, b: 28 };
-  const H = pad.t + row * lines.length + pad.b;
-  const x = (v: number) => pad.l + ((v + 1) / 2) * (W - pad.l - pad.r);
-  const root = svg("svg", {
-    viewBox: `0 0 ${W} ${H}`,
-    role: "img",
-    "aria-label": "Each game against a top-25 team: a win gains 1 minus that team's chance of winning it, a loss costs its chance",
-  });
-  for (const v of [-1, -0.5, 0, 0.5, 1]) {
-    root.appendChild(svg("line", { class: v === 0 ? "rline" : "tl", x1: x(v), x2: x(v), y1: pad.t - 6, y2: H - pad.b }));
-    const tk = svg("text", { class: "tk", x: x(v), y: 12, "text-anchor": "middle" });
-    tk.textContent = v === 0 ? "0" : `${v > 0 ? "+" : "−"}${Math.abs(v)}`;
-    root.appendChild(tk);
-  }
-  lines.forEach((l, i) => {
-    const y = pad.t + row * i + row / 2;
-    const o = l.opponent;
-    const score = `${l.won ? "W" : "L"} ${l.won ? l.edge.winnerPoints : l.edge.loserPoints}–${l.won ? l.edge.loserPoints : l.edge.winnerPoints}`;
-    const lab = svg("text", { class: "rl", x: 40, y: y + 4 });
-    lab.textContent = `${l.where === -1 ? "at" : "vs"} ${o.abbreviation || o.school} · ${score}`;
-    root.appendChild(lab);
-    const g = svg("g", { class: `brow ${l.value >= 0 ? "up" : "down"}` });
-    g.appendChild(svg("line", { class: "stem", x1: x(0), x2: x(l.value), y1: y, y2: y, style: "stroke-width:4px" }));
-    g.appendChild(svg("circle", { class: "pt", cx: x(l.value), cy: y, r: 4 }));
-    const tt = svg("title", {});
-    tt.textContent = `A top-25 team beats ${o.school} ${(100 * l.chance).toFixed(0)}% of the time. ${l.won ? "Won" : "Lost"}: ${l.value >= 0 ? "+" : "−"}${Math.abs(l.value).toFixed(2)}`;
-    g.appendChild(tt);
-    root.appendChild(g);
-    root.appendChild(badge(ctx, o.id, 18, y, 22));
-  });
-  const foot = svg("text", { class: "rlab", x: x(0), y: H - 6, "text-anchor": "middle" });
-  foot.textContent = "← loss costs · win gains →";
-  root.appendChild(foot);
-  return root;
-}
-
-function badge(
-  ctx: Ctx,
-  id: number,
-  x: number,
-  y: number,
-  size: number,
-): SVGGElement {
-  const t = ctx.teams.get(id);
-  const g = svg("g", { class: "badge", style: teamVars(t?.color) });
-  const mono = svg("g", { class: "bmono", style: "display:none" });
-  mono.appendChild(
-    svg("circle", { cx: x, cy: y, r: size / 2, fill: "var(--tc)" }),
-  );
-  const txt = svg("text", {
-    x,
-    y,
-    "text-anchor": "middle",
-    "dominant-baseline": "central",
-    fill: "var(--tc-ink)",
-    style: `font:800 ${Math.round(size * 0.32)}px var(--display)`,
-  });
-  txt.textContent = (t?.abbreviation ?? "?").slice(0, 4);
-  mono.appendChild(txt);
-  const img = svg("image", {
-    x: x - size / 2,
-    y: y - size / 2,
-    width: size,
-    height: size,
-  });
-  g.append(mono, img);
-  svgLogo(img, id, Math.ceil(size * 2.5), () => mono.setAttribute("style", ""));
-  return g;
 }
 
 // ---------------------------------------------------------------------------
@@ -551,103 +430,6 @@ function gameLog(ctx: Ctx, teamId: number, games: Edge[]): HTMLElement {
   );
 }
 
-// ---------------------------------------------------------------------------
-// How the rank and quality were calculated, step by step, with this team's numbers.
-function calcPanel(ctx: Ctx, teamId: number): HTMLElement {
-  const me = ctx.byId.get(teamId)!;
-  const sp = ctx.ranking.manifest.springs;
-  const b = breakdown(ctx, teamId);
-  const sor = resumeSor(ctx, me);
-  const lines = [...b.lines].sort(
-    (x, y) =>
-      (x.edge.seasonType === "postseason" ? 99 : x.edge.week) - (y.edge.seasonType === "postseason" ? 99 : y.edge.week) ||
-      x.edge.gameId - y.edge.gameId,
-  );
-  const f1 = (v: number) => (v < 0 ? "−" : "") + Math.abs(v).toFixed(1);
-  const rows = lines.map((l) => {
-    const margin = l.edge.winnerPoints - l.edge.loserPoints;
-    const gap = marginGap(margin);
-    const os = l.opponent.strength ?? 0;
-    const target = l.won ? os + gap : os - gap;
-    return { l, margin, gap, os, target };
-  });
-  const sum = rows.reduce((a, r) => a + r.target, 0);
-  const strength = me.strength ?? 0;
-  const ranked = ctx.ranked.length;
-  const step = (n: number, title: string, ...body: (Node | string)[]) =>
-    h("li", { class: "cstep" }, h("div", { class: "cstep-n" }, String(n)), h("div", { class: "cstep-b" }, h("h3", {}, title), ...body));
-  const term = (v: string, label: string, cls = "") => h("span", { class: `term ${cls}` }, h("b", {}, v), h("small", {}, label));
-  const op = (x: string) => h("span", { class: "eqop" }, x);
-  const eq = (...parts: (Node | string)[]) => h("div", { class: "eq" }, ...parts);
-
-  const springTable = h(
-    "div",
-    { class: "atable k-spring" },
-    h("div", { class: "arow ahead" }, ...["When", "Opponent", "Margin", "Gap", "Opp. strength", "Says"].map((x, i) => h("span", { class: i >= 2 ? "n" : "" }, x))),
-    ...rows.map((r) =>
-      h(
-        "div",
-        { class: "arow" },
-        h("span", { class: "wk" }, r.l.edge.seasonType === "postseason" ? "Bowl" : `Wk ${r.l.edge.week}`),
-        h(
-          "span",
-          { class: "aop" },
-          logo(ctx.teams.get(r.l.opponent.id), 22, { lazy: true }),
-          h("span", {}, `${r.l.where === -1 ? "at" : "vs"} ${r.l.opponent.school}`),
-          h("span", { class: `res ${r.l.won ? "w" : "l"}` }, `${r.l.won ? "W" : "L"} ${r.l.won ? r.l.edge.winnerPoints : r.l.edge.loserPoints}–${r.l.won ? r.l.edge.loserPoints : r.l.edge.winnerPoints}`),
-        ),
-        h("span", { class: "n" }, `${r.l.won ? "+" : "−"}${r.margin}`),
-        h("span", { class: "n", title: `100 × ${r.margin}^0.75` }, r.gap.toFixed(1)),
-        h("span", { class: "n" }, f1(r.os)),
-        h("span", { class: `n says ${r.l.won ? "pos" : "neg"}` }, h("b", {}, f1(r.target)), h("small", {}, r.l.won ? "opp + gap" : "opp − gap")),
-      ),
-    ),
-  );
-
-  return h(
-    "section",
-    { class: "panel calc" },
-    h("div", { class: "section-heading" }, h("h2", {}, `How ${me.school}'s rank is calculated`), h("span", { class: "scope-label" }, ctx.ranking.snapshot.label)),
-    h(
-      "ol",
-      { class: "csteps" },
-      step(
-        1,
-        "Every game is a spring",
-        h("p", {}, "Each game wants the winner 100 × margin^0.75 points above the loser: a 1-point win is worth 100, 7 points 430, 14 points 724. Each extra point counts a little less. So each game says where this team should sit: the opponent's strength plus the gap after a win, minus it after a loss."),
-        springTable,
-      ),
-      step(
-        2,
-        "Solve every spring at once",
-        h("p", {}, `All ${ctx.ranking.teams.length + (ctx.ranking.opponents?.length ?? 0)} teams' springs are solved together, so each team sits at the average of what its games say, with ${sp.strengthShrink} of a game's weight pulling toward 0 (an average team). At the answer this holds exactly:`),
-        eq(term(f1(sum), "sum of what the games say"), op("÷"), term(`${rows.length} + ${sp.strengthShrink}`, "games + pull"), op("="), term(f1(strength), "strength", "hl")),
-        h("p", { class: "hint" }, `Strength is points above an average team. Opponents' strengths come from the same solve, so beating a team that later wins a lot keeps paying off.`),
-      ),
-      step(
-        3,
-        "Turn strength into quality",
-        h("p", {}, "Quality is 100 × the chance of beating an average team:"),
-        eq(term("100 × logistic", ""), op("("), term(String(sp.qualityScale), "scale"), op("×"), term(f1(strength), "strength"), op(")"), op("="), term((me.height ?? 0).toFixed(2), `quality · #${rankLabel(me.rank, me.tied)} of ${ranked}`, "hl")),
-      ),
-      step(
-        4,
-        "Score the résumé: strength of record",
-        h("p", {}, `The ranking asks how hard ${me.wins}-${me.losses} would be for a typical top-25 ${me.classification.toUpperCase()} team playing this exact schedule. Each game's chance comes from the opponent's strength (as in step 3), with every opponent, and the benchmark, rated from games ${me.school} wasn't in, so its own margins can't move the bar it's judged against. Together the games give the benchmark's whole range of possible records. The score is 100 × (the chance it does worse + half the chance it does exactly as well), and ${me.classification.toUpperCase()} teams are ranked against each other.`),
-        sorTable(ctx, me, sor),
-        eq(
-          term(`${(100 * sor.worse).toFixed(1)}%`, "does worse"),
-          op("+"),
-          term(`½ × ${(100 * sor.same).toFixed(1)}%`, `also goes ${me.wins}-${me.losses}`),
-          op("="),
-          term(fmtScore(me.resume), `résumé · #${me.resumeRank ?? "—"} of ${ctx.ranked.filter((t) => t.classification === me.classification).length} ${me.classification.toUpperCase()}`, "hl"),
-        ),
-        h("p", { class: "hint" }, `Game by game against that top-25 team: ${b.wins} wins against ${b.expected.toFixed(2)} expected, in the chart below.`),
-      ),
-    ),
-  );
-}
-
 /** The résumé's benchmark for the team's division ("Top-25 FBS team"). */
 function benchmarkFor(ctx: Ctx, me: RankedTeam) {
   const bm = ctx.ranking.manifest.resumeBenchmarks.find((b) => b.classification === me.classification && b.label === "Top-25 team");
@@ -659,25 +441,6 @@ export function resumeSor(ctx: Ctx, me: RankedTeam) {
   const lines = breakdown(ctx, me.id).lines;
   const games = lines.map((l, j) => ({ opponent: j, won: l.won }));
   return strengthOfRecord(games, benchmarkFor(ctx, me).strength, lines.map((l) => l.opponentStrength), ctx.ranking.manifest.springs.qualityScale);
-}
-
-/** The benchmark's expected wins and chances of a worse or equal record. */
-function sorTable(ctx: Ctx, me: RankedTeam, r: ReturnType<typeof resumeSor>): HTMLElement {
-  const bm = benchmarkFor(ctx, me);
-  return h(
-    "div",
-    { class: "atable k-sor" },
-    h("div", { class: "arow ahead" }, ...["Benchmark", "Strength", "Expected wins", `${me.wins} wins vs expected`, "Score"].map((x, i) => h("span", { class: i ? "n" : "" }, x))),
-    h(
-      "div",
-      { class: "arow" },
-      h("span", {}, bm.label),
-      h("span", { class: "n" }, bm.strength.toFixed(0)),
-      h("span", { class: "n" }, r.expectedWins.toFixed(2)),
-      h("span", { class: "n" }, `${r.wins - r.expectedWins >= 0 ? "+" : "−"}${Math.abs(r.wins - r.expectedWins).toFixed(2)}`),
-      h("span", { class: "n" }, h("b", {}, r.score.toFixed(1))),
-    ),
-  );
 }
 
 // ---------------------------------------------------------------------------

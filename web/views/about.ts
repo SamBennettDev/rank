@@ -1,11 +1,12 @@
 import { computeSeason } from "../../src/engine/season";
-import type { Ctx } from "../ctx";
+import { explainer, type HowMetric } from "./how";
+import { type Ctx, href } from "../ctx";
 import { h, svg, type Child } from "../dom";
 import { loadEpModel } from "../players";
 import { expectedPoints } from "../../src/engine/ep";
 import { fetchText, rankingPath, seasonFiles } from "../store";
 
-export function aboutView(ctx: Ctx): HTMLElement {
+export function aboutView(ctx: Ctx, teamArg?: string, metricArg?: string): HTMLElement {
   const m = ctx.ranking.manifest,
     season = ctx.entry.season,
     files = seasonFiles(season),
@@ -96,86 +97,54 @@ export function aboutView(ctx: Ctx): HTMLElement {
     ["Out of scope", String(m.counts.outOfScope)],
     ["Incomplete", String(m.counts.incomplete)],
   ];
+  const sp = m.springs;
+  const how = explainer(ctx, {
+    picker: true,
+    teamId: Number(teamArg) || undefined,
+    metric: (Number(teamArg) ? metricArg : teamArg) as HowMetric | undefined,
+    onChange: (id, metric) => history.replaceState(null, "", href(season, ctx.snapId, "about", id, metric)),
+  });
+  const never = ["Polls", "Preseason", "Recruiting", "Conference name", "Home field", "Head-to-head"];
   return h(
     "div",
-    { class: "method method-page" },
+    { class: "method-page about2" },
     h(
       "section",
       { class: "page-heading" },
-      h(
-        "div",
-        {},
-        h("div", { class: "eyebrow" }, "The method"),
-        h("h1", {}, "How Rank works"),
-      ),
+      h("div", {}, h("div", { class: "eyebrow" }, "The method"), h("h1", {}, "How Rank works"), h("p", { class: "lede" }, "Three numbers, all from this season's scores. Pick a team and watch each one get built.")),
     ),
-    h("div", { class: "section-heading" }, h("h2", {}, "One spring graph.")),
+    how,
     h(
-      "div",
-      { class: "rating-recipe" },
-      h(
-        "div",
-        { class: "recipe-block win" },
-        h("b", {}, "Quality"),
-        h("span", {}, "Team strength, 0–100"),
-      ),
-      h("span", { class: "recipe-symbol", "aria-hidden": "true" }, "→"),
-      h(
-        "div",
-        { class: "recipe-block loss" },
-        h("b", {}, "Résumé"),
-        h("span", {}, "The ranking, 0–100"),
-      ),
-      h("span", { class: "recipe-symbol", "aria-hidden": "true" }, "+"),
-      h(
-        "div",
-        { class: "recipe-block" },
-        h("b", {}, "Schedule"),
-        h("span", {}, "Average team’s expected wins"),
-      ),
+      "section",
+      { class: "never" },
+      h("h2", {}, "Never counts"),
+      h("div", { class: "chips" }, ...never.map((n) => h("span", { class: "chip-x" }, h("i", { "aria-hidden": "true" }, "×"), n))),
     ),
     h(
-      "p",
-      { class: "method-caption" },
-      "Every game is a spring holding its winner above its loser by the margin, each extra point counting a little less than the last. The result is every team’s quality. Résumé, the ranking, is strength of record: how hard the team’s record would be for a good team of its division against the same schedule. FBS and FCS are ranked separately.",
-    ),
-    details(
-      "Résumé, quality and schedule",
-      h(
-        "p",
-        {},
-        h("b", {}, "Quality, team strength. "),
-        `SpringRank with margins: every game is a spring that wants its winner 100 × margin^0.75 points above its loser. A 1-point win is worth 100, a 2-point win 168.2, a 3-point win 228.0, a 7-point win 430.4, a 14-point win 723.8 and a 35-point win 1439, so each extra point counts a little less than the one before. Every spring is equally strong. Solving the whole graph once gives every team a strength in points: the average of what its games say (the opponent’s strength plus the gap after a win, minus it after a loss), with a small weight (${m.springs.strengthShrink} games) on 0, an average team. Quality is 100 × the chance of beating an average team, from 0 to 100 (scale ${m.springs.qualityScale}, the value that predicted 2014–2019 games best).`,
+      "section",
+      { class: "acc-list" },
+      h("h2", {}, "The fine print"),
+      details(
+        "The exact formulas",
+        h(
+          "ul",
+          { class: "formulas" },
+          h("li", {}, h("b", {}, "Pull of a win: "), "100 × margin^0.75 (1 pt = 100, 7 = 430, 14 = 724, 35 = 1,439)."),
+          h("li", {}, h("b", {}, "Strength: "), `the average of what a team's games say, with ${sp.strengthShrink} of a game pulling toward an average team (0). All teams are solved together.`),
+          h("li", {}, h("b", {}, "Quality: "), `100 × the chance of beating an average team = 100 ÷ (1 + e^(−${sp.qualityScale} × strength)).`),
+          h("li", {}, h("b", {}, "Résumé: "), "100 × (chance a typical top-25 team of the division does worse with the same schedule + ½ × chance it ties). Opponents and the benchmark are rated without the team's own games, so only wins and losses count."),
+          h("li", {}, h("b", {}, "Schedule: "), "how many of the games an average team of the division would win; ranked per game played."),
+        ),
+        h(
+          "p",
+          { class: "muted" },
+          ctx.entry.league
+            ? "The settings were chosen on college football (2014–2019) and are reused for the NFL unchanged."
+            : "Backtest 2014–2019: résumé picks 68.1% of next week's winners and orders 83.3% of games correctly at season's end; quality picks 71.7%.",
+        ),
       ),
-      h(
-        "p",
-        {},
-        h("b", {}, "Résumé, the ranking. "),
-        "Strength of record, 0–100. A benchmark team plays this team’s exact schedule: its chance of winning each game comes from the opponent’s strength, and together those give its whole range of possible records. The benchmark is a typical top-25 team of the team’s own division, and the benchmark and every opponent are rated from games the team wasn’t in, so only its wins and losses count, never its margins. The score is 100 × (the chance the benchmark does worse + half the chance it does exactly as well). FBS and FCS are ranked separately; quality is one board for both. Beating strong teams counts most, a loss to a strong team costs little, and a perfect record against a weak schedule still counts for a lot.",
-      ),
-      h(
-        "p",
-        {},
-        h("b", {}, "Schedule. "),
-        "How many of a team’s games an average team of its division would be expected to win against the same opponents (each rated from its other games; fewer means harder), ranked per game played within FBS and within FCS.",
-      ),
-      h(
-        "p",
-        {},
-        ctx.entry.league
-          ? "Home field and head-to-head play no part. Every team starts the season at 0. No polls, preseason or reputation: only the games played."
-          : "Home field and head-to-head play no part. Every team starts the season at 0. No polls, preseason, recruiting or conference bonus. FBS and FCS share one graph, and results against lower-division teams count too.",
-      ),
-      h(
-        "p",
-        { class: "muted" },
-        ctx.entry.league
-          ? "The settings were chosen on college football (2014–2019) and are reused for the NFL unchanged; they have not been tuned or backtested on NFL games. The matchup odds come from a separate margin model that is likewise uncalibrated for the NFL."
-          : "On 2014–2019, the résumé ranking picks 68.1% of next week’s winners and the final ranking has the winner above the loser in 83.3% of games within a division; on 2021–2026, 67.4% and 81.8%. Ordering by quality instead picks more next-week winners (71.7% and 70.0%) with lower season-end agreement (81.5% and 80.4%): quality measures strength, résumé what was won. The matchup odds come from a separate, calibrated margin model.",
-      ),
-    ),
-    epDetails(),
-    ctx.entry.players ? playerDetails() : "",
+      epDetails(),
+      ctx.entry.players ? playerDetails() : "",
     details(
       "Data & receipts",
       h(
@@ -253,6 +222,7 @@ export function aboutView(ctx: Ctx): HTMLElement {
           "Methodology ↗",
         ),
       ),
+    ),
     ),
     h(
       "section",

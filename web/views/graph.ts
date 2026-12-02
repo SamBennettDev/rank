@@ -277,9 +277,9 @@ export function graphView(
       .slice(0, 12);
     panel.replaceChildren(
       h(
-        "div",
-        { class: "sec" },
-        h("h3", {}, "How to read it"),
+        "details",
+        { class: "sec cmp-how" },
+        h("summary", {}, "How to read it"),
         h(
           "p",
           {},

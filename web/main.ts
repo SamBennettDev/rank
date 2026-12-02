@@ -222,7 +222,7 @@ async function route() {
     if (!["list", "graph", "team", "about", "matchups", "players", "player"].includes(view))
       view = "list";
     const teamId = view === "team" || view === "player" ? Number(parts[3]) : undefined;
-    const extra = view === "player" ? parts[4] : view === "players" || view === "graph" || view === "matchups" ? parts[3] : undefined;
+    const extra = view === "player" ? parts[4] : view === "players" || view === "graph" || view === "matchups" || view === "about" ? parts[3] : undefined;
 
     const [ranking, games, teams] = await Promise.all([
       loadRanking(season, snapId),
@@ -247,7 +247,7 @@ async function route() {
         : view === "team"
           ? teamView(ctx, teamId!)
           : view === "about"
-            ? aboutView(ctx)
+            ? aboutView(ctx, extra, parts[4])
             : view === "matchups"
               ? matchupsView(ctx, extra)
               : listView(ctx, (fn) => (cleanup = fn));

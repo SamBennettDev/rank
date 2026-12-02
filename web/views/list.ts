@@ -1,4 +1,4 @@
-import { type Ctx, fmtScore, rankLabel, record, teamHref } from "../ctx";
+import { type Ctx, fmtScore, href, rankLabel, record, teamHref } from "../ctx";
 import type { RankedTeam } from "../../src/engine/types";
 import { h } from "../dom";
 import { weekStatusNote } from "./week-status";
@@ -201,8 +201,18 @@ export function listView(ctx: Ctx, _onCleanup: (fn: () => void) => void) {
     );
   paintDivisions();
 
+  const NOTE: Record<string, string> = {
+    resume: "What each team has earned: could a typical top-25 team match this record against this schedule?",
+    quality: "How strong each team plays, from scoring margins. Best for predicting games.",
+    schedule: "How hard each team's games were: fewer expected wins for an average team means harder.",
+  };
+  const note = h("p", { class: "board-note" });
   const draw = () => {
     root.dataset.board = board;
+    note.replaceChildren(
+      h("span", {}, NOTE[board] ?? ""),
+      h("a", { href: href(ctx.entry.season, ctx.snapId, "about", board) }, "How it works →"),
+    );
     const teams = field
       .filter(
         (t) =>
@@ -269,6 +279,7 @@ export function listView(ctx: Ctx, _onCleanup: (fn: () => void) => void) {
         "boards",
       ),
     ),
+    note,
     h(
       "div",
       { class: "home-scroll", tabindex: "0", "aria-label": "Teams" },

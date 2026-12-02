@@ -205,9 +205,14 @@ function build(ctx: Ctx, { config, mm }: Model, extra?: string): HTMLElement {
     siteSeg,
     result,
     h(
-      "p",
-      { class: "hint" },
-      "Win chances come from the same model as the game predictions below, fitted to every score this season. The predicted score uses each side's offense and defense ratings for the total and the model's margin for the gap.",
+      "details",
+      { class: "cmp-how" },
+      h("summary", {}, "How is this calculated?"),
+      h(
+        "p",
+        { class: "hint" },
+        "Win chances come from the same model as the game predictions below, fitted to every score this season. The predicted score uses each side's offense and defense ratings for the total and the model's margin for the gap.",
+      ),
     ),
   );
 }

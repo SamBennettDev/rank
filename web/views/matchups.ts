@@ -1,5 +1,5 @@
 import type { MatchupPrediction } from "../../src/engine/types";
-import { type Ctx, rankLabel, seasonLabel, teamHref } from "../ctx";
+import { type Ctx, seasonLabel, teamHref } from "../ctx";
 import { h } from "../dom";
 import { searchIcon } from "../icons";
 import { logo, teamVars } from "../team";
@@ -7,74 +7,48 @@ import { provisionalFlag } from "../visuals";
 import { comparePanel } from "./compare";
 
 export function matchupCard(ctx: Ctx, p: MatchupPrediction) {
-  const home = ctx.byId.get(p.home)!,
-    away = ctx.byId.get(p.away)!;
-  const side = (id: number, name: string) => {
+  const homeWin = p.homeProbability;
+  const fav = homeWin >= 0.5 ? p.home : p.away;
+  const favTeam = ctx.byId.get(fav)!;
+  const by = Math.max(1, Math.round(Math.abs(p.strengthEdge)));
+  const row = (id: number, chance: number) => {
     const team = ctx.byId.get(id)!;
     const published = ctx.ranking.teams.some((t) => t.id === id);
+    const rank = published && team.resumeRank !== null ? `#${team.resumeRank}` : team.classification.toUpperCase();
     return h(
       published ? "a" : "div",
       {
         ...(published ? { href: teamHref(ctx, id) } : {}),
-        class: "matchup-side tv",
+        class: `mc-team tv${id === fav ? " fav" : ""}`,
         style: teamVars(ctx.teams.get(id)?.color),
       },
-      logo(ctx.teams.get(id), 38, { lazy: true }),
-      h(
-        "div",
-        {},
-        h("span", { class: "school", title: name }, name),
-        h(
-          "b",
-          { class: "matchup-score" },
-          published
-            ? (team.height ?? 0).toFixed(3)
-            : team.classification.toUpperCase(),
-        ),
-        h(
-          "span",
-          { class: "matchup-rank" },
-          published
-            ? `#${rankLabel(team.rank, team.tied)} · Quality`
-            : "Opponent",
-        ),
-      ),
+      logo(ctx.teams.get(id), 30, { lazy: true }),
+      h("span", { class: "mc-name" }, h("small", {}, rank), h("b", {}, team.school), id === p.home && !p.neutralSite ? h("em", {}, "home") : ""),
+      h("span", { class: "mc-pct" }, `${Math.round(chance * 100)}%`),
     );
   };
   return h(
     "article",
-    { class: "panel matchup" },
+    { class: "panel mc" },
     h(
       "div",
-      { class: "matchup-meta" },
+      { class: "mc-meta" },
       h(
         "time",
         { datetime: p.startDate },
-        new Date(p.startDate).toLocaleString(undefined, {
-          month: "short",
-          day: "numeric",
-          hour: "numeric",
-          minute: "2-digit",
-        }),
+        new Date(p.startDate).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }),
       ),
-      h(
-        "span",
-        { class: "scope-label" },
-        p.neutralSite ? "Neutral" : "Home field",
-        p.provisional ? provisionalFlag() : "",
-      ),
+      h("span", {}, p.neutralSite ? "Neutral site" : "", p.provisional ? provisionalFlag() : ""),
     ),
+    row(p.away, 1 - homeWin),
+    row(p.home, homeWin),
     h(
       "div",
-      { class: "matchup-contest" },
-      side(p.away, away.school),
-      h(
-        "span",
-        { class: "contest-divider", "aria-hidden": "true" },
-        p.neutralSite ? "vs" : "at",
-      ),
-      side(p.home, home.school),
+      { class: "mc-bar", role: "img", "aria-label": `${ctx.byId.get(p.away)!.school} ${Math.round((1 - homeWin) * 100)}%, ${ctx.byId.get(p.home)!.school} ${Math.round(homeWin * 100)}%` },
+      h("i", { class: "tv", style: `${teamVars(ctx.teams.get(p.away)?.color)};width:${((1 - homeWin) * 100).toFixed(1)}%` }),
+      h("i", { class: "tv", style: `${teamVars(ctx.teams.get(p.home)?.color)};width:${(homeWin * 100).toFixed(1)}%` }),
     ),
+    h("p", { class: "mc-line" }, h("b", {}, `${favTeam.school} by ${by}`), ` · wins ${Math.round(Math.max(homeWin, 1 - homeWin) * 100)}% of the time`),
   );
 }
 
