@@ -195,26 +195,39 @@ export function explainer(
       h("span", {}, h("i", { class: "k-seg l" }), "Loss pulls down"),
     );
 
-    // margin -> pull curve, with this team's games on it
-    const W = 320, H = 170, L = 34, R = 310, T = 12, B = 140;
+    // what each extra point of margin is worth, with where this team's games ended
+    const W = 320, H = 176, L = 30, R = 312, T = 22, B = 140;
     const maxM = Math.max(35, Math.ceil(Math.max(...lines.map((l) => l.margin)) / 7) * 7);
-    const xs = (m: number) => L + (m / maxM) * (R - L), ys = (v: number) => B - (v / marginGap(maxM)) * (B - T);
-    const curve = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "hx-svg", role: "img", "aria-label": "Points of pull by margin of victory" });
-    let d = `M${L},${B}`;
-    for (let m = 1; m <= maxM; m++) d += ` L${xs(m).toFixed(1)},${ys(marginGap(m)).toFixed(1)}`;
-    curve.append(svg("line", { x1: L, y1: B, x2: R, y2: B, class: "ax" }), svg("line", { x1: L, y1: T, x2: L, y2: B, class: "ax" }));
-    curve.append(svg("path", { d, class: "curve" }));
-    for (let m = 0; m <= maxM; m += 7) {
-      const t = svg("text", { x: xs(m), y: B + 14, "text-anchor": "middle", class: "lbl" });
-      t.textContent = String(m);
+    const worth = (m: number) => marginGap(m) - (m > 1 ? marginGap(m - 1) : 0);
+    const bw = (R - L) / maxM;
+    const xs = (m: number) => L + (m - 0.5) * bw, ys = (v: number) => B - (v / 100) * (B - T);
+    const curve = svg("svg", { viewBox: `0 0 ${W} ${H}`, class: "hx-svg", role: "img", "aria-label": "What each extra point of winning margin is worth" });
+    for (const v of [0, 50, 100]) {
+      curve.append(svg("line", { x1: L, y1: ys(v), x2: R, y2: ys(v), class: v ? "ax dash" : "ax" }));
+      const t = svg("text", { x: L - 5, y: ys(v) + 3, "text-anchor": "end", class: "lbl" });
+      t.textContent = String(v);
       curve.append(t);
     }
-    const yl = svg("text", { x: 4, y: T + 4, class: "lbl" });
-    yl.textContent = "pull";
+    const marks = [1, 7, 14, 28].filter((m) => m <= maxM);
+    for (let m = 1; m <= maxM; m++)
+      curve.append(svg("rect", { x: L + (m - 1) * bw + 0.6, y: ys(worth(m)), width: Math.max(0.8, bw - 1.2), height: B - ys(worth(m)), rx: 1, class: marks.includes(m) ? "pbar on" : "pbar" }));
+    for (const m of marks) {
+      const t = svg("text", { x: xs(m), y: ys(worth(m)) - 5, "text-anchor": "middle", class: "val" });
+      t.textContent = String(Math.round(worth(m)));
+      curve.append(t);
+    }
+    for (let m = 7; m <= maxM; m += 7) {
+      const t = svg("text", { x: xs(m), y: B + 13, "text-anchor": "middle", class: "lbl" });
+      t.textContent = `${m}th`;
+      curve.append(t);
+    }
+    const first = svg("text", { x: xs(1), y: B + 13, "text-anchor": "middle", class: "lbl" });
+    first.textContent = "1st";
     const xl = svg("text", { x: R, y: H - 2, "text-anchor": "end", class: "lbl" });
-    xl.textContent = "margin (pts)";
-    curve.append(yl, xl);
-    for (const l of lines) curve.append(svg("circle", { cx: xs(l.margin), cy: ys(marginGap(l.margin)), r: 4.5, class: l.won ? "pt w" : "pt l" }));
+    xl.textContent = "point of the margin";
+    curve.append(first, xl);
+    for (const l of lines)
+      curve.append(svg("path", { d: `M${xs(l.margin)},${B + 17} l-4,6 h8 z`, class: l.won ? "pt w" : "pt l" }));
 
     // strength -> quality curve
     const S = Math.max(2500, Math.ceil(Math.abs(strength) / 500) * 500 + 500);
@@ -246,7 +259,8 @@ export function explainer(
     return [
       step(1, "Every game sets a target", h("div", {}, key, h("div", { class: "hx-scroll" }, springs)),
         h("span", {}, "Opponent's strength, plus the margin's pull after a win (minus after a loss). ", h("b", {}, `${me.school} settles at the average: ${fmt(strength)}.`)), true),
-      step(2, "Bigger wins count less", curve, `Pull = 100 × margin^0.75. A 14-point win pulls 724, not double a 7-point win's 430.`),
+      step(2, "Each extra point is worth less", curve,
+        h("span", {}, "The 1st point of a win is worth 100, the 14th about 39, the 28th about 33. ", h("b", {}, "▲ marks where each game ended."), " Total pull = 100 × margin^0.75.")),
       step(3, "Strength becomes 0–100", logi,
         h("span", {}, `${fmt(sum)} ÷ (${rows.length} + ${shrink}) = ${fmt(strength)} → `, h("b", {}, `beats an average team ${(me.height ?? 0).toFixed(1)}% of the time`))),
     ];

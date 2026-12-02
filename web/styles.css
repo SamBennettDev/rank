@@ -1192,3 +1192,6 @@ a.wk-team:hover span { text-decoration: underline; }
 .board-note { margin: 2px 0 10px; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; color: var(--muted); line-height: 1.4; }
 .board-note a { color: var(--brand); font-weight: 600; white-space: nowrap; text-decoration: none; }
 .hx-svg { max-width: 440px; margin: 0 auto; }
+.hx-svg .pbar { fill: color-mix(in srgb, var(--ta) 45%, var(--surface)); }
+.hx-svg .pbar.on { fill: var(--ta); }
+.hx-svg .val { font: 800 12px var(--display); fill: var(--text); }
