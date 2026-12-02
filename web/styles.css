@@ -1195,3 +1195,13 @@ a.wk-team:hover span { text-decoration: underline; }
 .hx-svg .pbar { fill: color-mix(in srgb, var(--ta) 45%, var(--surface)); }
 .hx-svg .pbar.on { fill: var(--ta); }
 .hx-svg .val { font: 800 12px var(--display); fill: var(--text); }
+
+/* player + game logs */
+.calc-acc { padding: 14px 16px; }
+.calc-acc > .panel { box-shadow: none; border: 0; padding: 12px 0 0; background: transparent; }
+.calc-acc .section-heading { display: none; }
+.glog .gtable { overflow-x: auto; }
+.glog .gtable > .grow { min-width: 520px; }
+.games-title { font: 700 13px var(--display); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+.ladder.games .lhead > div:first-child, .ladder.games .wk { white-space: nowrap; }
+.ladder.games > .games-title { padding: 16px 16px 4px; margin: 0; }

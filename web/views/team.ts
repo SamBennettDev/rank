@@ -417,6 +417,7 @@ function gameLog(ctx: Ctx, teamId: number, games: Edge[]): HTMLElement {
   return h(
     "section",
     { class: "ladder games" },
+    h("h2", { class: "games-title" }, "Season"),
     h(
       "div",
       { class: "lhead" },
@@ -424,7 +425,7 @@ function gameLog(ctx: Ctx, teamId: number, games: Edge[]): HTMLElement {
       h("div"),
       h("div", {}, "Opponent"),
       h("div", {}, "Result"),
-      h("div", { class: "r", title: "Result against a top-25 team: a win gains 1 − its chance of winning the game, a loss costs that chance" }, "vs Top 25"),
+      h("div", { class: "r", title: "What the game did for the résumé, against a typical top-25 team: a win gains 1 − that team's chance of winning it, a loss costs that chance" }, "Résumé +/−"),
     ),
     ...rows,
   );
