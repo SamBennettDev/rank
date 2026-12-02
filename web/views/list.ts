@@ -1,4 +1,4 @@
-import { type Ctx, fmtScore, href, rankLabel, record, teamHref } from "../ctx";
+import { benchName, type Ctx, fmtScore, href, rankLabel, record, teamHref } from "../ctx";
 import type { RankedTeam } from "../../src/engine/types";
 import { h } from "../dom";
 import { weekStatusNote } from "./week-status";
@@ -202,7 +202,7 @@ export function listView(ctx: Ctx, _onCleanup: (fn: () => void) => void) {
   paintDivisions();
 
   const NOTE: Record<string, string> = {
-    resume: "What each team has earned: could a typical top-25 team match this record against this schedule?",
+    resume: `What each team has earned: could ${benchName(ctx).short} match this record against this schedule?`,
     quality: "How strong each team plays, from scoring margins. Best for predicting games.",
     schedule: "How hard each team's games were: fewer expected wins for an average team means harder.",
   };

@@ -17,7 +17,7 @@ import {
 } from "../players";
 import { logo, shortConf, teamVars } from "../team";
 
-let remembered: { level: "all" | "fbs" | "fcs"; q: string } = { level: "all", q: "" };
+let remembered: { level: "all" | "fbs" | "fcs"; q: string } = { level: "fbs", q: "" };
 
 export function playersView(ctx: Ctx, groupParam?: string): HTMLElement {
   const group: Group = GROUPS.includes(groupParam as Group) ? (groupParam as Group) : "QB";
@@ -65,10 +65,10 @@ function board(ctx: Ctx, file: PlayersFile, group: Group): HTMLElement {
   const cols = file.groupStats[group];
   const statCols = STAT_COLS[group];
   const list = file.boards[group];
-  const top = list[0];
   const maxValue = Math.max(0.01, ...list.map((p) => Math.abs(p.valuePerGame)));
 
   const tbody = h("div", { class: "prows" });
+  const leaderSlot = h("div", { class: "pleader-slot" });
   const count = h("span", { class: "muted" });
   const render = () => {
     const q = remembered.q.trim().toLowerCase();
@@ -77,8 +77,11 @@ function board(ctx: Ctx, file: PlayersFile, group: Group): HTMLElement {
       if (remembered.level !== "all" && t?.classification !== remembered.level) return false;
       return !q || p.name.toLowerCase().includes(q) || (t?.school ?? "").toLowerCase().includes(q);
     });
+    const level = remembered.level === "all" ? "" : remembered.level.toUpperCase();
     count.textContent = `${rows.length} of the top ${list.length} · ${file.counts[group].toLocaleString()} rated`;
-    tbody.replaceChildren(...rows.map((p) => row(ctx, p, cols, statCols, maxValue)));
+    // Rank within the division shown; the Division I rank stays on hover and on the player page.
+    tbody.replaceChildren(...rows.map((p, i) => row(ctx, p, cols, statCols, maxValue, q ? p.rank : i + 1)));
+    leaderSlot.replaceChildren(!q && rows[0] ? leader(ctx, rows[0], cols, group, level) : "");
     if (!rows.length) tbody.append(h("p", { class: "hint pad" }, "No players match."));
   };
   const levelSeg = h(
@@ -123,7 +126,7 @@ function board(ctx: Ctx, file: PlayersFile, group: Group): HTMLElement {
   return h(
     "div",
     {},
-    top ? leader(ctx, top, cols, group) : "",
+    leaderSlot,
     h(
       "div",
       { class: "ptools" },
@@ -144,14 +147,14 @@ function board(ctx: Ctx, file: PlayersFile, group: Group): HTMLElement {
   );
 }
 
-function leader(ctx: Ctx, p: PlayerSummary, cols: string[], group: Group): HTMLElement {
+function leader(ctx: Ctx, p: PlayerSummary, cols: string[], group: Group, level: string): HTMLElement {
   const t = ctx.teams.get(p.teamId);
   const s = (n: string) => stat(cols, p.totals, n);
   return h(
     "a",
     { class: "pleader tv", href: playerHref(ctx, p.teamId, p.id), style: teamVars(t?.color) },
     logo(t, 260, { className: "wm" }),
-    h("div", { class: "pl-rank" }, h("small", {}, `No. 1 ${group}`), h("b", {}, "1")),
+    h("div", { class: "pl-rank" }, h("small", {}, `No. 1 ${level ? `${level} ` : ""}${group}`), h("b", {}, "1")),
     h(
       "div",
       { class: "pl-id" },
@@ -167,14 +170,14 @@ function leader(ctx: Ctx, p: PlayerSummary, cols: string[], group: Group): HTMLE
   );
 }
 
-function row(ctx: Ctx, p: PlayerSummary, cols: string[], statCols: (typeof STAT_COLS)[Group], maxValue: number): HTMLElement {
+function row(ctx: Ctx, p: PlayerSummary, cols: string[], statCols: (typeof STAT_COLS)[Group], maxValue: number, place: number): HTMLElement {
   const t = ctx.teams.get(p.teamId);
   const s = (n: string) => stat(cols, p.totals, n);
   const w = (Math.abs(p.valuePerGame) / maxValue) * 100;
   return h(
     "a",
     { class: `prow g-${p.group}`, href: playerHref(ctx, p.teamId, p.id) },
-    h("div", { class: "c-rank" }, String(p.rank)),
+    h("div", { class: "c-rank", title: `#${p.rank} in Division I` }, String(place)),
     h(
       "div",
       { class: "c-player" },

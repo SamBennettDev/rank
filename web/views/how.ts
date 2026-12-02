@@ -6,7 +6,7 @@
  */
 import { marginGap, quality } from "../../src/engine/springs";
 import type { RankedTeam } from "../../src/engine/types";
-import { breakdown, type Ctx, rankLabel, record } from "../ctx";
+import { benchName, breakdown, type Ctx, rankLabel, record } from "../ctx";
 import { h, svg } from "../dom";
 import { logo, teamVars } from "../team";
 
@@ -281,7 +281,7 @@ export function explainer(
         );
         return h(
           "div",
-          { class: "hx-ringitem", title: `${l.opponent.school}: a top-25 team wins ${pct(l.chance)}` },
+          { class: "hx-ringitem", title: `${l.opponent.school}: ${benchName(ctx).short} wins ${pct(l.chance)}` },
           h("div", { class: "hx-ringwrap" }, ring, h("b", {}, pct(l.chance))),
           logo(ctx.teams.get(l.opponent.id), 22, { lazy: true }),
           result(l.won, l),
@@ -318,9 +318,9 @@ export function explainer(
       h("span", { class: "tile total" }, h("b", {}, (me.resume ?? 0).toFixed(1)), h("small", {}, `#${me.resumeRank} of ${divN}`)),
     );
     return [
-      step(1, `A top-25 team plays ${me.school}'s games`, rings, `Its chance to win each one (benchmark strength ${fmt(bench)}). Margins don't matter here.`, true),
+      step(1, `${benchName(ctx).cap} plays ${me.school}'s games`, rings, `Its chance to win each one (${benchName(ctx).note}, strength ${fmt(bench)}). Margins don't matter here.`, true),
       step(2, "Every record it could finish with", hist, h("span", {}, "Shaded: worse than ", h("b", {}, record(me)), ".")),
-      step(3, "How often it does worse", eq, `Résumé = worse + half of ties. Close to 100 means few top-25 teams could match it.`),
+      step(3, "How often it does worse", eq, `Résumé = worse + half of ties. Close to 100 means ${benchName(ctx).short} would rarely match it.`),
     ];
   };
 

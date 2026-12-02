@@ -1,6 +1,7 @@
 import type { Edge, Ranking } from "../../src/engine/types";
 import {
   type Ctx,
+  benchName,
   METRIC_HINT,
   METRIC_LABEL,
   board,
@@ -408,7 +409,7 @@ function gameLog(ctx: Ctx, teamId: number, games: Edge[]): HTMLElement {
         "span",
         {
           class: `r ${l.won ? "pos" : "neg"}`,
-          title: `A typical top-25 team beats ${o.school} ${(100 * l.chance).toFixed(0)}% of the time; ${l.won ? "winning gains" : "losing costs"} ${Math.abs(l.value).toFixed(2)}.`,
+          title: `${benchName(ctx).cap} beats ${o.school} ${(100 * l.chance).toFixed(0)}% of the time; ${l.won ? "winning gains" : "losing costs"} ${Math.abs(l.value).toFixed(2)}.`,
         },
         `${l.value >= 0 ? "+" : "−"}${Math.abs(l.value).toFixed(2)}`,
       ),
@@ -425,7 +426,7 @@ function gameLog(ctx: Ctx, teamId: number, games: Edge[]): HTMLElement {
       h("div"),
       h("div", {}, "Opponent"),
       h("div", {}, "Result"),
-      h("div", { class: "r", title: "What the game did for the résumé, against a typical top-25 team: a win gains 1 − that team's chance of winning it, a loss costs that chance" }, "Résumé +/−"),
+      h("div", { class: "r", title: `What the game did for the résumé, against ${benchName(ctx).short}: a win gains 1 − that team's chance of winning it, a loss costs that chance` }, "Résumé +/−"),
     ),
     ...rows,
   );

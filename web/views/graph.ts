@@ -256,6 +256,12 @@ export function graphView(
       zoomIdentity.translate((W - L.width * k) / 2, ty).scale(k),
     );
   };
+  // Phones: start readable (labels at least ~85% size) at the top of the board; pan to see more.
+  const initial = () => {
+    const W = canvas.clientWidth || 1000;
+    if (W >= 720 || W / L.width >= 0.85) return fit();
+    z.transform(sel, zoomIdentity.translate(8, 0).scale(0.85));
+  };
   const centerOn = (id: number) => {
     const p = P(id);
     const W = canvas.clientWidth;
@@ -581,7 +587,7 @@ export function graphView(
 
   defaultPanel();
   drawEdges();
-  requestAnimationFrame(fit);
+  requestAnimationFrame(initial);
   return h(
     "div",
     { class: "gshell" },

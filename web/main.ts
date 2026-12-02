@@ -80,7 +80,7 @@ function renderChrome(ctx: Ctx, view: View, teamId?: number, extra?: string) {
       snap,
       view,
       view === "team" || view === "player" ? teamId : undefined,
-      view === "player" || view === "players" || view === "graph" || view === "matchups" ? extra : undefined,
+      view === "player" || view === "players" || view === "graph" || view === "matchups" || view === "about" ? extra : undefined,
     ));
   // College football and the NFL switch from the header at every screen width.
   const leagueOf = (x: SeasonIndexEntry) => x.league ?? "cfb";

@@ -202,3 +202,9 @@ export function board(ctx: Ctx, metric: Metric): BoardEntry[] {
     tied: list.filter((x) => x.value === e.value).length > 1,
   }));
 }
+
+/** How the résumé benchmark is named: a top-25 team in college, an above-average team in the NFL (top 25 of 32). */
+export const benchName = (ctx: Ctx) =>
+  ctx.entry.league
+    ? { short: "an above-average team", cap: "An above-average team", note: "the average of the top 25 of 32 teams" }
+    : { short: "a top-25 team", cap: "A top-25 team", note: "a typical top-25 team" };
