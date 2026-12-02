@@ -10,7 +10,7 @@ import type { RankedTeam, Ranking, SeasonConfig } from "../../src/engine/types";
 import { type Ctx, href, record } from "../ctx";
 import { h } from "../dom";
 import { fetchText, seasonFiles } from "../store";
-import { logo, teamVars } from "../team";
+import { logo, teamName, teamVars } from "../team";
 
 type Model = { config: SeasonConfig; mm: ReturnType<typeof snapshotMatchups> };
 const models = new WeakMap<Ranking, Promise<Model>>();
@@ -112,7 +112,7 @@ function build(ctx: Ctx, { config, mm }: Model, extra?: string): HTMLElement {
         "div",
         { class: "cmp-team" },
         logo(ctx.teams.get(t.id), 44),
-        h("b", {}, t.school),
+        h("b", {}, teamName(ctx.entry.league, t.school)),
         h(
           "span",
           {},

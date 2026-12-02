@@ -16,7 +16,7 @@ import {
 } from "../ctx";
 import { h, svg } from "../dom";
 import { arrowLeft } from "../icons";
-import { logo, shortConf, teamVars } from "../team";
+import { logo, shortConf, teamName, teamVars } from "../team";
 import { loadRanking } from "../store";
 import { matchupCard } from "./matchups";
 import { explainer } from "./how";
@@ -89,7 +89,7 @@ export function teamView(ctx: Ctx, teamId: number): HTMLElement {
           h(
             "div",
             { class: "team-hero-meta" },
-            `${shortConf(team.conference)} · ${team.classification.toUpperCase()} · ${seasonLabel(ctx.entry)}${((t) => (t ? ` · through ${t.short}` : ""))(dataThrough(ctx))}`,
+            `${shortConf(team.conference)}${ctx.entry.league ? "" : ` · ${team.classification.toUpperCase()}`} · ${seasonLabel(ctx.entry)}${((t) => (t ? ` · through ${t.short}` : ""))(dataThrough(ctx))}`,
           ),
         ),
       ),
@@ -389,7 +389,8 @@ function gameLog(ctx: Ctx, teamId: number, games: Edge[]): HTMLElement {
         h(
           "span",
           { class: "n" },
-          `${l.where === -1 ? "at" : "vs"} ${o.school}`,
+          `${l.where === -1 ? "at" : "vs"} `,
+          teamName(ctx.entry.league, o.school),
         ),
         h(
           "span",

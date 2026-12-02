@@ -2,7 +2,7 @@ import type { MatchupPrediction } from "../../src/engine/types";
 import { type Ctx, seasonLabel, teamHref } from "../ctx";
 import { h } from "../dom";
 import { searchIcon } from "../icons";
-import { logo, teamVars } from "../team";
+import { logo, teamName, teamVars } from "../team";
 import { provisionalFlag } from "../visuals";
 import { comparePanel } from "./compare";
 
@@ -23,7 +23,13 @@ export function matchupCard(ctx: Ctx, p: MatchupPrediction) {
         style: teamVars(ctx.teams.get(id)?.color),
       },
       logo(ctx.teams.get(id), 30, { lazy: true }),
-      h("span", { class: "mc-name" }, h("small", {}, rank), h("b", {}, team.school), id === p.home && !p.neutralSite ? h("em", {}, "home") : ""),
+      h(
+        "span",
+        { class: "mc-name" },
+        h("small", {}, rank),
+        h("b", {}, teamName(ctx.entry.league, team.school)),
+        id === p.home && !p.neutralSite ? h("em", { title: "Home team", "aria-label": "home" }, homeIcon()) : "",
+      ),
       h("span", { class: "mc-pct" }, `${Math.round(chance * 100)}%`),
     );
   };
@@ -119,4 +125,16 @@ export function matchupsView(ctx: Ctx, extra?: string) {
   );
   draw();
   return root;
+}
+
+/** A small house for the home team. */
+function homeIcon(): SVGSVGElement {
+  const NS = "http://www.w3.org/2000/svg";
+  const s = document.createElementNS(NS, "svg");
+  s.setAttribute("viewBox", "0 0 12 12"); s.setAttribute("width", "11"); s.setAttribute("height", "11"); s.setAttribute("aria-hidden", "true");
+  const p = document.createElementNS(NS, "path");
+  p.setAttribute("d", "M1.5 6 6 2l4.5 4M3 5v5h2.2V7.5h1.6V10H9V5");
+  p.setAttribute("fill", "none"); p.setAttribute("stroke", "currentColor"); p.setAttribute("stroke-width", "1.4"); p.setAttribute("stroke-linejoin", "round");
+  s.append(p);
+  return s;
 }

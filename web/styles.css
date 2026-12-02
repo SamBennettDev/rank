@@ -1264,3 +1264,41 @@ a.wk-team:hover span { text-decoration: underline; }
   .games .grow2 .r { grid-area: r; justify-self: end; font-size: 12px; }
 }
 .wk-caret { font-style: normal; font-size: 10px; opacity: .8; margin-left: -2px; } .wkstat[open] .wk-caret { transform: rotate(180deg); }
+
+/* ---- 320–420px: names fit instead of being cut ---- */
+@media (max-width: 420px) {
+  .city { display: none; }
+  .mc-name em { display: inline-flex; color: var(--muted); }
+  .team-hero-meta { white-space: normal; }
+}
+@media (max-width: 360px) {
+  .hr-name { flex-direction: column; align-items: flex-start; gap: 0; }
+  .hr-name b { font-size: 14.5px; line-height: 1.2; }
+  .hr-name .hr-rec { font-size: 11px; }
+  .prow .nm { font-size: 14px; }
+  .mc-name b { font-size: 14px; }
+  .uprow .txt .bt { font-size: 11px; }
+  .hx-step > figcaption b { font-size: 15px; }
+}
+.glog .gtable > .grow { min-width: 600px; }
+.glog .gtable > .grow { min-width: 760px; grid-template-columns: 54px minmax(230px, 1.8fr) repeat(var(--cols, 8), minmax(52px, .6fr)); }
+@media (max-width: 360px) {
+  .pladder .phead, .pladder .prow { grid-template-columns: 26px minmax(0, 1fr) 62px; gap: 6px; padding: 0 10px 0 6px; }
+  .pladder .prow .c-value b { font-size: 15px; }
+  .mc-name small { font-size: 10px; }
+}
+.glog .gtable > .grow { grid-template-columns: 54px minmax(250px, 1.8fr) repeat(var(--cols, 8), minmax(52px, .6fr)); min-width: 780px; }
+.atable .arow { grid-template-columns: 54px minmax(240px, 1.8fr) repeat(3, minmax(64px, .7fr)) minmax(120px, 1fr); }
+@media (max-width: 720px) { .atable .arow { min-width: 680px; } }
+@media (max-width: 360px) { .prow .nm { font-size: 13.5px; } }
+
+/* ---- comfortable tap targets on touch screens ---- */
+@media (max-width: 720px) {
+  .seg button, .home-seg button, .cmp-site button { min-height: 38px; }
+  .foot-links a, .foot-note a, .team-how .scope-label, .files a, .tplayers h3 a { display: inline-flex; align-items: center; min-height: 36px; }
+  .home-search input { min-height: 40px; }
+}
+@media (max-width: 720px) { .gtools .seg a, .gtools .seg button { min-height: 38px; display: inline-flex; align-items: center; } }
+.home-conf select, .home-conf { white-space: nowrap; }
+@media (max-width: 360px) { .home-search { flex-basis: 120px; padding: 0 12px; } .home-conf select { font-size: 14px; text-overflow: ellipsis; } }
+@media (max-width: 360px) { .home-conf select { font-size: 13px; } }

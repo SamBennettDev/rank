@@ -210,3 +210,15 @@ const SHORT: Record<string, string> = {
   "Sun Belt": "Sun Belt",
 };
 export const shortConf = (c: string) => SHORT[c] ?? c;
+
+/** A team's name for tight spots: NFL names carry their city in a span that phones hide ("49ers"). */
+export function teamName(league: unknown, school: string): Node {
+  const cut = school.lastIndexOf(" ");
+  if (!league || cut < 0) return document.createTextNode(school);
+  const wrap = document.createElement("span");
+  const city = document.createElement("span");
+  city.className = "city";
+  city.textContent = school.slice(0, cut + 1);
+  wrap.append(city, school.slice(cut + 1));
+  return wrap;
+}
