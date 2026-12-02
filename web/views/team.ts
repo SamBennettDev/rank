@@ -112,7 +112,7 @@ export function teamView(ctx: Ctx, teamId: number): HTMLElement {
         stat(
           "Schedule",
           team.scheduleRank === null ? "—" : `#${team.scheduleRank}`,
-          team.schedule === null ? "" : `hardest · ${team.schedule.toFixed(1)}/${team.wins + team.losses} avg wins`,
+          team.schedule === null ? "" : `${team.schedule.toFixed(1)}/${team.wins + team.losses} avg wins`,
         ),
       ),
     ),

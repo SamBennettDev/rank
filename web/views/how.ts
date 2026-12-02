@@ -262,7 +262,7 @@ export function explainer(
     lab(sx(0) + 6, qy(0.5) + 16, "average team = 50", "lbl", "start");
     return [
       step(1, "Every game sets a target", h("div", { class: "hx-scroll" }, springs), { wide: true }),
-      step(2, "Each extra point counts less", curve),
+      step(2, "Each point counts less", curve),
       step(3, "Strength becomes 0–100", logi),
     ];
   };
@@ -321,8 +321,8 @@ export function explainer(
       h("span", { class: "tile total" }, h("b", {}, (me.resume ?? 0).toFixed(1)), h("small", {}, `#${me.resumeRank} of ${divN}`)),
     );
     return [
-      step(1, `${ctx.entry.league ? "Good team's" : "Top-25 team's"} win chances`, rings, { wide: true }),
-      step(2, "Every record it could finish", hist),
+      step(1, `${ctx.entry.league ? "Good team's" : "Top-25 team's"} odds`, rings, { wide: true }),
+      step(2, "Every possible record", hist),
       step(3, "How often it does worse", eq),
     ];
   };
@@ -364,7 +364,7 @@ export function explainer(
       h("div", { class: "ends" }, h("span", {}, "← Harder"), h("span", {}, "Easier →")),
     );
     return [
-      step(1, "Average team's win chances", h("div", {}, cols, h("div", { class: "hx-ends" }, h("span", {}, "← hardest"), h("span", {}, "easiest →"))), { wide: true }),
+      step(1, "Average team's odds", h("div", {}, cols, h("div", { class: "hx-ends" }, h("span", {}, "← hardest"), h("span", {}, "easiest →"))), { wide: true }),
       step(2, "Add them up", h("div", {}, coins, total)),
       step(3, "Against every schedule", strip),
     ];

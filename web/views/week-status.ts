@@ -85,6 +85,7 @@ export function weekStatusChip(ctx: Ctx): HTMLElement | "" {
       h("i", { class: "wk-dot", "aria-hidden": "true" }),
       h("span", { class: "long" }, "In progress · "),
       `${s.pending.length} left`,
+      h("i", { class: "wk-caret", "aria-hidden": "true" }, "▾"),
     ),
     h(
       "div",
@@ -93,23 +94,5 @@ export function weekStatusChip(ctx: Ctx): HTMLElement | "" {
       h("ul", { class: "wk-list" }, ...s.pending.map((g) => gameRow(ctx, g, now))),
       h("p", { class: "wk-foot" }, "Rankings update within the hour after each final."),
     ),
-  );
-}
-
-/** The note at the top of the rankings board while the week is still being played. */
-export function weekStatusNote(ctx: Ctx): HTMLElement | "" {
-  const s = weekStatus(ctx);
-  if (!s || s.final) return "";
-  const now = Date.now();
-  return h(
-    "section",
-    { class: "wknote", role: "status" },
-    h(
-      "p",
-      {},
-      h("b", {}, `${weekName(ctx)} is still in progress.`),
-      ` ${summary(s)}. These rankings will move as the last ${s.pending.length === 1 ? "game finishes" : `${s.pending.length} finish`}.`,
-    ),
-    h("ul", { class: "wk-list wk-inline" }, ...s.pending.map((g) => gameRow(ctx, g, now))),
   );
 }

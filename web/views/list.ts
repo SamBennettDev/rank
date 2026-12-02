@@ -1,7 +1,6 @@
 import { type Ctx, fmtScore, rankLabel, record, teamHref } from "../ctx";
 import type { RankedTeam } from "../../src/engine/types";
 import { h } from "../dom";
-import { weekStatusNote } from "./week-status";
 import { searchIcon } from "../icons";
 import { logo, shortConf } from "../team";
 import { provisionalFlag } from "../visuals";
@@ -135,7 +134,9 @@ export function listView(ctx: Ctx, _onCleanup: (fn: () => void) => void) {
       h(
         "span",
         { class: "hr-name" },
-        h("b", {}, t.school),
+        ctx.entry.league && t.school.includes(" ")
+          ? h("b", {}, h("span", { class: "city" }, t.school.slice(0, t.school.lastIndexOf(" ") + 1)), t.school.slice(t.school.lastIndexOf(" ") + 1))
+          : h("b", {}, t.school),
         t.provisional ? provisionalFlag() : "",
         h("span", { class: "hr-rec" }, record(t)),
       ),
@@ -231,7 +232,6 @@ export function listView(ctx: Ctx, _onCleanup: (fn: () => void) => void) {
   };
 
   root.append(
-    weekStatusNote(ctx),
     h(
       "div",
       { class: "home-tools" },

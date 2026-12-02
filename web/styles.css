@@ -1241,3 +1241,26 @@ a.wk-team:hover span { text-decoration: underline; }
 .pl-line::-webkit-scrollbar { display: none; }
 .pl-line > span { flex: none; }
 .cmp-team span { white-space: nowrap; }
+
+/* ---- small-phone audit fixes ---- */
+.leagues button { min-height: 36px; height: auto; }
+.back { min-height: 36px; }
+.mc-team { min-height: 36px; }
+.hx-hist .hb small { font-size: 10px; }
+@media (max-width: 480px) {
+  .hx-hist .hb:nth-child(odd):not(.same) small { visibility: hidden; }
+  .pl-rank small { display: none; }
+}
+@media (max-width: 420px) {
+  .rk-nfl .city, .home-scroll .hr-name .city { display: none; }
+  /* game log rows: two lines instead of squeezed columns */
+  .games .lhead { display: none; }
+  .games .grow2 { grid-template-columns: 30px 28px minmax(0, 1fr) auto; grid-template-areas: "wk logo op pill" "wk logo op r"; row-gap: 2px; padding: 8px 12px; height: auto; min-height: 56px; }
+  .games .grow2 .wk { grid-area: wk; }
+  .games .grow2 .logo { grid-area: logo; width: 28px !important; height: 28px !important; }
+  .games .grow2 .op { grid-area: op; min-width: 0; }
+  .games .grow2 .op .n, .games .grow2 .op .c { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .games .grow2 .pill { grid-area: pill; justify-self: end; }
+  .games .grow2 .r { grid-area: r; justify-self: end; font-size: 12px; }
+}
+.wk-caret { font-style: normal; font-size: 10px; opacity: .8; margin-left: -2px; } .wkstat[open] .wk-caret { transform: rotate(180deg); }
