@@ -283,28 +283,6 @@ export function graphView(
       .slice(0, 12);
     panel.replaceChildren(
       h(
-        "details",
-        { class: "sec cmp-how" },
-        h("summary", {}, "How to read it"),
-        h(
-          "p",
-          {},
-          "Height = résumé (0–100), and the rank numbers are résumé ranks. Each line is a game between its winner and its loser. Columns = conferences.",
-        ),
-        ctx.ranking.manifest.connectedComponents > 1
-          ? h(
-              "p",
-              { class: "hint" },
-              `${ctx.ranking.manifest.connectedComponents} disconnected groups · limited evidence`,
-            )
-          : "",
-        h(
-          "p",
-          {},
-          "Tap a team. Green = wins; red = losses. Scroll to pan; pinch to zoom.",
-        ),
-      ),
-      h(
         "div",
         { class: "sec" },
         h("h3", {}, "Biggest upsets"),

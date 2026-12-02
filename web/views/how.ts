@@ -42,14 +42,16 @@ function scheduleBenchmark(target: number, opp: number[], scale: number): number
   return (lo + hi) / 2;
 }
 
-const step = (n: number, title: string, body: Node, caption?: Node | string, wide = false) =>
+/** One step: a number, a short title, an optional key chip, and the picture. No paragraphs. */
+const step = (n: number, title: string, body: Node, opts: { tag?: string; wide?: boolean } = {}) =>
   h(
     "figure",
-    { class: `hx-step${wide ? " wide" : ""}` },
-    h("figcaption", {}, h("span", { class: "hx-n" }, String(n)), h("b", {}, title)),
+    { class: `hx-step${opts.wide ? " wide" : ""}` },
+    h("figcaption", {}, h("span", { class: "hx-n" }, String(n)), h("b", {}, title), opts.tag ? h("span", { class: "hx-tag" }, opts.tag) : ""),
     body,
-    caption ? h("p", { class: "hx-cap" }, caption) : "",
   );
+/** A label pinned onto a picture. */
+const pin = (text: string, style: string, cls = "") => h("span", { class: `hx-note ${cls}`.trim(), style }, text);
 
 export function explainer(
   ctx: Ctx,
@@ -167,11 +169,13 @@ export function explainer(
     const stepSize = span > 3000 ? 1000 : 500;
     const ticks: number[] = [];
     for (let v = Math.ceil(lo / stepSize) * stepSize; v <= hi; v += stepSize) ticks.push(v);
+    // the second pin goes on the biggest push or pull below the first row
+    const callRow = rows.length < 2 ? -1 : rows.slice(1).reduce((b, r, j) => (Math.abs(r.says - r.os) > Math.abs(rows[b]!.says - rows[b]!.os) ? j + 1 : b), 1);
     const springs = h(
       "div",
       { class: "hx-springs" },
-      h("div", { class: "hx-me", style: `--f:${(strength - lo) / (hi - lo)}` }, h("span", {}, `${me.abbreviation || me.school} ${fmt(strength)}`)),
-      ...rows.map((r) =>
+      h("div", { class: "hx-me", style: `--f:${(strength - lo) / (hi - lo)}` }, h("span", { style: (strength - lo) / (hi - lo) > 0.6 ? "transform:translateX(calc(-100% + 10px))" : (strength - lo) / (hi - lo) < 0.4 ? "transform:translateX(-10px)" : "" }, `${me.school} settles at ${fmt(strength)}`)),
+      ...rows.map((r, i) =>
         h(
           "div",
           { class: "hx-row" },
@@ -182,17 +186,12 @@ export function explainer(
             h("i", { class: `seg ${r.l.won ? "w" : "l"}`, style: `left:${X(Math.min(r.os, r.says))};width:calc(${X(Math.max(r.os, r.says))} - ${X(Math.min(r.os, r.says))})` }),
             h("i", { class: "dot", style: `left:${X(r.os)}` }),
             h("i", { class: `tick ${r.l.won ? "w" : "l"}`, style: `left:${X(r.says)}` }),
+            i === 0 ? pin(`${r.l.opponent.abbreviation || r.l.opponent.school} strength ${fmt(r.os)}`, `right:calc(100% - ${X(r.os)} + 12px);top:7px`, "left") : "",
+            i === callRow ? pin(`${r.l.won ? "+" : "−"}${fmt(Math.abs(r.says - r.os))} for ${r.l.won ? "winning" : "losing"} by ${r.l.margin}`, `left:${X((r.os + r.says) / 2)};top:-5px`, "mid") : "",
           ),
         ),
       ),
       h("div", { class: "hx-row axis" }, h("span", {}), h("span", { class: "hx-track" }, ...ticks.map((v) => h("small", { style: `left:${X(v)}` }, fmt(v))))),
-    );
-    const key = h(
-      "div",
-      { class: "hx-key" },
-      h("span", {}, h("i", { class: "k-dot" }), "Opponent"),
-      h("span", {}, h("i", { class: "k-seg w" }), "Win pushes up"),
-      h("span", {}, h("i", { class: "k-seg l" }), "Loss pulls down"),
     );
 
     // what each extra point of margin is worth, with where this team's games ended
@@ -225,7 +224,11 @@ export function explainer(
     first.textContent = "1st";
     const xl = svg("text", { x: R, y: H - 2, "text-anchor": "end", class: "lbl" });
     xl.textContent = "point of the margin";
-    curve.append(first, xl);
+    const tl = svg("text", { x: R, y: 10, "text-anchor": "end", class: "lbl" });
+    tl.textContent = `▲ ${me.school}'s games`;
+    const fl = svg("text", { x: R, y: 24, "text-anchor": "end", class: "lbl" });
+    fl.textContent = "pull = 100 × margin^0.75";
+    curve.append(first, xl, tl, fl);
     for (const l of lines)
       curve.append(svg("path", { d: `M${xs(l.margin)},${B + 17} l-4,6 h8 z`, class: l.won ? "pt w" : "pt l" }));
 
@@ -247,7 +250,6 @@ export function explainer(
       t.textContent = s;
       logi.append(t);
     };
-    lab(sx(0), B + 14, "average team");
     const qv = quality(strength, scale);
     if (qv > 0.5) lab(sx(strength) - 10, qy(qv) + 24, (me.height ?? 0).toFixed(1), "big", "end");
     else lab(sx(strength) + 10, qy(qv) - 10, (me.height ?? 0).toFixed(1), "big", "start");
@@ -256,13 +258,12 @@ export function explainer(
     lab(L - 4, B + 4, "0", "lbl", "end");
 
     const sum = rows.reduce((s, r) => s + r.says, 0);
+    lab(L + 2, 10, `${fmt(sum)} ÷ (${rows.length} + ${shrink}) = ${fmt(strength)}`, "lbl", "start");
+    lab(sx(0) + 6, qy(0.5) + 16, "average team = 50", "lbl", "start");
     return [
-      step(1, "Every game sets a target", h("div", {}, key, h("div", { class: "hx-scroll" }, springs)),
-        h("span", {}, "Opponent's strength, plus the margin's pull after a win (minus after a loss). ", h("b", {}, `${me.school} settles at the average: ${fmt(strength)}.`)), true),
-      step(2, "Each extra point is worth less", curve,
-        h("span", {}, "The 1st point of a win is worth 100, the 14th about 39, the 28th about 33. ", h("b", {}, "▲ marks where each game ended."), " Total pull = 100 × margin^0.75.")),
-      step(3, "Strength becomes 0–100", logi,
-        h("span", {}, `${fmt(sum)} ÷ (${rows.length} + ${shrink}) = ${fmt(strength)} → `, h("b", {}, `beats an average team ${(me.height ?? 0).toFixed(1)}% of the time`))),
+      step(1, "Every game sets a target", h("div", { class: "hx-scroll" }, springs), { wide: true }),
+      step(2, "Each extra point counts less", curve),
+      step(3, "Strength becomes 0–100", logi),
     ];
   };
 
@@ -290,6 +291,7 @@ export function explainer(
     );
     const wins = lines.filter((l) => l.won).length;
     const dist = winDistribution(lines.map((l) => l.chance));
+    void bench;
     const n = lines.length;
     const top = Math.max(...dist);
     const worse = dist.slice(0, wins).reduce((a, b) => a + b, 0),
@@ -297,6 +299,7 @@ export function explainer(
     const hist = h(
       "div",
       { class: "hx-hist", style: `--n:${dist.length}` },
+      wins > 0 ? h("span", { class: "hx-brace", style: `width:calc(${(100 * wins) / dist.length}% - 3px)` }, h("b", {}, `worse than ${record(me)} · ${pct(worse, 1)}`)) : "",
       ...dist.map((v, k) =>
         h(
           "span",
@@ -318,9 +321,9 @@ export function explainer(
       h("span", { class: "tile total" }, h("b", {}, (me.resume ?? 0).toFixed(1)), h("small", {}, `#${me.resumeRank} of ${divN}`)),
     );
     return [
-      step(1, `${benchName(ctx).cap} plays ${me.school}'s games`, rings, `Its chance to win each one (${benchName(ctx).note}, strength ${fmt(bench)}). Margins don't matter here.`, true),
-      step(2, "Every record it could finish with", hist, h("span", {}, "Shaded: worse than ", h("b", {}, record(me)), ".")),
-      step(3, "How often it does worse", eq, `Résumé = worse + half of ties. Close to 100 means ${benchName(ctx).short} would rarely match it.`),
+      step(1, `${ctx.entry.league ? "Good team's" : "Top-25 team's"} win chances`, rings, { wide: true }),
+      step(2, "Every record it could finish", hist),
+      step(3, "How often it does worse", eq),
     ];
   };
 
@@ -344,10 +347,10 @@ export function explainer(
     );
     const coins = h(
       "div",
-      { class: "hx-coins" },
+      { class: "hx-coins", style: `--n:${ps.length}` },
       ...ps.map(({ p }) => h("span", {}, h("i", { style: `height:${p * 100}%` }))),
     );
-    const total = h("div", { class: "hx-total" }, h("b", {}, (me.schedule ?? 0).toFixed(2)), h("span", {}, `expected wins in ${lines.length} games`));
+    const total = h("div", { class: "hx-total" }, h("b", {}, (me.schedule ?? 0).toFixed(2)), h("span", {}, `of ${lines.length} wins expected · fewer = harder`));
     const peers = ctx.ranked.filter((t) => t.classification === me.classification && t.schedule !== null && t.wins + t.losses > 0);
     const share = (t: RankedTeam) => (t.schedule ?? 0) / (t.wins + t.losses);
     const lo = Math.min(...peers.map(share)),
@@ -357,13 +360,13 @@ export function explainer(
       "div",
       { class: "hx-strip" },
       h("div", { class: "line" }, ...peers.map((t, i) => h("i", { class: t.id === me.id ? "me" : "", style: `left:${X(share(t))};top:${(i % 3) * 7 + 4}px` }))),
-      h("div", { class: "hx-pin", style: `left:${X(share(me))}` }, logo(ctx.teams.get(me.id), 30), h("b", {}, `#${me.scheduleRank}`)),
+      h("div", { class: "hx-pin", style: `left:${X(share(me))}` }, logo(ctx.teams.get(me.id), 30), h("b", {}, `#${me.scheduleRank}`), h("small", {}, `of ${peers.length}`)),
       h("div", { class: "ends" }, h("span", {}, "← Harder"), h("span", {}, "Easier →")),
     );
     return [
-      step(1, `An average team plays ${me.school}'s games`, cols, "Its chance to win each one, hardest first.", true),
-      step(2, "Add them up", h("div", {}, coins, total), "Fewer expected wins means a harder schedule."),
-      step(3, `Against every ${ctx.entry.league ? "" : me.classification.toUpperCase() + " "}schedule`, strip, `#${me.scheduleRank} hardest of ${peers.length}, per game played.`),
+      step(1, "Average team's win chances", h("div", {}, cols, h("div", { class: "hx-ends" }, h("span", {}, "← hardest"), h("span", {}, "easiest →"))), { wide: true }),
+      step(2, "Add them up", h("div", {}, coins, total)),
+      step(3, "Against every schedule", strip),
     ];
   };
 

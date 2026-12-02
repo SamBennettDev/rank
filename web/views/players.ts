@@ -32,18 +32,6 @@ export function playersView(ctx: Ctx, groupParam?: string): HTMLElement {
       h("h1", {}, GROUP_NAME[group]),
       h("p", { class: "lede" }, `Every ${GROUP_ONE[group]} in Division I on one scale.`),
       h(
-        "details",
-        { class: "cmp-how" },
-        h("summary", {}, "How players are rated"),
-        h("p", { class: "hint" }, `${
-          isDefense(group)
-            ? "Each game's sacks, interceptions, pass breakups and tackles are credited at the expected points they save, then weighted by how good the opponent was."
-            : group === "K"
-              ? "Every field goal is judged against our model's chance of making a kick from that distance."
-              : "Every play is judged against what an average player gains against that same defense, so production against weak defenses counts for less."
-        }`),
-      ),
-      h(
         "nav",
         { class: "gtabs", "aria-label": "Position" },
         ...GROUPS.map((g) =>
@@ -104,7 +92,7 @@ function board(ctx: Ctx, file: PlayersFile, group: Group): HTMLElement {
   );
   const search = h("input", {
     type: "search",
-    placeholder: "Search players or teams",
+    placeholder: "Search",
     value: remembered.q,
     oninput: (e: Event) => {
       remembered.q = (e.target as HTMLInputElement).value;

@@ -7,7 +7,7 @@
 import { parseConfig } from "../../src/engine/data";
 import { type Site, simulate, snapshotMatchups } from "../../src/engine/simulate";
 import type { RankedTeam, Ranking, SeasonConfig } from "../../src/engine/types";
-import { type Ctx, href, rankLabel, record } from "../ctx";
+import { type Ctx, href, record } from "../ctx";
 import { h } from "../dom";
 import { fetchText, seasonFiles } from "../store";
 import { logo, teamVars } from "../team";
@@ -116,7 +116,7 @@ function build(ctx: Ctx, { config, mm }: Model, extra?: string): HTMLElement {
         h(
           "span",
           {},
-          `${record(t)}${t.resumeRank ? ` · Résumé #${t.resumeRank}` : ""} · Quality #${rankLabel(t.rank, t.tied)}${home ? " · Home" : ""}`,
+          `${record(t)}${t.resumeRank ? ` · #${t.resumeRank}` : ""}${home ? " · Home" : ""}`,
         ),
       ),
       h("div", { class: "cmp-score" }, String(points)),
@@ -204,16 +204,6 @@ function build(ctx: Ctx, { config, mm }: Model, extra?: string): HTMLElement {
     ),
     siteSeg,
     result,
-    h(
-      "details",
-      { class: "cmp-how" },
-      h("summary", {}, "How is this calculated?"),
-      h(
-        "p",
-        { class: "hint" },
-        "Win chances come from the same model as the game predictions below, fitted to every score this season. The predicted score uses each side's offense and defense ratings for the total and the model's margin for the gap.",
-      ),
-    ),
   );
 }
 
