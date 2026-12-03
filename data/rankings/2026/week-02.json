@@ -28,7 +28,7 @@
       "fcs"
     ],
     "teamsSha256": "13dba3e50b5e0832df8b423de09027ffa60c42bc411c2f93ccbb218e282cd557",
-    "gamesSha256": "a10fefacb91974eacbe1d5fb0740b5b103bc1c726183682f6205b99bfb583971",
+    "gamesSha256": "b8a185ce724f8a98d5b55267f4fe5ce10a31772547d3aabc151ad1b68ca7409b",
     "playsSha256": "746eedac87fa512280975a353bbbc0846a25d79c7121053fe3d44a82f7da83b8",
     "snapsPerGame": 53.786942,
     "resumeBenchmarks": [
@@ -1276,9 +1276,10 @@
     {"gameId":401869545,"home":61,"away":251,"startDate":"2026-12-05T21:00:00.000Z","neutralSite":true,"strengthEdge":-3.837856,"homeProbability":0.433194,"provisional":true},
     {"gameId":401934106,"home":2627,"away":149,"startDate":"2026-12-05T21:00:00.000Z","neutralSite":false,"strengthEdge":17.023015,"homeProbability":0.774418,"provisional":false},
     {"gameId":401869532,"home":2636,"away":249,"startDate":"2026-12-06T01:00:00.000Z","neutralSite":false,"strengthEdge":0.092079,"homeProbability":0.501612,"provisional":true},
-    {"gameId":401869534,"home":26,"away":84,"startDate":"2026-12-06T01:00:00.000Z","neutralSite":true,"strengthEdge":-4.261151,"homeProbability":0.425853,"provisional":true},
+    {"gameId":401869534,"home":84,"away":26,"startDate":"2026-12-06T01:00:00.000Z","neutralSite":true,"strengthEdge":4.261151,"homeProbability":0.574147,"provisional":true},
     {"gameId":401934103,"home":233,"away":2464,"startDate":"2026-12-06T03:00:00.000Z","neutralSite":false,"strengthEdge":18.604065,"homeProbability":0.796094,"provisional":false},
-    {"gameId":401862844,"home":349,"away":2426,"startDate":"2026-12-12T20:00:00.000Z","neutralSite":true,"strengthEdge":16.355775,"homeProbability":0.759363,"provisional":true}
+    {"gameId":401862844,"home":349,"away":2426,"startDate":"2026-12-12T20:00:00.000Z","neutralSite":true,"strengthEdge":16.355775,"homeProbability":0.759363,"provisional":true},
+    {"gameId":401874409,"home":193,"away":48,"startDate":"2026-12-22T18:30:00.000Z","neutralSite":true,"strengthEdge":-9.505546,"homeProbability":0.338856,"provisional":true}
   ],
   "springs": [
     {"gameId":401856634,"winner":333,"loser":151,"margin":38},
