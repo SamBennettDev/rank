@@ -179,7 +179,7 @@ id,season,week,season_type,start_date,neutral_site,completed,home_id,home_team,h
 401873093,2026,12,regular,2026-11-29T21:05:00.000Z,false,true,24,Los Angeles Chargers,10,17,New England Patriots,35
 401873094,2026,12,regular,2026-12-01T01:15:00.000Z,false,true,27,Tampa Bay Buccaneers,20,29,Carolina Panthers,38
 401873095,2026,13,regular,2026-12-06T18:00:00.000Z,false,false,19,New York Giants,,25,San Francisco 49ers,
-401873096,2026,13,regular,2026-12-04T01:15:00.000Z,false,false,14,Los Angeles Rams,,12,Kansas City Chiefs,
+401873096,2026,13,regular,2026-12-04T01:15:00.000Z,false,true,14,Los Angeles Rams,10,12,Kansas City Chiefs,17
 401873097,2026,13,regular,2026-12-06T18:00:00.000Z,false,false,5,Cleveland Browns,,4,Cincinnati Bengals,
 401873098,2026,13,regular,2026-12-06T18:00:00.000Z,false,false,1,Atlanta Falcons,,8,Detroit Lions,
 401873099,2026,13,regular,2026-12-06T18:00:00.000Z,false,false,18,New Orleans Saints,,9,Green Bay Packers,
