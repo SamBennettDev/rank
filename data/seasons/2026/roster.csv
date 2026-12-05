@@ -4009,6 +4009,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5121819,87,Luke Talich,28,S,Sr.,6-4,222,"Cody, WY",,0,0
 5121879,2,Keshaun Singleton,11,WR,Jr.,6-3,220,"Norcross, GA",,0,0
 5121883,24,Omar Staples,45,DL,Jr.,6-3,270,"Oakland, CA",,0,0
+5121892,2390,Dylan Joyce,94,P,Sr.,6-2,215,"Kyabram, VIC",,0,0
 5121893,239,Tony Livingston,10,TE,Sr.,6-6,255,"Tampa, FL",,0,0
 5121895,197,Mose Phillips III,18,S,Sr.,6-2,196,"Nashville, TN",,0,0
 5121898,36,Nader Chirchi,88,TE,Sr.,6-7,265,"Alexandria, VA",,0,0
@@ -4322,6 +4323,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5141364,309,Russell Babineaux,10,WR,Fr.,5-9,178,"Lafayette, LA",,0,0
 5141365,2755,Corey Amos,19,DL,Fr.,6-3,220,"Opelousas, LA",,0,0
 5141367,252,Bear Bachmeier,47,QB,So.,6-2,230,"Murrieta, CA",,0,0
+5141368,2390,Ja'Boree Antoine,16,DB,So.,6-1,180,"New Iberia, LA",,0,0
 5141369,8,Markeylin Batton,25,RB,So.,5-10,181,"Atlanta, TX",,0,0
 5141370,2390,Armondo Blount,18,DL,Jr.,6-4,265,"Fort Lauderdale, FL",,0,0
 5141371,61,Ethan Barbour,9,TE,So.,6-3,235,"Alpharetta, GA",,0,0
@@ -12653,6 +12655,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5300307,2382,Delano Marcelus,11,DL,Sr.,6-2,275,"Columbus, GA",,0,0
 5300309,204,Adonis McDaniel,1,WR,Sr.,5-8,172,"Columbia, SC",,0,0
 5300310,2382,Kobe McInnis,15,DE,So.,6-2,255,"Marietta, GA",,0,0
+5300311,2649,Markus Meincke,47,P,Jr.,6-7,220,Hamburg,,0,0
 5300313,2382,Mike Polke,13,S,So.,6-0,200,"Toomsboro, GA",,0,0
 5300317,2649,KJ Thomas,8,CB,So.,5-11,180,"Conyers, GA",,0,0
 5300321,236,Orlando Daniels,10,DE,Sr.,6-5,242,"Canton, MI",,0,0
@@ -14105,6 +14108,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5387613,2084,Sedrick Vessah,15,EDGE,Sr.,6-2,230,"Chambersburg, PA",,0,0
 5387614,2084,Logan Goodwin,17,EDGE,Jr.,6-4,240,"West Chester, PA",,0,0
 5387620,2084,Zach Bergmann,44,LB,Sr.,6-4,230,"Rogersville, MO",,0,0
+5387628,2084,Evan Pfeifer,95,P,Fr.,6-3,190,"Pittsburgh, PA",,0,0
 5387635,2117,Hunter Zirkle,6,DL,Jr.,6-3,245,"Arcadia, FL",,0,0
 5387637,2117,Coen Ali,17,DB,So.,6-2,205,"Yorba Linda, CA",,0,0
 5387638,2117,Ty Williams,24,DB,Sr.,6-2,170,"Tampa, FL",,0,0
