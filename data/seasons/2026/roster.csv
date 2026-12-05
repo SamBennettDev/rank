@@ -809,6 +809,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 4837355,236,Davon Kiser,19,WR,Sr.,5-6,171,"Lauderdale Lakes, FL",,0,0
 4837371,135,Maverick Baranowski,6,LB,Sr.,6-2,230,"Ponce Inlet, FL",,0,0
 4837372,202,Ty Anderson,50,LB,Sr.,6-1,210,"Thomasville, GA",,0,0
+4837377,290,Mo Clipper Jr.,56,OL,Sr.,6-4,320,"Alpharetta, GA",,0,0
 4837378,2199,Caleb Coley,16,DB,Sr.,6-0,162,"Warner Robins, GA",,0,0
 4837382,236,Montrell Henderson,91,DT,Sr.,6-2,298,"Riverdale, GA",,0,0
 4837383,108,AJ Lopez,27,DB,Sr.,6-0,170,"Loganville, GA",,0,0
@@ -6366,6 +6367,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5158276,77,Payton Roth,34,LB,Jr.,6-4,230,"Portland, OR",,0,0
 5158278,77,Mason Green,92,DL,Jr.,6-2,250,"Brentwood, TN",,0,0
 5158281,77,Henry Helms,94,PK,Jr.,6-1,180,"Chicago, IL",,0,0
+5158336,167,Chris Gant Jr.,13,S,Jr.,5-9,192,"Spring, TX",,0,0
 5158341,2426,Luke Hutchison,89,WR,Sr.,6-0,190,"Round Rock, TX",,0,0
 5158343,2426,Braxton Woodson,5,QB,Sr.,6-3,215,"Altamonte Springs, FL",,0,0
 5158352,295,Greg Johnson,8,S,Jr.,5-10,188,"Ovilla, TX",,0,0
@@ -7062,6 +7064,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5166159,2638,Elijah Fields,1,DL,Sr.,6-1,285,"Houston, TX",,0,0
 5166161,167,Scottre Humphrey,22,RB,Sr.,5-10,215,"Seattle, WA",,0,0
 5166208,119,Seth Hampton,10,LB,Sr.,5-11,215,"Alabaster, AL",,0,0
+5166220,254,Orion Phillips,92,P,Jr.,6-3,180,"Sandringham, VIC",,0,0
 5166225,2415,Joshua Narh,2,DB,Jr.,5-11,175,"Glenn Dale, MD",,0,0
 5166226,2634,Kayvon Henderson,36,LB,Sr.,6-1,210,"Antioch, TN",,0,0
 5166250,2617,Tim Muhammad,49,LB,,,,,,0,0
@@ -11269,6 +11272,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5291794,21,Daishaun Davis,18,WR,Fr.,5-10,170,"Menifee, CA",,0,0
 5291797,2084,Preston Lunsford,34,EDGE,Fr.,6-2,230,"Newark, OH",,0,0
 5291801,2309,Brendyn Smith,85,WR,Fr.,5-9,160,"York, PA",,0,0
+5291802,21,Carson Diehl,82,WR,Fr.,6-3,200,"San Diego, CA",,0,0
 5291803,12,Kaisi Lafitaga,51,DL,Fr.,6-2,300,Pago Pago,,0,0
 5291806,290,Ty Cummings,20,RB,Fr.,5-8,185,"Dublin, GA",,0,0
 5291817,2711,Camari Patterson,24,S,Fr.,5-10,190,"Detroit, MI",,0,0
@@ -11399,6 +11403,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5295027,2005,Chaz Barnett,59,DL,Jr.,6-5,260,"Highlands Ranch, CO",,0,0
 5295036,2005,Bennett Williams,97,DL,Jr.,6-2,285,"Princeton, IL",,0,0
 5295043,2005,Jalen Davis,34,DE,Jr.,6-3,220,"Prosper, TX",,0,0
+5295045,68,Zeke Martinez,15,RB,Fr.,6-0,215,"Meridian, ID",,0,0
 5295046,2029,Demetric Whitlock,17,WR,Jr.,6-0,185,"Gilbert, LA",,0,0
 5295048,68,Sherrod Smith,8,DB,Jr.,6-1,185,"East Palo Alto, CA",,0,0
 5295049,2440,Jaylen Webb,22,DB,Jr.,6-2,196,"Fort Worth, TX",,0,0
