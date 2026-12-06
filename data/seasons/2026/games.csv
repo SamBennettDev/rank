@@ -1483,7 +1483,7 @@ id,season,week,season_type,start_date,neutral_site,completed,home_id,home_team,h
 401869535,2026,14,regular,2026-12-04T23:00:00.000Z,false,true,2335,Liberty,17,55,Jacksonville State,20
 401869536,2026,14,regular,2026-12-05T17:00:00.000Z,true,true,2084,Buffalo,16,2649,Toledo,17
 401869542,2026,14,regular,2026-12-05T01:00:00.000Z,false,true,68,Boise State,28,21,San Diego State,17
-401869545,2026,14,regular,2026-12-05T21:00:00.000Z,true,false,61,Georgia,,251,Texas,
+401869545,2026,14,regular,2026-12-05T21:00:00.000Z,true,true,61,Georgia,34,251,Texas,17
 401869546,2026,14,regular,2026-12-05T00:00:00.000Z,false,true,290,Georgia Southern,41,2348,Louisiana Tech,17
 401869842,2026,5,regular,2026-10-03T23:30:00.000Z,false,true,2348,Louisiana Tech,31,349,Army,29
 401869843,2026,6,regular,2026-10-10T17:00:00.000Z,false,true,2026,App State,3,295,Old Dominion,10
@@ -1607,7 +1607,7 @@ id,season,week,season_type,start_date,neutral_site,completed,home_id,home_team,h
 401872617,2026,10,regular,2026-11-07T19:00:00.000Z,false,true,2460,Northern Iowa,15,2571,South Dakota State,41
 401872618,2026,4,regular,2026-09-26T17:00:00.000Z,false,true,2771,Merrimack,17,2441,New Haven,10
 401872619,2026,12,regular,2026-11-21T17:00:00.000Z,false,true,163,Princeton,12,219,Pennsylvania,19
-401872642,2026,14,regular,2026-12-05T19:00:00.000Z,false,false,2504,Prairie View A&M,,2010,Alabama A&M,
+401872642,2026,14,regular,2026-12-05T19:00:00.000Z,false,true,2504,Prairie View A&M,59,2010,Alabama A&M,57
 401872643,2026,12,regular,2026-11-21T17:00:00.000Z,false,true,2385,Mercyhurst,31,2441,New Haven,13
 401873620,2026,3,regular,2026-09-19T17:00:00.000Z,false,true,2385,Mercyhurst,49,2249,Glenville State,20
 401874035,2026,1,regular,2026-08-27T23:00:00.000Z,false,true,110242,West Florida,34,79,Southern Illinois,31
@@ -1633,9 +1633,9 @@ id,season,week,season_type,start_date,neutral_site,completed,home_id,home_team,h
 401934102,2026,13,regular,2026-11-29T01:00:00.000Z,false,true,149,Montana,48,2916,Incarnate Word,32
 401934103,2026,14,regular,2026-12-06T03:00:00.000Z,false,false,233,South Dakota,,2464,Northern Arizona,
 401934104,2026,14,regular,2026-12-05T17:00:00.000Z,false,true,2382,Mercer,55,155,North Dakota,14
-401934105,2026,14,regular,2026-12-05T20:00:00.000Z,false,false,147,Montana State,,108,Harvard,
-401934106,2026,14,regular,2026-12-05T21:00:00.000Z,false,false,2627,Tarleton State,,149,Montana,
-401934107,2026,14,regular,2026-12-05T20:00:00.000Z,false,false,2571,South Dakota State,,2692,Weber State,
-401934108,2026,14,regular,2026-12-05T19:00:00.000Z,false,false,2320,Lamar,,2046,Austin Peay,
-401934109,2026,14,regular,2026-12-05T19:00:00.000Z,false,false,2617,Stephen F. Austin,,2329,Lehigh,
+401934105,2026,14,regular,2026-12-05T20:00:00.000Z,false,true,147,Montana State,48,108,Harvard,19
+401934106,2026,14,regular,2026-12-05T21:00:00.000Z,false,true,2627,Tarleton State,49,149,Montana,14
+401934107,2026,14,regular,2026-12-05T20:00:00.000Z,false,true,2571,South Dakota State,62,2692,Weber State,27
+401934108,2026,14,regular,2026-12-05T19:00:00.000Z,false,true,2320,Lamar,37,2046,Austin Peay,43
+401934109,2026,14,regular,2026-12-05T19:00:00.000Z,false,true,2617,Stephen F. Austin,52,2329,Lehigh,7
 401934110,2026,14,regular,2026-12-05T17:00:00.000Z,false,true,2754,Youngstown State,38,2635,Tennessee Tech,35
