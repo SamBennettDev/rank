@@ -190,7 +190,7 @@ id,season,week,season_type,start_date,neutral_site,completed,home_id,home_team,h
 401873104,2026,13,regular,2026-12-06T21:05:00.000Z,false,true,22,Arizona Cardinals,39,21,Philadelphia Eagles,38
 401873105,2026,13,regular,2026-12-06T21:25:00.000Z,false,true,17,New England Patriots,26,2,Buffalo Bills,24
 401873106,2026,13,regular,2026-12-06T21:25:00.000Z,false,true,16,Minnesota Vikings,30,29,Carolina Panthers,17
-401873107,2026,13,regular,2026-12-07T01:20:00.000Z,false,false,23,Pittsburgh Steelers,,34,Houston Texans,
+401873107,2026,13,regular,2026-12-07T01:20:00.000Z,false,true,23,Pittsburgh Steelers,13,34,Houston Texans,10
 401873108,2026,13,regular,2026-12-08T01:15:00.000Z,false,false,26,Seattle Seahawks,,6,Dallas Cowboys,
 401873109,2026,14,regular,2026-12-11T01:15:00.000Z,false,false,17,New England Patriots,,16,Minnesota Vikings,
 401873110,2026,14,regular,2026-12-13T18:00:00.000Z,false,false,5,Cleveland Browns,,1,Atlanta Falcons,
