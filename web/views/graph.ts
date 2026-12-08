@@ -26,7 +26,9 @@ export function graphView(
 ): HTMLElement {
   // Height and rank are résumé, the official ranking, which is ranked within each division.
   const divisions = ctx.ranking.manifest.classifications;
-  const division = divisions.includes(divisionParam ?? "") ? divisionParam! : divisions[0]!;
+  const division = divisions.includes(divisionParam ?? "")
+    ? divisionParam!
+    : divisions[0]!;
   const nodes = ctx.ranked
     .filter((t) => t.resumeRank !== null && t.classification === division)
     .sort((a, b) => b.resume! - a.resume! || a.id - b.id);
@@ -84,7 +86,7 @@ export function graphView(
     gBack.appendChild(label);
   });
 
-  // Rank guides: the y of the team holding each landmark rank, plus the Top 25 cut.
+  // Value guides: evenly spaced résumé values on the linear axis, plus the Top 25 cut.
   const right = L.width - 8;
   const tick = (y: number, text: string, cls = "") => {
     const g = svg("g", { class: `tick ${cls}` });
@@ -94,10 +96,11 @@ export function graphView(
     g.appendChild(t);
     gBack.appendChild(g);
   };
-  for (const r of [1, 10, 50, 100, 150, 200, 250]) {
-    const t = nodes.find((n) => n.resumeRank! >= r);
-    if (t && r <= nodes.length) tick(L.y(t.resume!), `Rank #${r}`);
-  }
+  const vals = nodes.map((n) => n.resume!);
+  const [lo, hi] = [Math.min(...vals), Math.max(...vals)];
+  for (let v = 100; v >= 0; v -= 10)
+    if (v >= lo && v <= hi)
+      tick(L.y(v), v === Math.floor(hi / 10) * 10 ? `Résumé ${v}` : `${v}`);
   const n25 = nodes.filter((t) => t.resumeRank! <= 25).at(-1);
   const n26 = nodes.find((t) => t.resumeRank! > 25);
   if (n25 && n26)
