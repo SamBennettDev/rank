@@ -28,7 +28,7 @@
       "fcs"
     ],
     "teamsSha256": "13dba3e50b5e0832df8b423de09027ffa60c42bc411c2f93ccbb218e282cd557",
-    "gamesSha256": "fb0e0c8173fd60c8a3ba5c262669de2949f6827b5e13f0301df0ef51ca5d07d4",
+    "gamesSha256": "d01ce801b42c30b6042c654497b930d75408975fb02115cd9c83efb1db42595f",
     "playsSha256": "b5b1c01f732398ba885496390c71c872a8a4743cc7b6b19222a9dd9f757167cb",
     "snapsPerGame": 56.427795,
     "resumeBenchmarks": [
@@ -996,7 +996,7 @@
     {"gameId":401934114,"home":2617,"away":2046,"startDate":"2026-12-12T20:00:00.000Z","neutralSite":false,"strengthEdge":4.815632,"homeProbability":0.591433,"provisional":false},
     {"gameId":401934113,"home":2627,"away":233,"startDate":"2026-12-13T00:45:00.000Z","neutralSite":false,"strengthEdge":-2.885234,"homeProbability":0.44476,"provisional":false},
     {"gameId":401874403,"home":202,"away":338,"startDate":"2026-12-15T22:30:00.000Z","neutralSite":true,"strengthEdge":7.477714,"homeProbability":0.638013,"provisional":false},
-    {"gameId":401874404,"home":2084,"away":249,"startDate":"2026-12-16T02:00:00.000Z","neutralSite":true,"strengthEdge":-25.148437,"homeProbability":0.127537,"provisional":false},
+    {"gameId":401874404,"home":249,"away":2084,"startDate":"2026-12-16T02:00:00.000Z","neutralSite":true,"strengthEdge":25.148437,"homeProbability":0.872463,"provisional":false},
     {"gameId":401932016,"home":278,"away":6,"startDate":"2026-12-17T00:30:00.000Z","neutralSite":true,"strengthEdge":9.882052,"homeProbability":0.680279,"provisional":false},
     {"gameId":401874405,"home":2226,"away":41,"startDate":"2026-12-18T16:00:00.000Z","neutralSite":false,"strengthEdge":6.99262,"homeProbability":0.630377,"provisional":false},
     {"gameId":401874406,"home":333,"away":2132,"startDate":"2026-12-18T19:30:00.000Z","neutralSite":true,"strengthEdge":29.267395,"homeProbability":0.903381,"provisional":false},
