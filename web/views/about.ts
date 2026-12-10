@@ -1,4 +1,5 @@
 import { computeSeason } from "../../src/engine/season";
+import { MARGIN_PER_STRENGTH } from "../../src/engine/model";
 import { explainer, type HowMetric } from "./how";
 import { type Ctx, href } from "../ctx";
 import { h, svg, type Child } from "../dom";
@@ -74,25 +75,11 @@ export function aboutView(ctx: Ctx, teamArg?: string, metricArg?: string): HTMLE
     ["Algorithm", m.algorithmVersion],
     ["Pull toward average", String(m.springs.strengthShrink)],
     ["Quality scale", String(m.springs.qualityScale)],
-    ["Matchup calibration", m.matchup.calibrationId],
-    ["Matchup win premium", `${m.matchup.winBonus} points`],
-    ...(ctx.entry.league
-      ? []
-      : ([
-          ["Matchup FBS–FCS starting gap", `${m.matchup.divisionGap} points`],
-        ] as [string, string][])),
-    ["Matchup team shrink", String(m.matchup.shrink)],
-    ["Matchup home-field shrink", String(m.matchup.homeFieldShrink)],
-    [
-      "Matchup home field",
-      `${m.homeField.toFixed(2)}; SE ${m.homeFieldError.toFixed(2)}`,
-    ],
-    ["Probability scale", String(m.matchup.probabilityScale)],
-    ["Residual scale", String(m.matchup.residualScale)],
+    ["Game win chance", `logistic(${m.springs.qualityScale} × strength gap); no home field`],
+    ["Predicted margin", `${MARGIN_PER_STRENGTH} points per strength point`],
     ["Ranked field", m.classifications.map((c) => c.toUpperCase()).join(" + ")],
     ["Connected groups", String(m.connectedComponents)],
     ["Games counted", String(m.counts.included)],
-    ["Matchup-model games", String(m.counts.modeled)],
     ["Lower-division results", String(m.counts.unmodeled)],
     ["Out of scope", String(m.counts.outOfScope)],
     ["Incomplete", String(m.counts.incomplete)],

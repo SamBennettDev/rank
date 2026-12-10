@@ -1,41 +1,23 @@
 /**
- * Compare: simulate a game between any two teams. Win chances and the margin come from the
- * matchup model behind the published predictions (src/engine/simulate.ts); the point total from
- * each side's offense and defense ratings. The pick lives in the URL
- * (#/season/snap/matchups/<a>-<b>[-a|-b]) so a matchup can be shared.
+ * Compare: simulate a game between any two teams. Win chances and the margin come straight from
+ * the two teams' Quality (published spring strengths, no home field), exactly like the published
+ * predictions (src/engine/simulate.ts); the point total from each side's offense and defense
+ * ratings. The pick lives in the URL (#/season/snap/matchups/<a>-<b>) so a matchup can be shared.
  */
-import { parseConfig } from "../../src/engine/data";
-import { type Site, simulate, snapshotMatchups } from "../../src/engine/simulate";
-import type { RankedTeam, Ranking, SeasonConfig } from "../../src/engine/types";
+import { averagePoints, simulate } from "../../src/engine/simulate";
+import type { RankedTeam } from "../../src/engine/types";
 import { type Ctx, href, record } from "../ctx";
 import { h } from "../dom";
-import { fetchText, seasonFiles } from "../store";
 import { logo, teamName, teamVars } from "../team";
 
-type Model = { config: SeasonConfig; mm: ReturnType<typeof snapshotMatchups> };
-const models = new WeakMap<Ranking, Promise<Model>>();
-function modelFor(ctx: Ctx): Promise<Model> {
-  let m = models.get(ctx.ranking);
-  if (!m) {
-    m = fetchText(seasonFiles(ctx.entry.season).configJson).then((json) => {
-      const config = parseConfig(json);
-      return { config, mm: snapshotMatchups([...ctx.teams.values()], ctx.games, ctx.ranking.snapshot, config) };
-    });
-    models.set(ctx.ranking, m);
-  }
-  return m;
+/** "254-61". An old "-a"/"-b" home-field suffix is accepted and ignored. */
+export function parsePick(extra?: string): { a: number; b: number } | null {
+  const m = /^(\d+)-(\d+)(?:-[ab])?$/.exec(extra ?? "");
+  return m ? { a: Number(m[1]), b: Number(m[2]) } : null;
 }
-
-/** "254-61", "254-61-a" (first team at home) or "254-61-b". */
-export function parsePick(extra?: string): { a: number; b: number; site: Site } | null {
-  const m = /^(\d+)-(\d+)(?:-([ab]))?$/.exec(extra ?? "");
-  return m ? { a: Number(m[1]), b: Number(m[2]), site: (m[3] as Site) ?? "neutral" } : null;
-}
-const pickPath = (a: number, b: number, site: Site) => `${a}-${b}${site === "neutral" ? "" : `-${site}`}`;
 
 export function comparePanel(ctx: Ctx, extra?: string): HTMLElement {
-  const body = h("div", { class: "cmp-body" }, h("div", { class: "loading pad" }, h("span"), h("span"), h("span")));
-  const root = h(
+  return h(
     "section",
     { class: "panel cmp", "aria-label": "Simulate a game" },
     h(
@@ -44,27 +26,21 @@ export function comparePanel(ctx: Ctx, extra?: string): HTMLElement {
       h("h2", {}, "Simulate a game"),
       h("span", { class: "muted" }, "Pick any two teams"),
     ),
-    body,
+    build(ctx, extra),
   );
-  void modelFor(ctx)
-    .then((model) => body.replaceWith(build(ctx, model, extra)))
-    .catch((e: unknown) => body.replaceWith(h("p", { class: "muted pad" }, `Simulation unavailable: ${String(e)}`)));
-  return root;
 }
 
-function build(ctx: Ctx, { config, mm }: Model, extra?: string): HTMLElement {
+function build(ctx: Ctx, extra?: string): HTMLElement {
   // Teams with at least one counted game, FBS then FCS, alphabetical.
-  const playable = ctx.ranking.teams.filter((t) => {
-    const i = mm.index.get(t.id);
-    return i !== undefined && mm.model.heights[i] !== null;
-  });
+  const playable = ctx.ranking.teams.filter((t) => t.strength !== null);
+  const scale = ctx.ranking.manifest.springs.qualityScale;
+  const basePoints = averagePoints(ctx.edges);
   const byId = new Map(playable.map((t) => [t.id, t]));
   const ranked = [...playable].sort((x, y) => (x.resumeRank ?? 1e9) - (y.resumeRank ?? 1e9) || x.id - y.id);
   const top = ranked.filter((t) => t.classification === (ctx.entry.league ? t.classification : "fbs"));
   const pick = parsePick(extra);
   let a = pick && byId.has(pick.a) ? pick.a : (top[0]?.id ?? playable[0]!.id);
   let b = pick && byId.has(pick.b) && pick.b !== a ? pick.b : (top.find((t) => t.id !== a) ?? playable[1]!).id;
-  let site: Site = pick?.site ?? "neutral";
 
   const groups = [...new Set(playable.map((t) => t.classification))];
   const select = (which: "a" | "b") => {
@@ -99,11 +75,9 @@ function build(ctx: Ctx, { config, mm }: Model, extra?: string): HTMLElement {
   };
   const selA = select("a"),
     selB = select("b");
-  const siteSeg = h("div", { class: "seg cmp-site", role: "group", "aria-label": "Where the game is played" });
   const result = h("div", { class: "cmp-result" });
 
-  const short = (t: RankedTeam) => ctx.teams.get(t.id)?.abbreviation || t.school;
-  const side = (t: RankedTeam, points: number, win: number, home: boolean, fav: boolean) =>
+  const side = (t: RankedTeam, points: number, win: number, fav: boolean) =>
     h(
       "a",
       { class: `cmp-side tv${fav ? " fav" : ""}`, href: href(ctx.entry.season, ctx.snapId, "team", t.id), style: teamVars(ctx.teams.get(t.id)?.color) },
@@ -116,7 +90,7 @@ function build(ctx: Ctx, { config, mm }: Model, extra?: string): HTMLElement {
         h(
           "span",
           {},
-          `${record(t)}${t.resumeRank ? ` · #${t.resumeRank}` : ""}${home ? " · Home" : ""}`,
+          `${record(t)}${t.resumeRank ? ` · #${t.resumeRank}` : ""}`,
         ),
       ),
       h("div", { class: "cmp-score" }, String(points)),
@@ -128,24 +102,8 @@ function build(ctx: Ctx, { config, mm }: Model, extra?: string): HTMLElement {
     selB.value = String(b);
     const A = byId.get(a)!,
       B = byId.get(b)!;
-    siteSeg.replaceChildren(
-      ...(["neutral", "a", "b"] as const).map((s) =>
-        h(
-          "button",
-          {
-            class: site === s ? "on" : "",
-            "aria-pressed": site === s,
-            onclick: () => {
-              site = s;
-              draw();
-            },
-          },
-          s === "neutral" ? "Neutral" : `At ${short(s === "a" ? A : B)}`,
-        ),
-      ),
-    );
-    const sim = simulate(mm, config, a, b, site, { a: A, b: B });
-    history.replaceState(null, "", href(ctx.entry.season, ctx.snapId, "matchups", pickPath(a, b, site)));
+    const sim = simulate(A, B, scale, basePoints);
+    history.replaceState(null, "", href(ctx.entry.season, ctx.snapId, "matchups", `${a}-${b}`));
     if (!sim) {
       result.replaceChildren(h("p", { class: "muted" }, "Not enough games to simulate this matchup yet."));
       return;
@@ -159,9 +117,9 @@ function build(ctx: Ctx, { config, mm }: Model, extra?: string): HTMLElement {
       h(
         "div",
         { class: "cmp-sides" },
-        side(A, sim.aPoints, sim.aWin, site === "a", aFav),
+        side(A, sim.aPoints, sim.aWin, aFav),
         h("span", { class: "cmp-vs", "aria-hidden": "true" }, "vs"),
-        side(B, sim.bPoints, 1 - sim.aWin, site === "b", !aFav),
+        side(B, sim.bPoints, 1 - sim.aWin, !aFav),
       ),
       h(
         "div",
@@ -173,7 +131,7 @@ function build(ctx: Ctx, { config, mm }: Model, extra?: string): HTMLElement {
         "p",
         { class: "cmp-line" },
         h("b", {}, `${fav.school} by ${Math.max(1, Math.round(Math.abs(sim.margin)))}`),
-        ` · wins ${fmtOdds(favPct)} ${site === "neutral" ? "on a neutral field" : `at ${site === "a" ? A.school : B.school}`}.`,
+        ` · wins ${fmtOdds(favPct)}.`,
       ),
     );
   };
@@ -194,7 +152,6 @@ function build(ctx: Ctx, { config, mm }: Model, extra?: string): HTMLElement {
           title: "Swap teams",
           onclick: () => {
             [a, b] = [b, a];
-            site = site === "a" ? "b" : site === "b" ? "a" : site;
             draw();
           },
         },
@@ -202,7 +159,6 @@ function build(ctx: Ctx, { config, mm }: Model, extra?: string): HTMLElement {
       ),
       h("label", { class: "cmp-sel" }, selB),
     ),
-    siteSeg,
     result,
   );
 }

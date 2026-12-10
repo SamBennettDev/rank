@@ -1,8 +1,9 @@
 import { forecastBatches } from "./chronology";
-import { predictMatchup, rateTeams } from "./model";
+import { qualityMatchup, rateTeams } from "./model";
 import type { RatedGame } from "./rating";
 import type { Game, SeasonConfig, Team } from "./types";
 import { makeMatchupContext } from "./matchup";
+import { solveStrength } from "./springs";
 
 export function ratedGames(
   teams: readonly Team[],
@@ -51,6 +52,16 @@ export function evaluateSeason(
     const train = ratedGames(teams, batch.train);
     if (!train.length) continue;
     const model = rateTeams(teams.length, train, config, context);
+    // The published odds: Quality's logistic of the spring-strength gap, no home field.
+    const strength = solveStrength(
+      teams.length,
+      train.map((g) => ({
+        winner: g.margin > 0 ? g.home : g.away,
+        loser: g.margin > 0 ? g.away : g.home,
+        margin: Math.abs(g.margin),
+      })),
+      config.springs,
+    );
     for (const g of [...batch.test].sort((a, b) => a.id - b.id)) {
       const h = index.get(g.homeId),
         a = index.get(g.awayId);
@@ -61,7 +72,10 @@ export function evaluateSeason(
         model.heights[a] === null
       )
         continue;
-      const p = predictMatchup(model, h, a, g.neutralSite, config);
+      const p = {
+        ...qualityMatchup(strength[h]!, strength[a]!, config.springs.qualityScale),
+        provisional: model.provisional[h]! || model.provisional[a]!,
+      };
       out.push({
         gameId: g.id,
         season: g.season,
