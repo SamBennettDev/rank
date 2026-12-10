@@ -20,7 +20,7 @@ No home field or head-to-head rules.
 - **Measured.** On 2014–2019, where the settings were chosen, the weekly résumé rankings pick 68.1% of next week's winners and the final ranking has the winner above the loser in 83.3% of games between teams of the same division (67.4% and 81.8% on 2021–2026). Quality, one board for both divisions, picks 71.7% of next week's winners with 81.5% season-end agreement over all games (70.0% and 80.4%). `research/springs.py` reproduces both; `research/QUALITY.md` and `research/resume.py` compare the alternatives.
 - **Reproduce every number.** The Node scripts and the browser share one engine; Recompute on the method page rebuilds every published file byte for byte.
 
-Matchup odds come from a separate calibrated margin model and never change the ranking. See [methodology](docs/METHODOLOGY.md).
+Matchup odds come straight from Quality (the logistic of the strength gap, no home field) and never change the ranking. See [methodology](docs/METHODOLOGY.md).
 
 ## Run
 

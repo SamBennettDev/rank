@@ -94,28 +94,26 @@ A `week-NN` snapshot retains its source regular-season week label. Its cutoff is
 
 Each snapshot publishes `snapshot.status` for its own games (its regular-season week, or its postseason calendar week): `final` is true once every one of them has a result, otherwise `pending` lists the games still waiting, by kickoff. A game with no result three days after kickoff while later results exist is counted in `notPlayed` (cancelled or postponed) and does not hold the week open. The season index carries the same `final` flag for each snapshot. The site shows a Final or In progress chip beside the week picker and a note on the rankings board while games remain; whether a pending game is under way or not yet started is judged from the viewer's clock.
 
-Completed, scored, untied results involving a configured team count, including results against lower-division opponents: those opponents become nodes on the spring graph (listed in `opponents`, never ranked). Only games between model teams affect the matchup model. Duplicate or invalid IDs, invalid scores and undated completed games fail validation. Out-of-scope, incomplete and tied games are counted separately. Dated future matchups after a snapshot cutoff get a prediction regardless of whether the archival CSV now contains their later result; future outcome fields are never read. Matchup cards require both teams to have played.
+Completed, scored, untied results involving a configured team count, including results against lower-division opponents: those opponents become nodes on the spring graph (listed in `opponents`, never ranked). Only games between model teams affect the provisional-flag margin model. Duplicate or invalid IDs, invalid scores and undated completed games fail validation. Out-of-scope, incomplete and tied games are counted separately. Dated future matchups after a snapshot cutoff get a prediction regardless of whether the archival CSV now contains their later result; future outcome fields are never read. Matchup cards require both teams to have played.
 
 Teams with fewer than three matchup-model games, or a played-team graph with multiple connected components, are `provisional`. Output records component ID and size. Cross-group comparisons rely on the common pull toward 0, so early heights can change substantially as evidence accumulates.
 
 ## Matchup predictions
 
-Game odds on the matchups page come from a separate, calibrated margin model (`src/engine/rating.ts`, `matchup.ts`, `model.ts`); it never changes the ranking. From the home side of a modeled game:
+Game odds on the matchups page, team pages and the Compare tool come straight from Quality (`qualityMatchup` in `src/engine/model.ts`). With `s` each team's published strength (rounded to six decimals):
 
 ```text
-y = home points − away points + winBonus × sign(home points − away points)
-x = 1 for a home venue, 0 for neutral
-minimize Σ_games (y − (r[home] − r[away] + H × x))²
-         + shrink × Σ_teams (r[i] − start[i])²
-         + homeFieldShrink × (H − homeField)²
-P(home wins) = logistic(edge / sqrt(probabilityScale² + 3 × variance / π²))
+P(home wins)   = logistic(qualityScale × (s[home] − s[away]))      qualityScale = 0.002
+expected margin = 0.01835 × (s[home] − s[away])                     points
 ```
 
-`start` is 0 for FBS teams and −`divisionGap` for FCS teams, centred on 0. Settings (`config.matchup`): winBonus 3, divisionGap 31.644079, shrink 1, homeField 2.668394, homeFieldShrink 64, probabilityScale 12, residualScale 14.934045, all chosen on 2014–2019. Variance is the matchup contrast under `residualScale² × A⁻¹`, where `A` is the penalized information matrix. `npm run backtest -- --history 2021-2025 --include-repo --summary` evaluates these odds from week 4 at Monday cutoffs. Teams with fewer than three model games, or a graph in several pieces, are `provisional`.
+This is Quality's own logistic, so the team with the higher Quality is always the favourite, and there is no home field and no separate model. On 6,494 FBS games from 2014–2025 (both teams with three or more earlier games, strengths from before kickoff) a free logistic fit gives 0.00196 per strength point, matching Quality's 0.002; predicted 55% / 65% / 75% / 85% / 94% favourites won 54% / 64% / 74% / 86% / 94%, and the favourite won 69.7% of games (70.9% with a fitted home edge, left out on purpose). The margin slope is the least-squares fit of margin on strength gap over the same games (RMSE 16.7 points). Walk-forward, `npm run backtest -- --history 2021-2025 --summary` (strengths from each Monday cutoff, from week 4) picks 70.5% of 5,949 games with Brier 0.191; the old margin model with home field scored 71.2% and 0.186, so the simpler, Quality-only odds give up a little accuracy, mostly the home edge. The NFL uses the same formula, uncalibrated.
+
+A separate margin model (`src/engine/rating.ts`, `matchup.ts`, `config.matchup`) is still fitted, but only to flag `provisional` teams (fewer than three games between model teams, or a graph in several pieces); it never changes the ranking or the odds.
 
 ### Simulating any matchup
 
-The Matchups page can simulate a game between any two teams with a counted game (`src/engine/simulate.ts`). The browser refits the snapshot's matchup model from `games.csv` exactly as above, so a pair that really meets gets the published win chance and edge; on a neutral field neither side gets the home edge. The predicted score splits a point total around the model's edge: each side scores the season's average points per team (from the snapshot's counted games) plus its offense rating minus the opponent's defense rating (unit ratings, below, in points per game better than average; zero without play-by-play). The total is at least the margin, scores are whole points, and a rounded tie goes one point to the favourite. On this season's games between two top-30 teams the totals average 53.0 predicted against 49.9 actual. The pick is kept in the URL (`#/<season>/<snapshot>/matchups/<teamA>-<teamB>[-a|-b]`, where `a` or `b` names the home team).
+The Matchups page can simulate a game between any two teams with a counted game (`src/engine/simulate.ts`). Its win chance and margin use the published strengths and the formula above, so a pair that really meets gets exactly the published odds, wherever the game is played. The predicted score splits a point total around that margin: each side scores the season's average points per team (from the snapshot's counted games) plus its offense rating minus the opponent's defense rating (unit ratings, below, in points per game better than average; zero without play-by-play). The total is at least the margin, scores are whole points, and a rounded tie goes one point to the favourite. The pick is kept in the URL (`#/<season>/<snapshot>/matchups/<teamA>-<teamB>`).
 
 ## Expected points
 

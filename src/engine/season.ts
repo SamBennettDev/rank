@@ -1,7 +1,7 @@
 import { parseConfig, parseGames, parsePlays, parseTeams } from "./data";
 import { buildEdges, listSnapshots } from "./graph";
 import { sha256Hex } from "./hash";
-import { predictMatchup, rateTeams, rankValues, round6 } from "./model";
+import { qualityMatchup, rateTeams, rankValues, round6 } from "./model";
 import { kickoff, RESULT_LAG_MS } from "./chronology";
 import type {
   Manifest,
@@ -16,7 +16,7 @@ import { makeMatchupContext } from "./matchup";
 import { ratedGames } from "./simulate";
 
 /** Bump when anything that changes output bytes changes (formatting, rounding, fields). */
-export const ENGINE_VERSION = "rank-engine-13";
+export const ENGINE_VERSION = "rank-engine-14";
 
 export interface SeasonFiles {
   season: string;
@@ -183,7 +183,8 @@ export async function computeSeason(
       .flatMap((g) => {
         const h = index.get(g.homeId)!,
           a = index.get(g.awayId)!;
-        return model.heights[h] === null || model.heights[a] === null
+        // Odds come straight from the published (rounded) strengths, so Compare matches exactly.
+        return !onGraph(g.homeId) || !onGraph(g.awayId)
           ? []
           : [
               {
@@ -192,7 +193,12 @@ export async function computeSeason(
                 away: g.awayId,
                 startDate: g.startDate,
                 neutralSite: g.neutralSite,
-                ...predictMatchup(model, h, a, g.neutralSite, config),
+                ...qualityMatchup(
+                  at(graph.strength, g.homeId)!,
+                  at(graph.strength, g.awayId)!,
+                  config.springs.qualityScale,
+                ),
+                provisional: model.provisional[h]! || model.provisional[a]!,
               },
             ];
       });

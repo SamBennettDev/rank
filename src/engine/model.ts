@@ -2,6 +2,7 @@ import { winProbability } from "./probability";
 import type { RatedGame } from "./rating";
 import type { SeasonConfig } from "./types";
 import { fitMatchup, type MatchupContext } from "./matchup";
+import { quality } from "./springs";
 
 export const round6 = (v: number) => Math.round(v * 1e6) / 1e6;
 export function rankValues(values: readonly (number | null)[]) {
@@ -58,6 +59,25 @@ export function rateTeams(
     sizes,
     provisional,
     ranks: rankValues(heights),
+  };
+}
+
+/**
+ * Points of expected margin per point of spring strength. Fit by least squares to 6,494 FBS games
+ * from 2014–2025 (both teams with 3+ earlier games, strengths from before kickoff).
+ */
+export const MARGIN_PER_STRENGTH = 0.01835;
+
+/**
+ * A game's odds straight from Quality: the win chance is the logistic of the strength gap on
+ * Quality's own scale, so the team with the higher Quality is always the favourite. There is no
+ * home field and no separate model. The expected margin is the gap times MARGIN_PER_STRENGTH.
+ */
+export function qualityMatchup(home: number, away: number, qualityScale: number) {
+  const gap = home - away;
+  return {
+    strengthEdge: round6(MARGIN_PER_STRENGTH * gap),
+    homeProbability: round6(quality(gap, qualityScale)),
   };
 }
 

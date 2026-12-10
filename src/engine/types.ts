@@ -40,7 +40,7 @@ export interface SeasonConfig {
   opponentClassifications?: string[];
   /** The spring graph that produces the ranking. */
   springs: SpringSettings;
-  /** The margin model behind matchup predictions (never the ranking). */
+  /** The margin model behind provisional flags and the backtest's comparison (never the ranking or predictions). */
   matchup: MatchupSettings;
   /** Games' worth of pull toward average for offense, defense and special teams. */
   unitShrink: number;
@@ -241,7 +241,9 @@ export interface MatchupPrediction {
   away: number;
   startDate: string;
   neutralSite: boolean;
+  /** logistic(qualityScale × strength gap): straight from Quality, no home field. */
   homeProbability: number;
+  /** Expected margin in points from the strength gap (MARGIN_PER_STRENGTH); no home field. */
   strengthEdge: number;
   provisional: boolean;
 }

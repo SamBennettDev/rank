@@ -81,7 +81,7 @@ for (const run of runs) {
 }
 const report = {
   protocol:
-    "Monday 12:00 UTC calendar cutoffs; only scores from kickoffs at least six hours earlier; predictions use strength, home field and conditional uncertainty",
+    "Monday 12:00 UTC calendar cutoffs; only scores from kickoffs at least six hours earlier; predictions use Quality only: logistic of the strength gap, no home field",
   status:
     "development evaluation; these seasons have been inspected and are not an untouched holdout",
   sourceRevision: HISTORY_REVISION,
