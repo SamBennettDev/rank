@@ -117,7 +117,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 4575663,331,McKel Broussard,0,S,Sr.,6-0,209,"Los Angeles, CA",,0,0
 4576120,97,Lance Robinson,53,OL,Sr.,6-4,295,"Camilla, GA",,0,0
 4576218,202,Sevion Morrison,28,RB,Sr.,6-0,225,"Tulsa, OK",,0,0
-4578864,2617,Larry Jones III,35,,,,,,,0,0
+4578864,2617,Larry Jones III,35,DE,Jr.,6-1,250,"Lakeland, FL",,0,0
 4581420,70,Lonyatta Alexander Jr.,2,WR,Sr.,6-3,210,"Auburn, WA",,0,0
 4586313,326,Terrence Cooks II,16,LB,Sr.,6-2,231,"Pearland, TX",,0,0
 4587719,41,Esean Carter,3,DT,Sr.,6-3,292,"Detroit, MI",,0,0
@@ -330,7 +330,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 4685482,331,Dishawn Misa,12,DE,Sr.,6-2,245,"Tacoma, WA",,0,0
 4685483,2247,Keenan Nelson,16,S,Sr.,6-0,200,"Philadelphia, PA",,0,0
 4685487,145,Jehiem Oatis,9,DT,Sr.,6-5,340,"Columbia, MS",,0,0
-4685490,2617,Devaughn Mortimer,9,WR,,,,,,0,0
+4685490,2617,Bugs Mortimer,9,WR,Sr.,5-10,177,"Fort Lauderdale, FL",,0,0
 4685492,265,Jack Pedersen,28,TE,Sr.,6-5,248,"Murrieta, CA",,0,0
 4685494,256,George Pettaway,6,RB,Sr.,5-10,200,"Suffolk, VA",,0,0
 4685495,2439,Alex Orji,1,QB,Sr.,6-3,240,"Sachse, TX",,0,0
@@ -703,13 +703,13 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 4819260,2641,Adam Trick,20,LB,Sr.,6-4,250,"Dayton, OH",,0,0
 4820577,197,DeSean Brown,87,DE,Sr.,6-2,266,"Del City, OK",,0,0
 4820579,2000,Jocelyn Malaska,5,DB,Sr.,6-1,180,"Bethany, OK",,0,0
-4823975,2617,Avyonne Jones,18,,,,,,,0,0
+4823975,2617,Avyonne Jones,18,S,Sr.,5-11,186,"Southlake, TX",,0,0
 4824124,2000,Alex Broome,20,RB,Sr.,5-8,195,"Nashville, TN",,0,0
 4826502,213,Ikenna Ezeogu,1,DE,Sr.,6-5,273,"Blue Springs, MO",,0,0
 4826504,2026,Kaleb Purdy,25,DB,Sr.,5-11,185,"St. Louis, MO",,0,0
 4826505,58,Mudia Reuben,6,WR,Sr.,6-2,215,"Kansas City, MO",,0,0
 4826528,2046,Caleb Merritt,4,DB,Sr.,6-0,188,"St. Louis, MO",,0,0
-4826575,2617,Saco Alofipo,10,S,,,,,,0,0
+4826575,2617,Saco Alofipo,10,S,Jr.,5-10,190,"Las Vegas, NV",,0,0
 4826578,2815,Ashtin Rustemeyer,91,DT,Sr.,6-2,281,"St. Charles, MO",,0,0
 4826579,2751,Tyler Siddons,80,TE,Sr.,6-5,254,"Salem, AR",,0,0
 4826635,2460,Jaxon Dailey,15,QB,Sr.,6-3,230,"Pleasant Hill, IA",,0,0
@@ -968,7 +968,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 4870628,2636,Jameian Buxton,98,DL,Sr.,6-2,325,"New Orleans, LA",,0,0
 4870629,204,Jackson Bowers,87,TE,Jr.,6-5,255,"Mesa, AZ",,0,0
 4870630,50,Antonio Camon,8,DL,Jr.,6-3,232,"Tampa, FL",,0,0
-4870631,2617,Derrick Bohler,11,WR,,,,,,0,0
+4870631,2617,Derrick Bohler,11,WR,Jr.,6-0,203,"Miami, FL",,0,0
 4870632,130,Troy Bowles,18,LB,Sr.,6-0,224,"Tampa, FL",,0,0
 4870633,324,Chandavian Bradley,0,DE,Jr.,6-6,240,"Kansas City, MO",,0,0
 4870635,2655,Anthony Brown-Stephens,5,WR,Sr.,5-10,178,"Springfield, OH",,0,0
@@ -1699,7 +1699,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 4917400,98,Kiawan Murphy,56,DT,Sr.,6-2,320,"East Hartford, CT",,0,0
 4917421,233,Nevan Cremascoli,13,QB,Sr.,6-3,225,"Winnetka, IL",,0,0
 4917422,2199,Quinn Fracassi,4,WR,Sr.,5-11,162,"Howell, MI",,0,0
-4917441,2617,Landon Williams,33,,,,,,,0,0
+4917441,2617,Landon Williams,33,DL,Sr.,6-4,243,"Albuquerque, NM",,0,0
 4917450,290,Latrell Bullard,57,DL,Sr.,6-1,350,"Smyrna, GA",,0,0
 4917485,235,Chauncey Logan Jr.,2,CB,Sr.,6-1,200,"Salem, VA",,0,0
 4917619,9,Khamari Anderson,15,TE,Sr.,6-5,255,"Detroit, MI",,0,0
@@ -2808,7 +2808,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5083574,108,Caleb Phillips,24,LB,Sr.,6-1,220,"Arlington, TX",,0,0
 5083590,2636,Darion White,44,LB,Sr.,6-2,220,"Waco, TX",,0,0
 5083604,2029,Du'Wayne Paulhill Jr.,27,DB,Sr.,6-2,205,"Bryan, TX",,0,0
-5083630,2320,Kyndon Fuselier,18,-,Sr.,5-11,184,"Nederland, TX",,0,0
+5083630,2320,Kyndon Fuselier,18,WR,Sr.,5-11,184,"Nederland, TX",,0,0
 5083637,202,Jayden Madkins,90,DL,Sr.,6-2,275,"Houston, TX",,0,0
 5083640,2348,Emmanuel Oguns,11,DL,Sr.,6-5,260,"Alief, TX",,0,0
 5083652,127,Kai Rios,88,TE,Sr.,6-6,262,"Rock Island, IL",,0,0
@@ -2883,7 +2883,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5084210,276,Jo'Shon Barbie,6,RB,Sr.,5-9,188,"Harvey, LA",,0,0
 5084220,326,Phillip Bradford,44,DL,Jr.,6-6,308,"Monroe, LA",,0,0
 5084222,6,Masey Lewis,18,DL,Sr.,6-3,275,"Breaux Bridge, LA",,0,0
-5084253,2617,Eli Ennis,4,LB,,,,,,0,0
+5084253,2617,Eli Ennis,4,LB,Sr.,6-2,209,"Ohatchee, AL",,0,0
 5084254,2447,Alex Villavaso,45,DE,Sr.,6-1,245,"Houma, LA",,0,0
 5084264,2447,Ryan Bernard,76,OL,Sr.,6-3,290,"Mandeville, LA",,0,0
 5084266,2447,Treylin Whaley,9,TE,Sr.,6-5,245,"Glynn, LA",,0,0
@@ -3342,7 +3342,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5088440,233,Chris Dixon,50,DL,Sr.,6-2,310,"Toronto, ON",,0,0
 5088562,254,JC Hart,4,CB,Sr.,6-2,202,"Loachapoka, AL",,0,0
 5088564,2504,Ellis Bynum,28,RB,Sr.,5-9,198,"Happy Valley, OR",,0,0
-5088565,2617,Preston Alford,28,RB,,,,,,0,0
+5088565,2617,Preston Alford,28,RB,Jr.,5-9,196,"Dripping Springs, TX",,0,0
 5088569,2483,Zach Grisham,33,DB,Sr.,5-11,204,"Portland, OR",,0,0
 5088584,2046,Ben Marshall,89,TE,Jr.,6-4,239,"Murfreesboro, TN",,0,0
 5088585,2534,Jarra Anderson,92,DT,Sr.,6-3,300,"Katy, TX",,0,0
@@ -3455,7 +3455,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5090566,204,Sailasa Vadrawale III,8,DB,Jr.,5-11,185,"Rohnert Park, CA",,0,0
 5090796,265,Noah Dunham,75,OL,Jr.,6-5,292,"Yuba City, CA",,0,0
 5091003,2032,Cameron Ambrose,58,OL,Sr.,6-4,275,"Pinson, AL",,0,0
-5091252,2617,Travon Sylvester,96,,,,,,,0,0
+5091252,2617,Travon Sylvester,96,DL,Sr.,6-2,283,"St. Johns, FL",,0,0
 5091384,113,Dallas Elliott,17,WR,Sr.,6-3,200,"Leeds, MA",,0,0
 5091477,2050,Caden Britton,45,LS,Sr.,5-10,204,"New Albany, OH",,0,0
 5091516,50,Simion Hines,2,DB,Sr.,5-11,182,"Ft. Lauderhill, FL",,0,0
@@ -3476,7 +3476,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5091779,193,Pierse Stainton,34,P,Sr.,6-1,190,"Sarasota, FL",,0,0
 5091781,58,Michael Williams II,4,DE,Sr.,6-3,260,"Farmington Hills, MI",,0,0
 5091788,290,Aaron Sears,2,DB,Sr.,5-10,180,"Tyler, TX",,0,0
-5091791,2617,Kylon Harris,4,WR,,,,,,0,0
+5091791,2617,Kylon Harris,4,WR,Sr.,5-10,166,"Reserve, LA",,0,0
 5091796,201,Jaydon Southard,51,LB,Sr.,6-1,225,"Wichita Falls, TX",,0,0
 5091813,2433,Colton Vatne,98,DL,Jr.,6-3,275,"Flower Mound, TX",,0,0
 5091817,2655,Dickson Agu,2,LB,Jr.,6-2,223,"Geismar, LA",,0,0
@@ -3942,7 +3942,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5120970,8,Ismael Cisse,4,WR,Sr.,6-0,198,"Denver, CO",,0,0
 5121030,2294,Jeremy Hecklinski,10,QB,Jr.,5-11,201,"Marietta, GA",,0,0
 5121169,2390,Darian Mensah,10,QB,Jr.,6-3,205,"San Luis Obispo, CA",,0,0
-5121170,2617,Aiden Meeks,18,WR,,,,,,0,0
+5121170,2617,Aiden Meeks,18,WR,Jr.,5-10,171,"Rockwall, TX",,0,0
 5121318,2277,Mason Graham,15,TE,Jr.,6-5,250,"Amarillo, TX",,0,0
 5121334,99,Jayce Brown,1,WR,Sr.,5-11,175,"Fort Walton Beach, FL",,0,0
 5121343,2335,Tyler Black,98,PK,Jr.,5-9,190,"Goochland, VA",,0,0
@@ -4117,7 +4117,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5125530,2509,Hudauri Hines,4,DB,Jr.,6-1,200,"Indianapolis, IN",,0,0
 5125531,145,Andy Jaffe,24,S,Jr.,6-1,195,"Tampa, FL",,0,0
 5125534,166,Reeves Baller,99,DE,Jr.,6-6,230,"Argyle, TX",,0,0
-5125535,2617,Gerard Edimo,8,TE,,,,,,0,0
+5125535,2617,Gerard Edimo,8,TE,So.,6-5,232,"Round Rock, TX",,0,0
 5125551,2464,Deliyon Freeman,5,S,Jr.,5-10,180,"Sharpsburg, GA",,0,0
 5125554,41,Chamberlain Campbell,97,DE,Jr.,6-6,256,"St. Petersburg, FL",,0,0
 5125580,59,Chad Alexander,11,RB,Sr.,5-9,190,"Lawrenceville, GA",,0,0
@@ -4493,7 +4493,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5141696,2,Jared Smith,41,EDGE,So.,6-6,260,"Birmingham, AL",,0,0
 5141697,99,Winston Watkins Jr.,6,WR,So.,5-10,182,"Fort Myers, FL",,0,0
 5141701,194,Isaiah West,32,RB,So.,5-10,222,"Philadelphia, PA",,0,0
-5141706,2617,Rickey Stewart Jr.,24,RB,,,,,,0,0
+5141706,2617,Rickey Stewart,24,RB,Fr.,5-10,188,"Tyler, TX",,0,0
 5141711,333,Ryan Coleman-Williams,1,WR,Jr.,6-0,184,"Mobile, AL",,0,0
 5141714,2439,Kamran Williams,23,RB,Fr.,5-10,185,"Jefferson, TX",,0,0
 5141717,251,Jonah Williams,9,DB,So.,6-3,210,"Galveston, TX",,0,0
@@ -4898,7 +4898,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5147863,2184,Edmari Binion,15,DL,So.,6-6,270,"Rochester, NY",,0,0
 5147865,2117,Victor Earl,8,LB,So.,6-2,225,"Romeo, MI",,0,0
 5147870,265,Kayo Patu,19,CB,So.,6-1,188,"Sacramento, CA",,0,0
-5147871,21,Michael Leville Watkins,55,LB,So.,6-2,300,"Glendale, AZ",,0,0
+5147871,21,Michael Levelle Watkins,55,LB,So.,6-2,300,"Glendale, AZ",,0,0
 5147872,2046,Matthew Wilson,9,QB,So.,6-0,215,"Rock Hill, SC",,0,0
 5147929,2198,Davi'yon Hawkins-Ingram,91,DL,Jr.,6-2,265,"West Cocoa, FL",,0,0
 5147932,202,Will Upshaw,41,DL,So.,6-3,255,"Flower Mound, TX",,0,0
@@ -5061,7 +5061,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5150287,2,Coleman Granberry,42,LB,Jr.,5-11,210,"Auburn, AL",,0,0
 5150297,349,Cale Hellums,3,QB,Sr.,5-11,208,"Tomball, TX",,0,0
 5150298,349,Stephen Nnadozie,3,S,Sr.,6-0,187,"Fort Worth, TX",,0,0
-5150299,2617,Carlos Alvarado,35,,,,,,,0,0
+5150299,2617,Carlos Alvarado,35,PK,Jr.,5-9,161,Lecheria,,0,0
 5150302,349,James Wagenseller,46,P,Sr.,6-4,225,"Poway, CA",,0,0
 5150312,349,David Clerk,26,WR,Sr.,5-9,175,"Burleson, TX",,0,0
 5150313,2335,Kanye Udoh,6,RB,Sr.,6-1,220,"Mays Landing, NJ",,0,0
@@ -6595,7 +6595,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5159349,2638,Jaime Guerrero,24,S,Sr.,6-1,185,"El Paso, TX",,0,0
 5159350,302,Dylan Mauro,36,P,Jr.,6-1,195,"Allen, TX",,0,0
 5159359,2717,Jai Boyd,1,WR,Sr.,6-2,180,"Ridgeway, SC",,0,0
-5159360,249,James Tyre,16,WR,Sr.,5-8,171,"Suwanee, GA",,0,0
+5159360,249,James Tyre,16,QB,Sr.,5-8,171,"Suwanee, GA",,0,0
 5159362,338,Zion Booker,4,WR,Sr.,5-10,186,"Charlotte, NC",,0,0
 5159363,2569,Zayveon Wells,19,S,,,,,,0,0
 5159364,2717,Marlin Cochran,8,RB,Sr.,6-0,200,"Miami, FL",,0,0
@@ -6945,7 +6945,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5164594,155,Watson Hafer,80,TE,Sr.,6-4,238,"West Plains, MO",,0,0
 5164597,218,Avery Powell,29,S,Sr.,5-10,170,"East Orange, NJ",,0,0
 5164602,2010,Courtland Taylor,87,WR,,,,,,0,0
-5164608,2617,Roderick Hartsfield,15,QB,,,,,,0,0
+5164608,2617,Roderick Hartsfield,15,QB,So.,6-2,200,"Waxahachie, TX",,0,0
 5164609,2016,Damien Jones,8,WR,,,,,,0,0
 5164613,2016,Gideon Spottsville,0,,,,,,,0,0
 5164635,333,Michael Carroll,64,OL,So.,6-6,324,"Doylestown, PA",,0,0
@@ -7013,7 +7013,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5165498,2771,Mike Ryan,83,PK,Sr.,5-11,160,"Haverhill, MA",,0,0
 5165499,2771,Stephon Patrick,10,WR,Sr.,6-0,190,"Newbury, MA",,0,0
 5165502,2287,Evan Sierra,18,DB,Sr.,6-0,205,"Orlando, FL",,0,0
-5165528,2617,Jamel Acosta-Lewis,3,S,,,,,,0,0
+5165528,2617,Jamel Acosta-Lewis,3,S,Sr.,6-0,198,"Amarillo, TX",,0,0
 5165685,2674,JQ Harris,22,,,,,,,0,0
 5165725,249,Steven Curtis,11,DL,Sr.,6-5,260,"Palm Beach, FL",,0,0
 5165727,2382,Jaiden Hamilton,56,LS,Sr.,6-2,215,"Carrollton, GA",,0,0
@@ -7073,7 +7073,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5166220,254,Orion Phillips,92,P,Jr.,6-3,180,"Sandringham, VIC",,0,0
 5166225,2415,Joshua Narh,2,DB,Jr.,5-11,175,"Glenn Dale, MD",,0,0
 5166226,2634,Kayvon Henderson,36,LB,Sr.,6-1,210,"Antioch, TN",,0,0
-5166250,2617,Tim Muhammad,49,LB,,,,,,0,0
+5166250,2617,Tim Muhammad,49,LB,Jr.,6-4,246,"Dallas, TX",,0,0
 5166306,277,Andrew Powdrell,0,S,Sr.,5-10,186,"The Woodlands, TX",,0,0
 5166308,147,Adam Jones,23,RB,Sr.,6-1,202,"Missoula, MT",,0,0
 5166443,292,Keion Bryant,6,DB,Sr.,6-0,185,"College Park, GA",,0,0
@@ -7174,11 +7174,11 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5168850,2415,Malique Leatherbury,12,WR,Jr.,5-9,160,"Salisbury, MD",,0,0
 5168853,2415,J'Sean Greene-Scarver,92,-,So.,6-5,260,"Jacksonville, FL",,0,0
 5169029,2582,Zaccheus Cooper,30,RB,So.,5-10,210,"Scottsdale, AZ",,0,0
-5169036,2617,Gavin Rutherford,12,QB,,,,,,0,0
-5169039,2617,Jaylen Jenkins,6,RB,,,,,,0,0
+5169036,2617,Gavin Rutherford,12,QB,Jr.,6-1,213,"Katy, TX",,0,0
+5169039,2617,Jaylen Jenkins,6,RB,Sr.,5-9,196,"Dallas, TX",,0,0
 5169041,2717,Marseille Taylor,7,CB,Sr.,6-2,190,"Sanford, FL",,0,0
-5169043,2617,Tyler Hutcherson,14,DB,,,,,,0,0
-5169049,2617,Kaiden Turner,44,,,,,,,0,0
+5169043,2617,Tyler Hutcherson,14,DB,Jr.,5-9,161,"Houston, TX",,0,0
+5169049,2617,Kaiden Turner,44,DL,Jr.,6-3,247,"Waco, TX",,0,0
 5169050,204,Tug Sanford,47,LS,Sr.,6-0,210,"Allen, TX",,0,0
 5169205,2429,Reginhard Pierre-Nau,61,OL,Jr.,6-2,305,"Jonesboro, GA",,0,0
 5169215,238,Maurice Veney,19,TE,Jr.,6-4,270,"Philadelphia, PA",,0,0
@@ -7191,7 +7191,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5169393,302,Trent Carrade,90,DL,Sr.,6-3,280,"San Rafael, CA",,0,0
 5169434,98,Jacob Cosby-Mosley,19,DB,So.,5-11,200,"West Palm Beach, FL",,0,0
 5169520,2287,Andrew Rockford,24,WR,Sr.,6-3,205,"Springfield, IL",,0,0
-5169527,2617,Joey Finley,58,,,,,,,0,0
+5169527,2617,Joey Finley,58,DL,Sr.,6-2,257,"Salinas, CA",,0,0
 5169537,2184,Ryan Gaea,90,DL,So.,6-4,295,"Stockton, CA",,0,0
 5169550,2579,Lex Cyrus,0,WR,Fr.,5-10,185,"Harrisburg, PA",,0,0
 5169831,2169,Alexander Cossignani,95,DL,Sr.,6-4,285,Lund,,0,0
@@ -7357,7 +7357,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5185701,6,Davis Little,35,PK,Jr.,6-0,175,"Suwanee, GA",,0,0
 5186214,2453,Nic Strong,38,RB,Jr.,5-10,195,"Huntsville, AL",,0,0
 5186216,2011,Josiah Hixon,36,S,Jr.,5-8,195,"Spanish Fort, AL",,0,0
-5186273,2617,Chance Sautter,34,S,,,,,,0,0
+5186273,2617,Chance Sautter,34,CB,Jr.,5-10,186,"Flower Mound, TX",,0,0
 5186444,264,Ramonz Adams Jr.,8,CB,So.,6-0,180,"Smithville, TX",,0,0
 5186445,252,Matthias Leach,27,S,So.,6-3,184,"Fort Worth, TX",,0,0
 5186586,154,Ty Clark III,4,RB,Jr.,6-0,205,"Nashville, TN",,0,0
@@ -7418,7 +7418,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5193091,2429,Stellan Bowman,30,LB,So.,6-0,230,"Grand Rapids, MI",,0,0
 5193099,2294,Tyler Brown,2,DB,Jr.,5-10,201,"Annapolis, MD",,0,0
 5193102,2006,Miles Burris,4,WR,Jr.,6-3,205,"Jacksonville, FL",,0,0
-5193108,2617,Chauncey Davis,23,,,,,,,0,0
+5193108,2617,Chauncey Davis,23,CB,Fr.,5-11,178,"Fontana, CA",,0,0
 5193110,195,Dom Dorwart,3,WR,So.,6-0,200,"Leonardtown, MD",,0,0
 5193112,2305,Jalen Dupree,4,RB,So.,6-0,215,"Benton, AR",,0,0
 5193148,2016,Kaidon Whidby,3,,,,,,,0,0
@@ -9594,7 +9594,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5226191,2320,Tyler Bonkowski,87,TE,So.,6-2,242,"Thrall, TX",,0,0
 5226192,2320,Grayden Spencer,90,DL,So.,6-1,296,"Lumberton, TX",,0,0
 5226193,2320,Alexandre Dedieu,13,DL,Sr.,6-4,231,Marseille,,0,0
-5226194,2320,Christian Booker,97,-,Sr.,6-3,291,"Humble, TX",,0,0
+5226194,2320,Christian Booker,97,DL,Sr.,6-3,291,"Humble, TX",,0,0
 5226195,2710,LeBron Morgan,6,DB,Sr.,6-1,200,"Atlanta, GA",,0,0
 5226202,2630,CJ Cobbins,13,CB,So.,5-11,165,"Springfield, TN",,0,0
 5226220,2630,Anthony Carter,11,WR,So.,6-0,170,"Lawrenceville, GA",,0,0
@@ -9821,7 +9821,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5226920,119,Shamir Johnson,23,DB,So.,6-0,175,"Philadelphia, PA",,0,0
 5226921,158,Jasin Shiggs,30,DB,Jr.,6-1,190,"Newark, NJ",,0,0
 5226922,119,Kahseim Phillips,26,RB,So.,5-8,170,"Philadelphia, PA",,0,0
-5226923,2617,Emiril Gant,19,,,,,,,0,0
+5226923,2617,Emiril Gant,19,S,Jr.,5-11,177,"Apopka, FL",,0,0
 5226924,119,Zakaa Brown,2,DB,Jr.,6-1,180,"Newark, NJ",,0,0
 5226925,119,Ashton Siwald,33,DB,Jr.,6-1,180,"Church Hill, MD",,0,0
 5226926,338,Alfred Thomas,16,LB,Jr.,6-1,230,"Orlando, FL",,0,0
@@ -9997,7 +9997,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5227479,163,Chris Oliver,96,,,,,,,0,0
 5227480,163,Dane Borene,98,,,,,,,0,0
 5227484,2450,Kiron Benjamin,22,RB,Sr.,5-10,190,"Laurel, MS",,0,0
-5227488,2617,Makai Frisby,12,CB,,,,,,0,0
+5227488,2617,Makai Frisby,12,CB,So.,5-11,164,"Newport News, VA",,0,0
 5227501,2698,Dawson Rivers,44,DL,Jr.,6-3,302,"Atlanta, GA",,0,0
 5227503,2450,Dominic Theibault,89,WR,Jr.,6-2,185,"Virginia Beach, VA",,0,0
 5227504,2450,Kam'ryn Thomas,13,WR,,,,,,0,0
@@ -10215,18 +10215,18 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5228804,167,James Laubstein,12,QB,Sr.,6-3,209,"Bethany, CT",,0,0
 5228807,328,D'Angelo Mayes,15,CB,Jr.,6-1,190,"Syracuse, UT",,0,0
 5228812,167,Drew Speech,12,S,Sr.,6-2,204,"Hollister, CA",,0,0
-5228815,2617,Donovan Lang,20,CB,,,,,,0,0
-5228817,2617,Clayton Wayland,14,WR,,,,,,0,0
-5228819,2617,Stetson Sarratt,17,WR,,,,,,0,0
-5228822,2617,Chris Martinez,22,LB,,,,,,0,0
-5228823,2617,Jayvin Mayfield,21,,,,,,,0,0
+5228815,2617,Donovan Lang,20,CB,So.,5-11,186,"San Antonio, TX",,0,0
+5228817,2617,Clayton Wayland,14,WR,Jr.,6-3,186,"Southlake, TX",,0,0
+5228819,2617,Stetson Sarratt,17,WR,So.,5-9,173,"Midlothian, TX",,0,0
+5228822,2617,Chris Martinez,22,LB,Jr.,5-11,214,"Red Oak, TX",,0,0
+5228823,2617,Jayvin Mayfield,21,CB,So.,5-10,178,"Tyler, TX",,0,0
 5228824,277,Kameron Reddic,29,S,Jr.,6-0,192,"Houston, TX",,0,0
-5228825,2617,Lowote Jurkin,1,LB,,,,,,0,0
-5228826,2617,Michael Woods,2,,,,,,,0,0
-5228827,2617,Amareus Walker,44,TE,,,,,,0,0
-5228829,2617,Makali McKellar,25,,,,,,,0,0
-5228839,2617,Cameron Kelley,80,WR,,,,,,0,0
-5228845,2617,K'Mard Kimble,95,DT,,,,,,0,0
+5228825,2617,Lowote Jurkin,1,LB,So.,6-4,245,"Pflugerville, TX",,0,0
+5228826,2617,Michael Woods,2,LB,So.,6-2,220,"Jennings, LA",,0,0
+5228827,2617,Amareus Walker,44,TE,Jr.,6-3,234,"Irving, TX",,0,0
+5228829,2617,Makali McKellar,25,S,So.,5-9,182,"Desoto, TX",,0,0
+5228839,2617,Cameron Kelley,80,WR,So.,6-4,227,"Tyler, TX",,0,0
+5228845,2617,K'Mard Kimble,95,DL,So.,5-11,329,"Houston, TX",,0,0
 5228882,41,Ryder Treadway,11,WR,So.,6-3,197,"Frisco, TX",,0,0
 5229100,2453,Ian Vachon,29,PK,Sr.,5-11,185,"Huntsville, AL",,0,0
 5229217,79,Ibrahim Sanogo,9,DE,Sr.,6-2,244,"Darby Township, PA",,0,0
@@ -10384,7 +10384,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5230118,2837,Luke Rodriguez,54,OL,So.,6-1,288,"Forney, TX",,0,0
 5230121,2837,Jaidyn Jones,72,OL,Sr.,6-3,329,"Glendora, CA",,0,0
 5230125,2837,Samarion George,90,DL,So.,6-3,277,"Dallas, TX",,0,0
-5230134,2617,Micah Johnson,98,,,,,,,0,0
+5230134,2617,Micah Johnson,98,DL,Jr.,6-3,230,"Angleton, TX",,0,0
 5230141,2837,Chibu Ojirika,22,DB,So.,6-0,166,"Mansfield, TX",,0,0
 5230152,2755,Kilas Francis,92,DT,Jr.,6-2,330,"Westwego, LA",,0,0
 5230153,2755,Jayden Scott,91,DL,So.,6-4,265,"New Orleans, LA",,0,0
@@ -10532,7 +10532,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5232466,301,Casey Carlesimo,,WR,,,,,,0,0
 5232467,301,River Abenroth,96,DL,,,,,,0,0
 5232469,2320,Mar'Shawn Richardson-Giddings,21,DB,So.,5-11,201,"Beaumont, TX",,0,0
-5232471,2320,Jarrett Mitchel,12,-,So.,6-2,197,"Missouri City, TX",,0,0
+5232471,2320,Jarrett Mitchel,12,DB,So.,6-2,197,"Missouri City, TX",,0,0
 5232660,2005,Korey Johnson,2,DB,Jr.,6-0,195,"Glendale, AZ",,0,0
 5232669,2005,Brody Whitson,42,LB,Sr.,6-2,245,"Seguin, TX",,0,0
 5232684,2916,Leo Bisesi,34,LB,So.,6-0,235,"San Antonio, TX",,0,0
@@ -10607,7 +10607,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5237178,2005,Nick Beckwith,7,DB,Jr.,6-0,205,"Lafayette, LA",,0,0
 5237314,235,Johnny Moody,31,CB,Fr.,6-2,180,"Birmingham, AL",,0,0
 5237763,257,Andrew McKenzie,30,RB,Jr.,6-0,207,"Wilmington, DE",,0,0
-5237833,2617,Cody Ford,97,,,,,,,0,0
+5237833,2617,Cody Ford,97,DL,So.,6-2,265,"Richmond, TX",,0,0
 5237881,2428,Jahzir Dukes,10,DB,So.,6-3,186,"Charlotte, NC",,0,0
 5237903,2011,Jerimia Collier,52,LB,Fr.,6-2,185,"Jonesboro, GA",,0,0
 5238020,249,Brendon Haygood,29,RB,So.,5-10,190,"Wylie, TX",,0,0
@@ -10640,7 +10640,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5239553,249,Brenden Reese,34,LB,So.,6-2,236,"Longview, TX",,0,0
 5239556,68,Cash Herrera,10,QB,Fr.,6-2,202,"La Jolla, CA",,0,0
 5239859,6,Colby Williams,15,CB,Sr.,6-0,185,"Plainfield, IL",,0,0
-5239955,2617,Ivan Ducksworth,43,,,,,,,0,0
+5239955,2617,Ivan Ducksworth,43,DL,So.,5-11,228,"Sugar Land, TX",,0,0
 5240138,2005,Jonah Bowman,44,LB,Jr.,6-0,235,"Prosper, TX",,0,0
 5240288,333,Nolan Wilson,44,DL,Fr.,6-5,285,"Picayune, MS",,0,0
 5240766,68,Arthur de Boachie,29,DB,So.,6-0,192,Amsterdam,,0,0
@@ -10694,7 +10694,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5250264,103,Kaelan Chudzinski,85,TE,So.,6-3,240,"Needham, MA",,0,0
 5250468,103,Andy Quinn,25,PK,So.,6-4,200,Galway,,0,0
 5250657,36,D'Angelo Hagans Jr.,5,CB,So.,6-0,195,"Las Vegas, NV",,0,0
-5250860,2617,Braden Lewis,23,RB,,,,,,0,0
+5250860,2617,Braden Lewis,23,RB,So.,5-9,206,"Daingerfield, TX",,0,0
 5250954,2005,Vinnie Canosa,51,LB,Jr.,6-1,230,"Acworth, GA",,0,0
 5251973,183,Darnell Stokes Jr.,26,DB,Fr.,6-2,185,"Seaford, DE",,0,0
 5252195,9,Zeth Thues,31,DB,Fr.,5-11,200,"Phoenix, AZ",,0,0
@@ -11592,7 +11592,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5295923,295,TJ Johnson,11,WR,Sr.,6-3,191,"Alexandria, LA",,0,0
 5295924,295,Kollin Collier,11,S,Jr.,6-0,191,"Memphis, TN",,0,0
 5295925,2006,Titus Myers,5,WR,Jr.,6-2,180,"Statesville, NC",,0,0
-5295926,2617,Marco Tyson,31,,,,,,,0,0
+5295926,2617,Marco Tyson,31,S,Jr.,5-11,185,"Memphis, TN",,0,0
 5295929,295,Lucas Struck,19,S,Jr.,6-0,200,"Waukee, IA",,0,0
 5295930,202,Trequan Jones,3,RB,Sr.,5-9,180,"Bartow, FL",,0,0
 5295931,295,Jorian Haynes,23,CB,Jr.,5-9,180,"Rockmart, GA",,0,0
@@ -12707,7 +12707,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5300404,2016,Tony Deloach,95,,,,,,,0,0
 5300406,2016,Kenyen McKanstry,11,DL,,,,,,0,0
 5300418,2261,Dedrick Borden,8,TE,Sr.,6-4,245,"Birmingham, AL",,0,0
-5300422,2617,Lamarion Hatcher,91,,,,,,,0,0
+5300422,2617,Lamarion Hatcher,91,DL,Sr.,6-1,310,"Selma, AL",,0,0
 5300423,2016,Deshawn Palmer,88,DL,,,,,,0,0
 5300424,2016,Kenneth Andrews,98,DL,,,,,,0,0
 5300430,43,Lucius Anderson,1,WR,,,,,,0,0
@@ -13148,10 +13148,10 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5301681,119,Cody Szymansky,81,WR,Fr.,6-0,190,"Salem, NH",,0,0
 5301685,119,Zion Copeland,90,DL,Fr.,6-3,285,"Virginia Beach, VA",,0,0
 5301689,119,Zaydaan Faridi,98,PK,Fr.,5-10,200,"Clarksburg, MD",,0,0
-5301698,2320,Carlos Talton,98,-,Fr.,6-3,260,"Waco, TX",,0,0
+5301698,2320,Carlos Talton,98,DL,Fr.,6-3,260,"Waco, TX",,0,0
 5301705,2320,Caleb Holmes,3,DB,So.,5-7,159,"Desoto, TX",,0,0
 5301710,2368,Sal Lograsso,75,,,,,,,0,0
-5301713,2320,LaDamion McDowell,43,-,So.,5-7,176,"New Orleans, LA",,0,0
+5301713,2320,LaDamion McDowell,43,RB,So.,5-7,176,"New Orleans, LA",,0,0
 5301717,2320,Cam Patterson,16,WR,Fr.,5-10,192,"Dallas, TX",,0,0
 5301718,2320,Omarion Rasberry,26,RB,So.,5-9,178,"Garrison, TX",,0,0
 5301719,2320,Julian Salazar,6,QB,Fr.,6-0,202,"League City, TX",,0,0
@@ -13473,20 +13473,20 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5303173,2771,Galamama Mulbah,0,RB,Sr.,6-1,220,"Fairless Hills, PA",,0,0
 5303177,2771,Jerrium Berry Jr,13,LB,So.,6-3,225,"Washington, DC",,0,0
 5303178,2771,Kayden Mills,57,LB,So.,6-0,220,"Attleboro, MA",,0,0
-5303186,2617,JT Kitna,19,QB,,,,,,0,0
-5303190,2617,Cam Brooks,13,,,,,,,0,0
-5303192,2617,Malachi Williams,0,LB,,,,,,0,0
-5303194,2617,Sema'J Avery,36,,,,,,,0,0
-5303196,2617,Jaiydyn Johnson,7,CB,,,,,,0,0
-5303199,2617,Kyran Moore,24,DB,,,,,,0,0
-5303200,2617,Cam Vandible,30,S,,,,,,0,0
-5303203,2617,Jacoven Julian,42,,,,,,,0,0
-5303208,2617,Johnny Holly,75,OL,,,,,,0,0
-5303211,2617,Trenton Garrett,54,,,,,,,0,0
-5303212,2617,AJ Rosen,31,,,,,,,0,0
-5303215,2617,Riley Ellefson,88,TE,,,,,,0,0
-5303217,2617,Kylan Darville,94,,,,,,,0,0
-5303221,2617,Cole Fattig,28,,,,,,,0,0
+5303186,2617,JT Kitna,19,QB,Fr.,6-3,226,"Middletown, OH",,0,0
+5303190,2617,Cam Brooks,13,DB,So.,6-0,194,"Austin, TX",,0,0
+5303192,2617,Malachi Williams,0,LB,Sr.,6-1,210,"Brookhaven, MS",,0,0
+5303194,2617,Sema'J Avery,36,LB,So.,6-4,208,"Grenada, MS",,0,0
+5303196,2617,Jaiydyn Johnson,7,CB,So.,5-9,173,"Diana, TX",,0,0
+5303199,2617,Kyran Moore,24,DB,Fr.,5-10,185,"Opelousas, LA",,0,0
+5303200,2617,Cam Vandible,30,S,So.,5-11,178,"Houston, TX",,0,0
+5303203,2617,Jacoven Julian,42,DL,Jr.,6-1,216,"Trophy Club, TX",,0,0
+5303208,2617,Johnny Holly,75,OL,Jr.,6-6,277,"Key Largo, FL",,0,0
+5303211,2617,Trenton Garrett,54,OL,Fr.,6-6,303,"Garland, TX",,0,0
+5303212,2617,AJ Rosen,31,PK,Fr.,5-9,169,"Hurst, TX",,0,0
+5303215,2617,Riley Ellefson,88,TE,Fr.,6-7,239,"Jones, OK",,0,0
+5303217,2617,Kylan Darville,94,DL,So.,6-2,244,"Houston, TX",,0,0
+5303221,2617,Cole Fattig,28,LB,Fr.,6-1,205,"Cypress, TX",,0,0
 5303239,290,Zay Hilliard,21,WR,Fr.,6-3,210,"Jacksonville, FL",,0,0
 5303242,290,JQ Crosby,80,TE,Fr.,6-3,220,"Charleston, SC",,0,0
 5303245,257,Matthew Jones,33,DB,Fr.,6-2,210,"Malvern, PA",,0,0
@@ -13532,7 +13532,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5303415,55,Jonavan Carr,9,CB,So.,6-0,173,"Lakeland, FL",,0,0
 5303437,2335,Tyrell Gainey,16,CB,Sr.,6-1,175,"Orlando, FL",,0,0
 5303466,50,Xavier Herndon,10,LB,Sr.,6-3,258,"Norcross, GA",,0,0
-5303472,2617,A'Amear Walton,11,DL,,,,,,0,0
+5303472,2617,A'Amear Walton,11,DL,So.,6-0,263,"Atlanta, GA",,0,0
 5303473,2635,Joshua Jones,91,DL,So.,6-0,284,"Hamilton, GA",,0,0
 5303488,2545,Chad Elzy Jr.,33,RB,So.,5-10,215,"Belle Rose, LA",,0,0
 5303514,2640,Jordan Thompson,15,DL,Jr.,6-2,230,"Leander, TX",,0,0
@@ -13605,7 +13605,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5304086,2400,Joey Davis,1,CB,Jr.,6-1,,"New Orleans, LA",,0,0
 5304087,2400,Ellis Mckneely,45,DE,Sr.,6-2,,"Zachary, LA",,0,0
 5304088,2400,Derrick Taylor,98,DE,Sr.,6-4,,"Philadelphia, PA",,0,0
-5304091,2617,Davonta Morgan-Collins,29,CB,,,,,,0,0
+5304091,2617,Davonta Morgan Collins,29,CB,So.,6-0,169,"Dallas, TX",,0,0
 5304094,2692,Henry Way,47,P,Sr.,6-1,195,"Eltham, VIC",,0,0
 5304097,2692,Porter Small,54,DE,Jr.,6-4,260,"Springville, UT",,0,0
 5304105,2692,Chevy Robinson,9,DE,Jr.,6-2,240,"Waianae, HI",,0,0
@@ -13691,7 +13691,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5304684,2569,Malik Brightwell,9,WR,,,,,,0,0
 5304690,2569,Jalynn Coard,97,,,,,,,0,0
 5304691,2569,Elijah Williams,98,,,,,,,0,0
-5304806,2617,Blake Robinson,50,,,,,,,0,0
+5304806,2617,Blake Robinson,50,LS,So.,6-1,220,"Brenham, TX",,0,0
 5304835,160,Andrew Henaghen,33,PK,Fr.,6-5,200,"Hampden, ME",,0,0
 5304947,2341,Jake Campisi,44,LS,So.,5-11,182,"Shoreham, NY",,0,0
 5304952,2341,Boakai Veikei,9,WR,Fr.,6-3,185,"Staten Island, NY",,0,0
@@ -14891,7 +14891,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5417461,2450,Eugene Allen IV,52,DE,Jr.,6-3,260,"Egg Harbor Township, NJ",,0,0
 5417690,2630,Farand Washington,16,CB,Jr.,6-0,175,"St. Louis, MO",,0,0
 5417858,2110,Gabe Bonner,12,DB,Sr.,6-0,195,"Little Rock, AR",,0,0
-5418135,2617,Gary Seidenberger,5,LB,,,,,,0,0
+5418135,2617,Gary Seidenberger,5,LB,Sr.,6-1,218,"Fredericksburg, TX",,0,0
 5418367,2029,George Wiles-Koehler,97,P,Sr.,6-0,180,"Monrovia, CA",,0,0
 5418379,2627,Gerard Culotta,33,LB,Jr.,6-0,220,"Montgomery, TX",,0,0
 5418393,2447,Ghee Evans,30,LB,Sr.,6-2,220,"Waynesboro, MS",,0,0
@@ -14909,7 +14909,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5419926,2627,Ja'Mareion Gipson,3,DB,Sr.,5-10,180,"Houston, TX",,0,0
 5419973,2241,Jabari Edwards,69,OL,Sr.,6-2,300,"Atlanta, GA",,0,0
 5420009,2011,Jace Mcdonald,33,S,Jr.,5-11,200,"Gainesville, FL",,0,0
-5420782,2617,Jacob Penney,15,LB,,,,,,0,0
+5420782,2617,Jacob Penney,15,LB,Sr.,6-0,203,"Sparks, NV",,0,0
 5420926,110242,Jaden Hood,41,,,,,,,0,0
 5420957,50,Jaden Outar,25,CB,Jr.,5-9,186,"Miami, FL",,0,0
 5421058,2130,Jah'Quii Roberts,23,S,,,,,,0,0
@@ -14918,8 +14918,8 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5421820,56,Jameson Jean,47,,,,,,,0,0
 5421924,2011,Jareese Howard,23,RB,Jr.,6-1,220,"St. Louis, MO",,0,0
 5422379,2916,Jayden Hibbler,12,RB,So.,5-8,180,"Lubbock, TX",,0,0
-5422484,2617,Jaydon Eason,99,DL,,,,,,0,0
-5422710,2617,Speedy Jones,20,RB,,,,,,0,0
+5422484,2617,Jaydon Eason,99,DL,Jr.,6-0,285,"North Augusta, SC",,0,0
+5422710,2617,Speedy Jones,20,RB,So.,5-9,178,"Fort Lauderdale, FL",,0,0
 5422802,2296,Jeremiah Kirk,45,,,,,,,0,0
 5422984,2571,Jes Krcil,18,LB,Jr.,6-1,220,"Carlisle, IA",,0,0
 5423076,2450,Jihad Brown,23,CB,Jr.,6-0,180,"Bartow, FL",,0,0
@@ -14953,7 +14953,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5427909,2029,Machai Campbell,30,DB,Sr.,6-2,210,"Apopka, FL",,0,0
 5427964,2197,Mafileo Tupou,,,,,,,,0,0
 5428086,2635,Malaki Pegues,23,DL,Jr.,6-4,226,"Oxford, MS",,0,0
-5428469,2617,Marte Russell,46,,,,,,,0,0
+5428469,2617,Marte Russell,46,LB,Jr.,6-0,212,"Denver, CO",,0,0
 5429068,155,Maurice Densmore Jr.,9,WR,Jr.,5-11,188,"Chicago, IL",,0,0
 5429357,2277,Micah Henderson,14,S,Jr.,6-0,185,"Waco, TX",,0,0
 5429464,2415,Michael Dahn,26,CB,Sr.,5-8,170,"Waldorf, MD",,0,0
@@ -15736,17 +15736,17 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5441733,2377,Lee Holmes,2,LB,So.,6-2,227,"Tylertown, MS",,0,0
 5441734,2377,Erick Franklin,17,S,So.,5-10,190,"Lake Charles, LA",,0,0
 5441738,2377,Trevor Haman,25,WR,Fr.,5-11,193,"Baton Rouge, LA",,0,0
-5441763,2617,Jacob Janecek,10,QB,,,,,,0,0
-5441768,2617,Cade Wallace,27,,,,,,,0,0
-5441769,2617,Tank Reese,37,,,,,,,0,0
-5441770,2617,Deuce Williams,38,,,,,,,0,0
-5441771,2617,Jakeon Jackson,39,,,,,,,0,0
-5441772,2617,Emmanuel Harris,40,DL,,,,,,0,0
-5441773,2617,Jakalen Sheffield,41,,,,,,,0,0
-5441783,2617,Anthony Colon,84,WR,,,,,,0,0
-5441784,2617,Sean Carter,85,WR,,,,,,0,0
-5441787,2617,Brysen Steele,90,,,,,,,0,0
-5441789,2617,Braden Nwoko,,,,,,,,0,0
+5441763,2617,Jacob Janecek,10,QB,Fr.,6-1,199,"Lucas, TX",,0,0
+5441768,2617,Cade Wallace,27,S,Fr.,5-11,182,"Grand Prairie, TX",,0,0
+5441769,2617,Tank Reese,37,LB,Fr.,6-0,198,"Little Rock, AR",,0,0
+5441770,2617,Deuce Williams,38,S,Fr.,5-11,211,"Little Rock, AR",,0,0
+5441771,2617,Jakeon Jackson,39,CB,Fr.,6-0,175,"Wharton, TX",,0,0
+5441772,2617,Emmanuel Harris,40,DL,Fr.,6-4,242,"Mansfield, TX",,0,0
+5441773,2617,Jakalen Sheffield,41,S,Fr.,5-9,177,"Kilgore, TX",,0,0
+5441783,2617,Anthony Colon,84,WR,Jr.,6-4,197,"Hollywood, FL",,0,0
+5441784,2617,Sean Carter,85,WR,Fr.,6-2,194,"League City, TX",,0,0
+5441787,2617,Brysen Steele,90,DL,Fr.,6-1,321,"Marlin, TX",,0,0
+5441789,2617,Braden Nwoko,,DL,Fr.,6-1,266,"Houston, TX",,0,0
 5441821,2198,Maurice Wells,23,DB,Jr.,6-3,196,"Dallas, TX",,0,0
 5441822,2198,Jettson Brown,27,P,Jr.,6-0,218,Armadale,,0,0
 5441850,2029,Jalen Williams,3,RB,So.,5-9,185,"Rayville, LA",,0,0
