@@ -74,6 +74,11 @@
           "id": "week-14",
           "label": "Week 14",
           "final": true
+        },
+        {
+          "id": "week-15",
+          "label": "Week 15",
+          "final": false
         }
       ],
       "players": true
