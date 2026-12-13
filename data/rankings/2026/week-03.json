@@ -28,8 +28,8 @@
       "fcs"
     ],
     "teamsSha256": "13dba3e50b5e0832df8b423de09027ffa60c42bc411c2f93ccbb218e282cd557",
-    "gamesSha256": "99698644a2ab8d7e00b840a557653ed2854098ce01bb1633670582d6a677fd85",
-    "playsSha256": "fc274e71fbd506727da2d74357faada5d333411f7d085821665f238d9ad758a4",
+    "gamesSha256": "1a88238e569313e47eda8c211d19b2f0dfbd62925e59e9e84006565a5ae8b6cd",
+    "playsSha256": "7274024f00c28dad77fbcab07281c168f7e156b43df3ed2be7a85d98ff470d2c",
     "snapsPerGame": 55.065854,
     "resumeBenchmarks": [
       {
@@ -1237,7 +1237,9 @@
     {"gameId":401874295,"home":252,"away":84,"startDate":"2026-12-19T01:00:00.000Z","neutralSite":false,"strengthEdge":0.115909,"homeProbability":0.503158,"provisional":false},
     {"gameId":401874296,"home":2633,"away":2294,"startDate":"2026-12-19T17:00:00.000Z","neutralSite":false,"strengthEdge":3.420311,"homeProbability":0.592132,"provisional":false},
     {"gameId":401874297,"home":251,"away":68,"startDate":"2026-12-19T20:30:00.000Z","neutralSite":false,"strengthEdge":15.171682,"homeProbability":0.839376,"provisional":false},
+    {"gameId":401935634,"home":2571,"away":233,"startDate":"2026-12-19T21:00:00.000Z","neutralSite":false,"strengthEdge":4.330768,"homeProbability":0.615861,"provisional":false},
     {"gameId":401874298,"home":2390,"away":2641,"startDate":"2026-12-20T00:30:00.000Z","neutralSite":false,"strengthEdge":9.267519,"homeProbability":0.733037,"provisional":false},
+    {"gameId":401935635,"home":147,"away":2617,"startDate":"2026-12-20T01:00:00.000Z","neutralSite":false,"strengthEdge":1.171402,"homeProbability":0.531875,"provisional":false},
     {"gameId":401874407,"home":2393,"away":2026,"startDate":"2026-12-21T16:00:00.000Z","neutralSite":true,"strengthEdge":-4.175192,"homeProbability":0.388158,"provisional":false},
     {"gameId":401874408,"home":326,"away":2711,"startDate":"2026-12-21T19:30:00.000Z","neutralSite":true,"strengthEdge":-12.176013,"homeProbability":0.209642,"provisional":false},
     {"gameId":401874409,"home":193,"away":48,"startDate":"2026-12-22T18:30:00.000Z","neutralSite":true,"strengthEdge":-7.873271,"homeProbability":0.297732,"provisional":false},
