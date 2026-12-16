@@ -2643,6 +2643,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5082001,2305,Trey Lathan,4,LB,Sr.,6-1,230,"Goulds, FL",,0,0
 5082004,50,Ace Cobb,5,WR,Sr.,6-3,208,"Orlando, FL",,0,0
 5082009,2229,Donovan Giles,15,WR,Sr.,6-3,200,"Viera, FL",,0,0
+5082039,338,JaDarious Lee,56,OL,Sr.,6-4,302,"Nashville, TN",,0,0
 5082059,2348,Ean Burch,41,LS,Sr.,6-0,215,"Shreveport, LA",,0,0
 5082102,151,Andrew Conrad,95,PK,Sr.,5-10,184,"Kernersville, NC",,0,0
 5082106,282,Zack Drawdy Jr.,1,WR,Jr.,6-3,190,"Yulee, FL",,0,0
@@ -10944,6 +10945,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5269128,202,Carter Langenderfer,28,S,Fr.,6-1,195,"Owasso, OK",,0,0
 5269139,2627,Jaylon Sterling,20,DB,Fr.,6-1,205,"Tyler, TX",,0,0
 5269141,2348,Nathan Green,26,DB,Fr.,5-11,175,"Shreveport, LA",,0,0
+5269142,249,Lathon Latiolais,18,WR,Fr.,5-10,179,"Prosper, TX",,0,0
 5269144,2638,Decorian Thompson,18,CB,Fr.,5-10,170,"Mount Pleasant, TX",,0,0
 5269148,326,Juntavious Harris,24,RB,Fr.,5-8,175,"Euless, TX",,0,0
 5269153,242,Braden Bays,94,DL,Fr.,6-1,269,"Boerne, TX",,0,0
@@ -13894,6 +13896,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5327519,55,Ty Sims,24,S,Fr.,5-8,173,"Gadsden, AL",,0,0
 5327540,309,Harrison Kidder,37,LB,Fr.,6-0,198,"Baton Rouge, LA",,0,0
 5327541,55,Brayden Matthews,36,LB,Fr.,6-1,210,"Atlanta, GA",,0,0
+5327547,338,Connor Coxwell,95,DL,Fr.,6-5,245,"Suwanee, GA",,0,0
 5327551,295,Shaq Leaks,33,CB,Fr.,5-11,175,"Baytown, TX",,0,0
 5327554,195,Alex Brown,32,LB,Fr.,6-1,215,"Mason, OH",,0,0
 5327564,195,Drayden Pavey,10,DT,Fr.,6-2,275,"Cincinnati, OH",,0,0
