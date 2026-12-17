@@ -10998,6 +10998,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5273822,277,Noah Tishendorf,41,DL,Fr.,6-3,254,"Sherwood, OR",,0,0
 5274111,278,Isaiah Lucero,38,DB,Fr.,6-0,185,"West Covina, CA",,0,0
 5274129,338,Jordan Holmes,27,DB,Fr.,5-10,175,"Pike Road, AL",,0,0
+5274293,6,Julius Mathis,82,TE,Fr.,6-4,230,"Lexington, MS",,0,0
 5274303,251,Hayward Howard Jr.,21,DB,Fr.,6-2,182,"New Orleans, LA",,0,0
 5274304,2572,Broderick Peters,84,TE,Fr.,6-4,245,"Hammond, LA",,0,0
 5274332,264,Trez Davis,12,WR,Fr.,6-0,195,"West Monroe, LA",,0,0
@@ -11218,6 +11219,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5290783,2440,Perrion Williams,88,WR,Fr.,6-0,175,"East Palo Alto, CA",,0,0
 5290784,150,KD Cotton,21,S,Fr.,5-9,185,"Charlotte, NC",,0,0
 5290795,218,Daron Harris,39,S,Fr.,6-1,180,"Chester, PA",,0,0
+5290854,278,Solomon Baker,85,DL,Fr.,6-3,285,"Omaha, NE",,0,0
 5290862,36,Cedric Ross,22,RB,Fr.,,,"Lubbock, TX",,0,0
 5290902,98,Jonathan Stafford Jr.,80,WR,Fr.,5-9,185,"Auburn, GA",,0,0
 5290926,84,Parker Elmore,18,TE,Fr.,6-4,242,"Columbus, IN",,0,0
@@ -11272,6 +11274,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5291734,344,Davon Young,90,DL,Fr.,6-3,320,"Mobile, AL",,0,0
 5291741,152,Noah Moss,34,RB,Fr.,6-0,205,"Daphne, AL",,0,0
 5291743,278,Dallas Gaius-Anyaegbu,88,TE,Fr.,6-5,235,"Omaha, NE",,0,0
+5291744,278,Chase Perino,39,DB,Fr.,6-1,180,"Modesto, CA",,0,0
 5291747,295,Zialis Blackmon,14,WR,Fr.,6-3,191,"Biggersville, MS",,0,0
 5291750,154,Cade Holles,93,DL,Fr.,6-6,240,"Centennial, CO",,0,0
 5291754,16,Daniel Mataele,58,OL,Fr.,6-6,360,"Manteca, CA",,0,0
@@ -11438,6 +11441,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5295205,2050,Tate Hoover,24,TE,Sr.,6-2,252,"Manhattan, KS",,0,0
 5295208,2050,Spencer Vaka,54,DT,Sr.,6-1,303,"Shawnee, KS",,0,0
 5295211,278,Jayon Farrar,11,WR,Sr.,5-11,185,"Long Branch, NJ",,0,0
+5295212,278,Malakai Sumter,29,WR,Fr.,6-2,185,"Hughson, CA",,0,0
 5295213,278,Tyger Canales,32,DB,Fr.,6-0,190,"Long Beach, CA",,0,0
 5295216,278,Ryan Kobzeff,40,PK,Fr.,5-10,175,"Fresno, CA",,0,0
 5295218,278,Jack Baldi,53,LS,Fr.,5-11,220,"Foothill Ranch, CA",,0,0
@@ -14011,7 +14015,10 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5382283,68,Kyle Hall,20,DB,Jr.,6-2,205,"Sacramento, CA",,0,0
 5382290,68,Keawe Browne,87,TE,Fr.,6-5,222,"Corona, CA",,0,0
 5382524,278,Andrew Chavez,41,RB,Jr.,6-0,195,"Fresno, CA",,0,0
+5382525,278,Brayden Ford,42,TE,Fr.,6-4,235,"Rancho Murieta, CA",,0,0
 5382526,278,Ethan Rossetti,52,LS,Jr.,6-1,205,"Clovis, CA",,0,0
+5382527,278,Luke Averell,92,DL,So.,6-4,260,"Ladera Ranch, CA",,0,0
+5382528,278,Jake Plummer-First,97,DL,Fr.,6-6,220,"Florissant, MO",,0,0
 5382529,154,Deuce Lawrence,22,RB,Fr.,5-7,195,"Tallahassee, FL",,0,0
 5382532,154,Deuce Dyce,46,LB,Fr.,5-11,220,"Hamden, CT",,0,0
 5382715,2229,Lukenson Morancy,92,DL,Fr.,6-3,275,"Apopka, FL",,0,0

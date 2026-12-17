@@ -1662,7 +1662,7 @@ id,season,week,season_type,start_date,neutral_site,completed,home_id,home_team,h
 401915931,2026,11,regular,2026-11-14T18:00:00.000Z,false,true,2130,Chicago State,45,2355,Virginia Lynchburg,0
 401917058,2026,1,regular,2026-09-06T15:00:00.000Z,false,true,2097,Campbell,28,2717,Western Carolina,19
 401923399,2026,1,postseason,2027-01-02T21:30:00.000Z,true,false,2449,North Dakota State,,195,Ohio,
-401932016,2026,1,postseason,2026-12-17T00:30:00.000Z,true,false,278,Fresno State,,6,South Alabama,
+401932016,2026,1,postseason,2026-12-17T00:30:00.000Z,true,true,278,Fresno State,38,6,South Alabama,7
 401934095,2026,13,regular,2026-11-28T17:00:00.000Z,false,true,2405,Monmouth,34,108,Harvard,41
 401934096,2026,13,regular,2026-11-28T18:00:00.000Z,false,true,155,North Dakota,41,304,Idaho State,38
 401934097,2026,13,regular,2026-11-28T17:00:00.000Z,false,true,2329,Lehigh,17,399,UAlbany,14
