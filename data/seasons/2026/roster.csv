@@ -889,6 +889,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 4869422,254,Braden Pegan,7,WR,Sr.,6-3,210,"San Juan Capistrano, CA",,0,0
 4869442,26,Brayden Loftin,85,TE,Sr.,6-4,231,"Omaha, NE",,0,0
 4869443,166,TK King,1,WR,Sr.,5-9,180,"Houston, TX",,0,0
+4869444,2132,Eli Stein,48,LS,Sr.,6-3,225,"Cambridge, WI",,0,0
 4869519,213,Gabe Burkle,84,TE,Sr.,6-6,247,"Cedar Rapids, IA",,0,0
 4869526,2711,Dillon Moore,12,LB,Sr.,6-2,223,"Indianapolis, IN",,0,0
 4869538,282,Dane Pardridge,82,WR,Jr.,6-1,190,"Dekalb, IL",,0,0
@@ -11308,6 +11309,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5292969,62,Kydel Stone,23,DB,Fr.,6-1,185,"Chicago, IL",,0,0
 5293032,258,Isaiah Harris,22,CB,Fr.,6-1,180,"Charlottesville, VA",,0,0
 5293035,193,Scoop Smith,24,WR,Fr.,5-5,150,"Pittsburgh, PA",,0,0
+5293036,2132,Joshua Smith,20,WR,Fr.,6-5,205,"Columbus, OH",,0,0
 5293332,295,Will Phillips,25,S,Fr.,6-2,182,"Trussville, AL",,0,0
 5293483,2247,Aaron Moore,93,DE,Fr.,6-3,260,"Mobile, AL",,0,0
 5293503,2247,Khalid Feliz,35,LB,Fr.,6-3,230,"Orlando, FL",,0,0
