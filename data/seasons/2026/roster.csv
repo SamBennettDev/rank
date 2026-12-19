@@ -5001,6 +5001,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5148943,158,Rex Guthrie,21,DB,Jr.,6-1,200,"Littleton, CO",,0,0
 5148944,2226,Amar Reynolds,26,DB,Jr.,6-0,190,"Fort Pierce, FL",,0,0
 5148945,96,Hasaan Sykes,12,DB,Jr.,6-0,192,"Tucker, GA",,0,0
+5148994,84,Quentin Clark,40,DL,Jr.,6-1,230,"Dexter, GA",,0,0
 5148995,235,Brady Kluse,12,WR,Jr.,6-2,199,"Acworth, GA",,0,0
 5148996,36,Keegan Shank,90,DL,Jr.,6-4,255,"Scottsdale, AZ",,0,0
 5149000,259,Randy Adirika,36,DL,So.,6-2,311,"Miami, FL",,0,0
@@ -7333,6 +7334,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5179200,245,Brandon Arrington,23,CB,Fr.,6-2,201,"San Diego, CA",,0,0
 5179362,194,Eli Lee,33,LB,So.,6-3,237,"Akron, OH",,0,0
 5179394,195,DJ Morton,13,CB,So.,6-0,185,"Indianapolis, IN",,0,0
+5179537,84,Sam Lindsey,57,LS,Sr.,6-0,190,"Lilburn, GA",,0,0
 5179640,344,Tyler Lockhart,11,LB,So.,6-2,225,"Kilmichael, MS",,0,0
 5179812,58,Jabari Smith,12,DB,So.,5-11,185,"Orlando, FL",,0,0
 5180026,2754,Stanley Clyne,20,DB,Sr.,6-2,180,"Tipp City, OH",,0,0
@@ -8489,6 +8491,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5219651,252,Viliami Po'uha,45,DT,Jr.,6-3,278,"South Jordan, UT",,0,0
 5219654,252,Orion Maile-Kaufusi,10,DE,So.,6-3,242,"Salt Lake City, UT",,0,0
 5219655,328,Jackson Nelson,54,OL,So.,6-7,290,"Salem Hills, UT",,0,0
+5219659,252,Noah Moeaki,82,TE,So.,6-3,245,"American Fork, UT",,0,0
 5219661,3101,Prince Zombo Jr.,8,WR,Jr.,6-0,190,"Philadelphia, PA",,0,0
 5219662,23,Dominique McKenzie,4,WR,So.,5-11,180,"St. George, UT",,0,0
 5219664,62,Iosefa Letuli,96,DL,So.,6-5,270,"Oceanside, CA",,0,0
