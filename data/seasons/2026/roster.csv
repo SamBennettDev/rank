@@ -3778,6 +3778,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5102179,242,Koa Akui,3,S,Sr.,5-10,193,"Hilo, HI",,0,0
 5102185,2460,Jordan McClom,1,S,Sr.,6-2,203,"Minneapolis, MN",,0,0
 5102556,221,Cataurus Hicks,3,WR,Sr.,5-10,185,"Miami, FL",,0,0
+5102614,2026,Randy Marion III,49,LB,Sr.,6-0,210,"Mooresville, NC",,0,0
 5102758,68,Max Stege,95,LB,Sr.,6-4,269,Cologne,,0,0
 5102800,26,Donavyn Pellot,0,LB,Sr.,6-1,226,"Las Vegas, NV",,0,0
 5102806,2754,Alex McDonald,17,TE,Sr.,6-4,250,"Chardon, OH",,0,0
@@ -8713,6 +8714,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5220920,135,Beckham Sunderland,92,PK,Sr.,6-2,215,"Newport, KY",,0,0
 5220922,235,DeAngelo Thompson,35,DL,Fr.,6-2,235,"Miami, FL",,0,0
 5220974,249,Jaden Manning,36,LB,So.,6-1,235,"Mansfield, TX",,0,0
+5221026,2026,Luke Lair,36,DB,Sr.,6-2,190,"Wake Forest, NC",,0,0
 5221037,30,Ryon Sayeri,48,P,So.,5-11,185,"West Hills, CA",,0,0
 5221043,252,Walker Lyons,7,TE,Jr.,6-4,245,"Folsom, CA",,0,0
 5221044,2458,Collin Fasse,82,WR,So.,5-10,185,"Santa Maria, CA",,0,0
@@ -11079,11 +11081,13 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5278573,151,Zyon Ratchford,51,DL,Fr.,6-3,215,"Gaffney, SC",,0,0
 5278577,61,Terrence Penick Jr.,45,LB,Fr.,6-1,215,"Snellville, GA",,0,0
 5278584,324,Michael Knight,22,CB,Fr.,6-3,180,"Pittsburgh, PA",,0,0
+5278634,2026,Dorrian Medley,30,DB,Fr.,6-3,175,"Hickory, NC",,0,0
 5278663,6,Deon Callins,21,S,Fr.,5-10,190,"Birmingham, AL",,0,0
 5278685,221,Josh Pittman,20,DL,Fr.,6-3,240,"Suffolk, VA",,0,0
 5278722,2306,Carnell Jackson Jr.,97,DT,Fr.,6-2,350,"Auburn, AL",,0,0
 5278798,41,Cam Abshire,14,WR,Sr.,6-2,189,"Roanoke, VA",,0,0
 5279123,135,Aaden Aytch,48,DL,Fr.,6-3,240,"Lafayette, IN",,0,0
+5279139,2026,Christian Waring,19,DL,Fr.,6-3,305,"Spartanburg, SC",,0,0
 5279140,256,Chris Bispham,51,DL,Fr.,6-1,285,"Havelock, NC",,0,0
 5279142,98,Makhi Brazier,34,LB,Fr.,6-1,225,"Loganville, GA",,0,0
 5279145,2698,Semaj Fluellyn,96,DL,Fr.,6-1,295,"Griffin, GA",,0,0
@@ -11126,6 +11130,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5281459,164,Jermaine Polk,92,DL,Fr.,6-2,295,"Toledo, OH",,0,0
 5281460,2132,Jonathan Rulo,99,DL,Fr.,6-1,320,"Belleville, IL",,0,0
 5281463,2130,Lesroy Tittle,22,LB,,,,,,0,0
+5281464,2393,Rocco Williams,15,QB,Fr.,6-1,209,"Pickerington, OH",,0,0
 5281468,189,Caden Carter,30,LB,Fr.,6-1,215,"Norton, OH",,0,0
 5281471,154,Christian Harris,98,DL,Fr.,6-0,320,"Cincinnati, OH",,0,0
 5281522,251,Rocky Cummings,30,LB,Fr.,6-4,227,"Carlsbad, CA",,0,0
@@ -11218,6 +11223,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5290768,127,Jeremiah Favorite,24,CB,Fr.,5-11,172,"Myrtle Beach, SC",,0,0
 5290770,254,Dylan Waters,19,CB,Fr.,6-0,185,"Missouri City, TX",,0,0
 5290775,154,Isaac Nelson,42,LB,Fr.,6-2,220,"Indianapolis, IN",,0,0
+5290777,2026,Micah Williams,2,DB,Fr.,6-0,180,"Savannah, GA",,0,0
 5290778,213,Bryson Williams,28,S,Fr.,6-4,188,"Omaha, NE",,0,0
 5290780,154,Micheal Ahoua,34,DB,Fr.,6-4,200,"Torrington, CT",,0,0
 5290781,154,Somad Eaddy,38,DB,Fr.,5-11,170,"Greenville, SC",,0,0
