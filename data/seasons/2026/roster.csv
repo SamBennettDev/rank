@@ -4781,6 +4781,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5147051,275,Raphael Dunn,27,S,Jr.,6-4,220,"Lawrenceville, NJ",,0,0
 5147052,2083,Carter Enyard,15,LB,Jr.,6-2,230,"St. Louis, MO",,0,0
 5147053,2309,Wayne Harris,6,WR,So.,5-9,165,"Charleston, WV",,0,0
+5147055,2711,Carlos Mitchell Jr.,37,CB,So.,5-9,175,"Lake Wales, FL",,0,0
 5147067,2083,Christopher Dietrich,4,QB,Jr.,6-4,210,"Sparta, NJ",,0,0
 5147070,2086,Dantu Gardner Jr.,9,DL,,,,,,0,0
 5147071,77,Matthew Smith,32,LB,So.,6-2,225,"Durham, NC",,0,0
@@ -11671,6 +11672,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5296155,2132,Giyahni Kontosis,18,WR,So.,6-1,205,"Beltsville, MD",,0,0
 5296156,2132,CJ Jones,19,S,So.,5-9,195,"Chicago, IL",,0,0
 5296163,204,Brady Jones,10,QB,Sr.,6-4,210,"Murrieta, CA",,0,0
+5296164,2711,Chase Dawkins,21,RB,Fr.,5-9,200,"Farmington Hills, MI",,0,0
 5296165,2711,Amarian Louis,22,S,Jr.,5-8,166,"Miami, FL",,0,0
 5296166,2711,Lolo Mataele,24,RB,Sr.,6-0,219,"East Palo Alto, CA",,0,0
 5296168,2711,Gabe Welch,42,LB,Jr.,6-1,225,"Arkansas City, KS",,0,0
@@ -13514,6 +13516,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5303246,145,Jamarion Owens,91,DT,Fr.,6-1,295,"Raleigh, MS",,0,0
 5303252,276,Andre Parker,33,LB,Fr.,5-11,202,"Cincinnati, OH",,0,0
 5303258,295,Malachi Harris,88,DL,Fr.,6-2,261,"Roxboro, NC",,0,0
+5303264,326,Dameon Crowe,20,WR,Fr.,5-6,160,"Richardson, TX",,0,0
 5303266,326,Darius Davis,23,LB,Fr.,6-2,216,"San Marcos, TX",,0,0
 5303267,197,Marrel Davis III,28,CB,Fr.,6-2,196,"Houston, TX",,0,0
 5303299,2169,Terrence Rone,6,WR,Sr.,5-8,172,"Houston, TX",,0,0
