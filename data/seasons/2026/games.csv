@@ -1631,8 +1631,8 @@ id,season,week,season_type,start_date,neutral_site,completed,home_id,home_team,h
 401874407,2026,1,postseason,2026-12-21T16:00:00.000Z,true,true,2393,Middle Tennessee,10,2026,App State,45
 401874408,2026,1,postseason,2026-12-21T19:30:00.000Z,true,true,326,Texas State,65,2711,Western Michigan,17
 401874409,2026,1,postseason,2026-12-22T18:30:00.000Z,true,true,193,Miami (OH),28,48,Delaware,9
-401874410,2026,1,postseason,2026-12-22T22:00:00.000Z,true,false,290,Georgia Southern,,2649,Toledo,
-401874411,2026,1,postseason,2026-12-23T01:30:00.000Z,true,false,264,Washington,,9,Arizona State,
+401874410,2026,1,postseason,2026-12-22T22:00:00.000Z,true,true,290,Georgia Southern,21,2649,Toledo,13
+401874411,2026,1,postseason,2026-12-23T01:30:00.000Z,true,true,264,Washington,41,9,Arizona State,23
 401874412,2026,1,postseason,2026-12-23T19:00:00.000Z,true,false,55,Jacksonville State,,309,Louisiana,
 401874413,2026,1,postseason,2026-12-23T22:30:00.000Z,true,false,2005,Air Force,,2636,UTSA,
 401874414,2026,1,postseason,2026-12-24T02:00:00.000Z,true,false,167,New Mexico,,2335,Liberty,

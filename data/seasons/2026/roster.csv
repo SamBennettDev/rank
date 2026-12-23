@@ -2442,6 +2442,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5079632,2653,Noreel White,4,WR,Jr.,6-1,195,"Moss Point, MS",,0,0
 5079633,201,Jeremiah Newcombe,21,DB,So.,5-9,198,"Gilbert, AZ",,0,0
 5079636,130,Dom Nichols,8,DE,Jr.,6-5,245,"Frederick, MD",,0,0
+5079638,9,Maurice Williams,20,S,Jr.,6-1,210,"Alief, TX",,0,0
 5079639,158,Williams Nwaneri,96,DL,Jr.,6-7,270,"Lee's Summit, MO",,0,0
 5079642,2483,Dylan Williams,11,LB,Jr.,6-2,229,"Los Angeles, CA",,0,0
 5079643,344,Zion Ragins,7,WR,So.,5-8,170,"Macon, GA",,0,0
@@ -2481,6 +2482,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5079696,2483,D'Antre Robinson,0,DL,Jr.,6-4,307,"Orlando, FL",,0,0
 5079697,97,Jerod Smith II,99,DL,Jr.,6-4,270,"Corbin, KY",,0,0
 5079698,61,Ellis Robinson IV,1,DB,Jr.,6-0,180,"New Haven, CT",,0,0
+5079699,2649,Corey Smith,20,RB,So.,5-10,175,"Milwaukee, WI",,0,0
 5079701,8,Steven Soles Jr.,35,DL,Jr.,6-2,237,"Powell, TN",,0,0
 5079705,275,Grant Stec,85,TE,Jr.,6-6,258,"Sleepy Hollow, IL",,0,0
 5079706,30,Isaiah Rubin,38,S,So.,5-11,195,"Long Beach, CA",,0,0
@@ -4891,6 +4893,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5147694,62,Noah Wily,20,DL,So.,6-3,240,"Laie, HI",,0,0
 5147723,23,Jackson Barton,27,S,So.,5-11,175,"Phoenix, AZ",,0,0
 5147725,295,Bucci Farmer,44,DL,So.,6-1,316,"Atlanta, GA",,0,0
+5147726,9,Kanyon Floyd,31,P,Jr.,6-0,185,"Scottsdale, AZ",,0,0
 5147728,2026,Devin Henderson,7,DB,Jr.,5-10,200,"Cartersville, GA",,0,0
 5147731,58,Ashton Mosley,33,LB,So.,6-3,245,"Blountstown, FL",,0,0
 5147735,152,Zane Williams,30,LB,Jr.,5-11,227,"Wake Forest, NC",,0,0
@@ -7681,6 +7684,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5200108,150,Jaivon Solomon,4,WR,Fr.,6-1,190,"Gray, GA",,0,0
 5200109,2633,Sidney Walton,23,DB,So.,6-1,197,"Moody, AL",,0,0
 5200189,150,Kaleb Lanier,28,CB,Fr.,6-0,190,"Decatur, GA",,0,0
+5200190,2649,Walter Moses,11,QB,Fr.,6-4,190,"Perry, OH",,0,0
 5200373,108,Judge Nash,4,WR,Fr.,6-1,170,"Vallejo, CA",,0,0
 5200374,2579,Donovan Murph,6,WR,So.,6-2,199,"Irmo, SC",,0,0
 5200376,202,Reilarean Phillips,42,DB,Fr.,6-0,210,"Houston, TX",,0,0
@@ -7887,6 +7891,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5209940,2459,Fawzy Omotoso,93,DE,Fr.,6-3,251,"Avon, IN",,0,0
 5209942,235,Zach Ruffin,22,LB,So.,6-4,199,"Philadelphia, MS",,0,0
 5209945,164,Antwan Raymond,3,RB,Jr.,5-11,205,"Montreal, PQ",,0,0
+5209951,2649,Seth Elchert,10,WR,Fr.,6-3,190,"Findlay, OH",,0,0
 5209952,333,Jamarion Matthews,41,LB,Fr.,6-2,254,"Huntsville, AL",,0,0
 5209954,189,Elijah Durham-Smith,52,DL,Fr.,6-2,250,"Pickerington, OH",,0,0
 5209956,150,Ayden Cain,97,DT,Fr.,6-1,280,"Gainesville, GA",,0,0
@@ -7936,6 +7941,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5210857,145,Craig Tutt,35,S,Fr.,5-10,190,"Christiana, TN",,0,0
 5210858,120,JaMarcus Whyce,54,DL,Fr.,6-2,307,"Dayton, OH",,0,0
 5211117,62,Bjorn Jurgensen,10,QB,Fr.,6-3,200,"Orlando, FL",,0,0
+5211162,9,Rob Lapuaho,53,OL,So.,6-6,350,"West Valley City, UT",,0,0
 5211163,103,Mekhi Dodd,29,RB,Fr.,6-0,210,"Mattapan, MA",,0,0
 5211180,152,Stephen Brown,84,TE,Fr.,6-6,203,"Chicago, IL",,0,0
 5211183,2390,Milan Parris,19,WR,Fr.,6-5,195,"Akron, OH",,0,0
@@ -7944,6 +7950,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5211200,154,Dominick Barry,84,TE,Fr.,6-3,245,"Greenwood, IN",,0,0
 5211202,2305,Adrian Holley,90,DE,Fr.,6-4,255,"Westville, IN",,0,0
 5211398,152,Tristan Teasdell,3,S,So.,5-11,180,"Leesburg, VA",,0,0
+5211420,9,Landen Miree,19,TE,Fr.,6-3,255,"Cincinnati, OH",,0,0
 5211438,2754,Jussiah Williams-West,0,DB,So.,6-3,180,"Dayton, OH",,0,0
 5211474,195,Jay Brewer III,29,CB,Fr.,6-2,190,"Akron, OH",,0,0
 5211475,2649,Nathan Gersh,36,LB,Fr.,,,,,0,0
@@ -8148,6 +8155,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5215544,55,Christopher Johnson,28,DL,Fr.,6-3,290,"Montgomery, AL",,0,0
 5215546,2579,Max Kelley,14,PK,So.,6-2,225,"Gallatin, TN",,0,0
 5215547,228,Jakarrion Kenan,20,S,So.,6-1,190,"Bennettsville, SC",,0,0
+5215549,9,Uriah Neloms,81,WR,So.,6-4,215,"Gilbert, AZ",,0,0
 5215550,151,Dominick Moody,55,DL,So.,6-2,271,"Kennesaw, GA",,0,0
 5215552,2306,JoJo Scott,21,CB,So.,6-1,182,"Lakeland, FL",,0,0
 5215565,326,Cordarian Powell,8,DB,Fr.,6-1,180,"Royse City, TX",,0,0
@@ -9329,6 +9337,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5225429,2393,KJ Miniefield,23,CB,Jr.,5-11,169,"Chandler, AZ",,0,0
 5225434,2464,Jaelen Collins,21,CB,So.,6-1,180,"Tucson, AZ",,0,0
 5225435,256,Seth Cromwell,34,RB,Sr.,5-9,220,"Littleton, CO",,0,0
+5225441,9,Ramere Davis,18,LB,Jr.,6-1,220,"Norco, CA",,0,0
 5225442,2458,Evan Morris,1,WR,Jr.,6-2,195,"Sherwood, OR",,0,0
 5225443,23,Cayden Woolwine,19,LB,So.,6-1,210,"San Marcos, CA",,0,0
 5225445,2464,Mattis Karrasch,52,OL,So.,6-5,305,Hamburg,,0,0
@@ -9846,6 +9855,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5226944,2026,Aaron Clark,99,DL,Jr.,6-0,305,"Charleston, WV",,0,0
 5226946,222,Dylan Mills,14,QB,Jr.,6-2,205,"Dana Point, CA",,0,0
 5226948,222,Jamie Tyson,23,DB,So.,6-2,200,"Somers Point, NJ",,0,0
+5226949,9,David Avit,24,RB,Jr.,5-11,235,"Frederick, MD",,0,0
 5226950,2294,Anthony Hawkins,5,DB,Jr.,6-3,202,"Annapolis, MD",,0,0
 5226951,222,Omari Bursey,8,LB,So.,6-0,230,"Broomfield, CO",,0,0
 5226952,222,Langston White,35,LB,So.,6-2,215,"Bristow, VA",,0,0
@@ -13826,6 +13836,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5308865,2523,Gavin Linkous,58,DT,Sr.,6-1,285,"Rossford, OH",,0,0
 5308878,2247,Zach Stair,82,WR,Fr.,6-1,195,"Atlanta, GA",,0,0
 5309286,2751,Kendall Griffin,12,CB,Fr.,5-11,190,"Chicago, IL",,0,0
+5309369,264,JD Hill,54,EDGE,Fr.,6-2,285,"Mission Viejo, CA",,0,0
 5309556,2065,Xavien Cox,31,CB,Sr.,5-11,180,"Austin, TX",,0,0
 5309617,2755,Cayson Hill,98,DL,Fr.,5-11,256,"Baton Rouge, LA",,0,0
 5309671,2005,Alexander Perez,26,DB,So.,5-10,200,"Henderson, NV",,0,0
