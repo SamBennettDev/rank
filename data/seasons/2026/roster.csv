@@ -6349,6 +6349,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5157493,2711,Willard Ferrell,20,CB,Sr.,6-1,155,"Homestead, FL",,0,0
 5157495,2506,JT Patton,2,,,,,,,0,0
 5157505,2506,Jalyn Turner,3,LB,,,,,,0,0
+5157507,55,Dixon Musgrove,45,LS,Jr.,6-5,215,"Cumming, GA",,0,0
 5157510,2506,Dandrevius Dorsey,15,,,,,,,0,0
 5157520,2506,Marcello Coleman,75,OL,,,,,,0,0
 5157528,2711,Nate Levicki,88,TE,Sr.,6-2,245,"Annapolis, MD",,0,0
@@ -7688,6 +7689,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5200373,108,Judge Nash,4,WR,Fr.,6-1,170,"Vallejo, CA",,0,0
 5200374,2579,Donovan Murph,6,WR,So.,6-2,199,"Irmo, SC",,0,0
 5200376,202,Reilarean Phillips,42,DB,Fr.,6-0,210,"Houston, TX",,0,0
+5200377,309,Ke'Rynn Smith,21,RB,Fr.,5-7,173,"Metairie, LA",,0,0
 5200381,2390,Somourian Wingo,12,WR,Fr.,6-2,190,"West Augustine, FL",,0,0
 5200382,2633,Joel Wyatt,31,DB,Fr.,6-4,210,"Shelbyville, TN",,0,0
 5200430,264,Brian Bonner Jr.,34,RB,Fr.,6-0,205,"Santa Clarita, CA",,0,0
@@ -8828,6 +8830,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5222551,218,Ryder Kusch,33,TE,So.,6-4,250,"White Rock, BC",,0,0
 5222552,154,Joel Lowenberg,32,LB,Fr.,6-0,220,"Chattanooga, TN",,0,0
 5222554,202,RJ McIntosh,20,S,Fr.,6-1,190,"Lucas, TX",,0,0
+5222557,55,Jack Moran,15,QB,Fr.,6-5,225,"Hillsborough, NJ",,0,0
 5222564,8,Cam Settles,27,RB,So.,5-11,209,"Little Rock, AR",,0,0
 5222568,2132,Ka'Maurri Smith,82,TE,So.,6-5,252,"Dayton, OH",,0,0
 5222569,66,Ethan Stecker,12,LB,Fr.,6-4,227,"Spirit Lake, IA",,0,0
