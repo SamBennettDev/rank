@@ -1634,8 +1634,8 @@ id,season,week,season_type,start_date,neutral_site,completed,home_id,home_team,h
 401874410,2026,1,postseason,2026-12-22T22:00:00.000Z,true,true,290,Georgia Southern,21,2649,Toledo,13
 401874411,2026,1,postseason,2026-12-23T01:30:00.000Z,true,true,264,Washington,41,9,Arizona State,23
 401874412,2026,1,postseason,2026-12-23T19:00:00.000Z,true,true,55,Jacksonville State,25,309,Louisiana,31
-401874413,2026,1,postseason,2026-12-23T22:30:00.000Z,true,false,2005,Air Force,,2636,UTSA,
-401874414,2026,1,postseason,2026-12-24T02:00:00.000Z,true,false,167,New Mexico,,2335,Liberty,
+401874413,2026,1,postseason,2026-12-23T22:30:00.000Z,true,true,2005,Air Force,31,2636,UTSA,7
+401874414,2026,1,postseason,2026-12-24T02:00:00.000Z,true,true,167,New Mexico,34,2335,Liberty,20
 401874415,2026,1,postseason,2026-12-24T19:30:00.000Z,true,false,2655,Tulane,,2751,Wyoming,
 401874416,2026,1,postseason,2026-12-25T00:00:00.000Z,true,false,2439,UNLV,,21,San Diego State,
 401874417,2026,1,postseason,2026-12-26T17:00:00.000Z,true,false,77,Northwestern,,258,Virginia,
@@ -1661,7 +1661,7 @@ id,season,week,season_type,start_date,neutral_site,completed,home_id,home_team,h
 401896384,2026,1,regular,2026-08-27T23:00:00.000Z,false,true,2166,Davidson,35,2148,Concord,41
 401896385,2026,1,regular,2026-08-29T23:00:00.000Z,false,true,2016,Alcorn State,56,2396,Miles,7
 401913104,2026,1,regular,2026-08-29T23:00:00.000Z,false,true,2916,Incarnate Word,76,2824,Oklahoma Panhandle,14
-401915245,2026,1,postseason,2026-12-24T00:30:00.000Z,true,false,204,Oregon State,,24,Stanford,
+401915245,2026,1,postseason,2026-12-24T00:30:00.000Z,true,true,204,Oregon State,35,24,Stanford,50
 401915453,2026,1,postseason,2026-12-28T22:00:00.000Z,true,false,12,Arizona,,150,Duke,
 401915931,2026,11,regular,2026-11-14T18:00:00.000Z,false,true,2130,Chicago State,45,2355,Virginia Lynchburg,0
 401917058,2026,1,regular,2026-09-06T15:00:00.000Z,false,true,2097,Campbell,28,2717,Western Carolina,19
