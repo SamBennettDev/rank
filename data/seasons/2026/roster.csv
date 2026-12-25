@@ -13506,6 +13506,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5302887,36,Desman Manuel,55,DL,Fr.,,,"Dallas, TX",,0,0
 5302888,278,Jaydon Sutko,40,LB,Fr.,6-0,227,"Omaha, NE",,0,0
 5302897,16,Peyton McCutcheon,32,DL,Fr.,6-3,225,"Lakewood, CA",,0,0
+5302898,21,Elijah Muliufi,99,TE,Fr.,6-7,275,"Spanaway, WA",,0,0
 5302909,292,Jackson Regan,32,RB,Fr.,5-11,205,"New Braunfels, TX",,0,0
 5302914,2428,RJ Lancaster,19,WR,So.,6-2,184,"Vanceboro, NC",,0,0
 5302915,2309,Lionel Burns III,12,DB,Fr.,6-0,185,"Duluth, GA",,0,0
@@ -14247,8 +14248,10 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5388965,2449,Anthony Okes,93,DE,Jr.,6-3,260,"Great Falls, MT",,0,0
 5388997,23,Auma Jennings,91,DL,Fr.,6-0,310,"Long Beach, CA",,0,0
 5389039,2655,John Allen,38,P,Fr.,6-4,189,"Miami, FL",,0,0
+5389943,2439,Skylar Vann,22,RB,Fr.,5-11,190,"Los Angeles, CA",,0,0
 5389945,2439,Brayden Baker,35,PK,Fr.,6-0,170,"Scottsdale, AZ",,0,0
 5389947,2439,Ethan Schwartz,39,P,So.,6-5,205,"Mission Viejo, CA",,0,0
+5389953,2439,Andreas Diaz-Nicolaidis,89,TE,Fr.,6-3,250,"Portland, OR",,0,0
 5390015,2638,Jaden Moore,21,RB,Jr.,5-10,185,"Compton, CA",,0,0
 5390016,2638,Chris Hunter,22,RB,Jr.,6-1,205,"Canton, MS",,0,0
 5390023,2638,Jeremiah Nash,81,WR,Jr.,6-1,180,"Stockton, CA",,0,0
