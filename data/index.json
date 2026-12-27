@@ -88,7 +88,7 @@
         {
           "id": "postseason",
           "label": "Postseason",
-          "final": false
+          "final": true
         }
       ],
       "players": true
