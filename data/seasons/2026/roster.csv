@@ -4926,6 +4926,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5148280,278,Tytus Khajavi,35,LB,So.,6-1,240,"Fresno, CA",,0,0
 5148303,2453,Eli Sisson,19,TE,So.,6-4,250,"Collierville, TN",,0,0
 5148316,2335,Ronald Moore Jr.,10,S,Jr.,5-11,195,"Griffin, GA",,0,0
+5148317,256,Deacon Rawls,71,OL,Jr.,6-4,310,"Elizabeth City, NC",,0,0
 5148358,290,Eli Anders,97,LB,Jr.,6-3,260,"Cornelius, NC",,0,0
 5148359,265,Nylan Brown,8,LB,Jr.,6-0,246,"Indianapolis, IN",,0,0
 5148360,2320,Ephraim Dotson,28,DB,So.,5-11,189,"Missouri City, TX",,0,0
@@ -7649,6 +7650,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5198104,87,Elijah Burress,17,WR,So.,6-1,190,"Totowa, NJ",,0,0
 5198115,259,Knahlij Harrell,28,S,So.,5-11,195,"Virginia Beach, VA",,0,0
 5198245,251,Graceson Littleton,29,DB,So.,6-0,182,"Tampa, FL",,0,0
+5198251,153,JoJo Troupe,26,RB,Fr.,5-8,200,"Tampa, FL",,0,0
 5198261,6,Jamal Siler,64,OL,Jr.,6-4,310,"Elba, AL",,0,0
 5198286,356,Michael Clayton II,7,QB,Fr.,6-4,205,"Orlando, FL",,0,0
 5198303,275,Nicolas Clayton,12,LB,So.,6-5,247,"Gainesville, FL",,0,0
@@ -7726,6 +7728,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5203605,52,Jordan Crutchfield,27,DB,Fr.,6-3,218,"Fort Pierce, FL",,0,0
 5203606,251,Derrek Cooper,5,RB,Fr.,6-1,212,"Lauderhill, FL",,0,0
 5203608,349,Phillip Goodrich,5,LB,Fr.,5-11,218,"Sunrise, FL",,0,0
+5203609,356,Cedric Wyche II,22,RB,So.,5-10,210,"Fort Lauderdale, FL",,0,0
 5203610,103,Nedrick Boldin Jr.,16,WR,Fr.,5-11,185,"Pahokee, FL",,0,0
 5203613,2010,Zah'eed Pierre,26,DB,,,,,,0,0
 5203707,183,Tedarius Hughes,8,DB,Fr.,6-3,180,"Miami, FL",,0,0
@@ -11395,6 +11398,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5294076,52,Greyson Labiad,89,TE,Sr.,6-3,249,"Celebration, FL",,0,0
 5294078,24,Josh Williams,62,OT,So.,6-4,300,"Radnor, PA",,0,0
 5294085,16,Chakai Scott,23,S,Fr.,5-9,172,"Ocoee, FL",,0,0
+5294101,356,RJ Jones III,9,DB,So.,6-0,175,"Fort Pierce, FL",,0,0
 5294102,356,Ismael Kante,26,LB,Sr.,6-2,240,"Brooklyn Park, MN",,0,0
 5294103,356,Des Straughton,25,DB,So.,6-0,210,"Detroit, MI",,0,0
 5294111,275,Harrison Bortolotti,32,RB,So.,5-9,202,"Whitefish Bay, WI",,0,0
@@ -11711,6 +11715,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5296216,66,Makai Sat,68,OL,Jr.,6-2,335,"Santa Maria, CA",,0,0
 5296217,2623,Markell Chapman,99,DL,Sr.,6-1,303,"Sumter, SC",,0,0
 5296224,59,Landon Shaffer,41,PK,So.,5-9,180,"Dallas, GA",,0,0
+5296230,221,Beau Jackson,12,QB,So.,6-3,220,"West Bloomfield, MI",,0,0
 5296232,221,Justin Cook,5,RB,Sr.,5-10,175,"Harrisburg, PA",,0,0
 5296238,2429,Henry Searcy,33,LS,Fr.,6-3,185,"Tallahassee, FL",,0,0
 5296243,130,Trey Butkowski,99,PK,So.,5-11,179,"Orlando, FL",,0,0
