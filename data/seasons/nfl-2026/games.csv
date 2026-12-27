@@ -227,14 +227,14 @@ id,season,week,season_type,start_date,neutral_site,completed,home_id,home_team,h
 401873141,2026,16,regular,2026-12-25T18:00:00.000Z,false,true,3,Chicago Bears,21,9,Green Bay Packers,19
 401873142,2026,16,regular,2026-12-25T21:30:00.000Z,false,true,7,Denver Broncos,20,2,Buffalo Bills,24
 401873143,2026,16,regular,2026-12-26T01:15:00.000Z,false,true,26,Seattle Seahawks,20,14,Los Angeles Rams,13
-401873144,2026,16,regular,2026-12-27T18:00:00.000Z,false,false,23,Pittsburgh Steelers,,29,Carolina Panthers,
+401873144,2026,16,regular,2026-12-27T18:00:00.000Z,false,true,23,Pittsburgh Steelers,6,29,Carolina Panthers,16
 401873145,2026,16,regular,2026-12-26T21:30:00.000Z,false,true,11,Indianapolis Colts,23,4,Cincinnati Bengals,41
-401873146,2026,16,regular,2026-12-27T18:00:00.000Z,false,false,1,Atlanta Falcons,,27,Tampa Bay Buccaneers,
+401873146,2026,16,regular,2026-12-27T18:00:00.000Z,false,true,1,Atlanta Falcons,9,27,Tampa Bay Buccaneers,26
 401873147,2026,16,regular,2026-12-27T01:00:00.000Z,false,true,16,Minnesota Vikings,10,28,Washington Commanders,17
-401873148,2026,16,regular,2026-12-27T18:00:00.000Z,false,false,18,New Orleans Saints,,22,Arizona Cardinals,
-401873149,2026,16,regular,2026-12-27T18:00:00.000Z,false,false,33,Baltimore Ravens,,5,Cleveland Browns,
-401873150,2026,16,regular,2026-12-27T18:00:00.000Z,false,false,15,Miami Dolphins,,24,Los Angeles Chargers,
-401873151,2026,16,regular,2026-12-27T18:00:00.000Z,false,false,20,New York Jets,,17,New England Patriots,
+401873148,2026,16,regular,2026-12-27T18:00:00.000Z,false,true,18,New Orleans Saints,41,22,Arizona Cardinals,16
+401873149,2026,16,regular,2026-12-27T18:00:00.000Z,false,true,33,Baltimore Ravens,23,5,Cleveland Browns,20
+401873150,2026,16,regular,2026-12-27T18:00:00.000Z,false,true,15,Miami Dolphins,20,24,Los Angeles Chargers,22
+401873151,2026,16,regular,2026-12-27T18:00:00.000Z,false,true,20,New York Jets,34,17,New England Patriots,0
 401873152,2026,16,regular,2026-12-27T21:05:00.000Z,false,false,13,Las Vegas Raiders,,10,Tennessee Titans,
 401873153,2026,16,regular,2026-12-27T21:25:00.000Z,false,false,12,Kansas City Chiefs,,25,San Francisco 49ers,
 401873154,2026,16,regular,2026-12-28T01:20:00.000Z,false,false,6,Dallas Cowboys,,30,Jacksonville Jaguars,
