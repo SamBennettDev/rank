@@ -28,8 +28,8 @@
       "fcs"
     ],
     "teamsSha256": "13dba3e50b5e0832df8b423de09027ffa60c42bc411c2f93ccbb218e282cd557",
-    "gamesSha256": "be7fbe53d49caddba2cd4070420934dd94e3f0b071ab514584ef57024fa5737f",
-    "playsSha256": "0a8e7a4f80e3963f14e1d9bbe121918b3a144ba397390fecdcaaf2b3435d607b",
+    "gamesSha256": "e65682cea620f068b8a71767c64ad907f079142237c63e617719109ba44d16cd",
+    "playsSha256": "373b7dfc3e04763b58472e07a1030dc7c85f6c4a25ad875e08ec68642961c7dd",
     "snapsPerGame": 57.847801,
     "resumeBenchmarks": [
       {

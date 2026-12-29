@@ -86,9 +86,14 @@
           "final": true
         },
         {
+          "id": "postseason-2026-12-28",
+          "label": "Postseason · 2026-12-28",
+          "final": true
+        },
+        {
           "id": "postseason",
           "label": "Postseason",
-          "final": true
+          "final": false
         }
       ],
       "players": true
