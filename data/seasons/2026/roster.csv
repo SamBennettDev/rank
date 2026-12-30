@@ -3363,6 +3363,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5088628,130,Zack Marshall,83,TE,Sr.,6-5,245,"Carlsbad, CA",,0,0
 5088687,2127,Kendrick Clark,2,CB,Sr.,5-10,175,"Reevesville, SC",,0,0
 5088773,2050,Maverick Gracio,39,DE,Sr.,6-4,245,"West Palm Beach, FL",,0,0
+5088774,2,Hudson Kaak,14,P,Sr.,6-1,222,"Seymour, VIC",,0,0
 5088793,166,Josiah Charles,1,CB,Sr.,6-0,175,"Dallas, TX",,0,0
 5088801,2046,Tywan Royal,15,DB,Sr.,6-0,178,"Norcross, GA",,0,0
 5088802,2837,David Spruiells,7,DB,Jr.,5-8,170,"Oak Cliff, TX",,0,0
@@ -5078,6 +5079,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5150276,2026,Daz James,83,WR,Sr.,6-2,200,"Clayton, NC",,0,0
 5150277,2653,Jace Petty,17,WR,Sr.,5-11,180,"Frisco, TX",,0,0
 5150284,2,Champ Anthony,1,S,Sr.,5-11,195,"Fort Worth, TX",,0,0
+5150285,2,Christian Burnette,26,RB,Jr.,5-11,200,"Mobile, AL",,0,0
 5150287,2,Coleman Granberry,42,LB,Jr.,5-11,210,"Auburn, AL",,0,0
 5150297,349,Cale Hellums,3,QB,Sr.,5-11,208,"Tomball, TX",,0,0
 5150298,349,Stephen Nnadozie,3,S,Sr.,6-0,187,"Fort Worth, TX",,0,0
@@ -6505,6 +6507,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5158984,57,KJ Ford,14,LB,Fr.,6-4,250,"Dallas, TX",,0,0
 5158988,164,Dyzier Carter,0,WR,Fr.,5-11,185,"Louisa, VA",,0,0
 5158995,2483,Jalen Lott,10,WR,Fr.,6-0,180,"Frisco, TX",,0,0
+5158996,97,Briggs Cherry,10,QB,Fr.,6-4,215,"Cookeville, TN",,0,0
 5158998,245,Aaron Gregory,3,WR,Fr.,6-2,191,"Augusta, GA",,0,0
 5159002,2579,J'Zavien Currence,14,DB,Fr.,6-4,215,"Rock Hill, SC",,0,0
 5159003,142,Jayden McGregory,28,S,Fr.,6-2,198,"West Des Moines, IA",,0,0
@@ -7374,6 +7377,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5183808,202,Dedaunte Scott,12,S,So.,6-0,185,"Kennedale, TX",,0,0
 5183922,84,Jamar Owens,16,DB,Fr.,6-0,177,"Jonesboro, GA",,0,0
 5183931,12,Swayde Griffin,28,CB,So.,6-2,200,"Lago Vista, TX",,0,0
+5184165,2,Nykahi Davenport,24,RB,So.,6-0,212,"Roswell, GA",,0,0
 5184466,47,Semaj Pierre,2,WR,So.,5-8,177,"Baton Rouge, LA",,0,0
 5184501,2169,Alex Perry,25,RB,Jr.,5-10,205,"Kennesaw, GA",,0,0
 5184576,2579,Drew Collins,27,DE,So.,6-2,246,"Birmingham, AL",,0,0
@@ -7701,6 +7705,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5200109,2633,Sidney Walton,23,DB,So.,6-1,197,"Moody, AL",,0,0
 5200189,150,Kaleb Lanier,28,CB,Fr.,6-0,190,"Decatur, GA",,0,0
 5200190,2649,Walter Moses,11,QB,Fr.,6-4,190,"Perry, OH",,0,0
+5200368,97,Jaydin Broadnax,21,DB,Fr.,6-3,190,"Boca Raton, FL",,0,0
 5200373,108,Judge Nash,4,WR,Fr.,6-1,170,"Vallejo, CA",,0,0
 5200374,2579,Donovan Murph,6,WR,So.,6-2,199,"Irmo, SC",,0,0
 5200376,202,Reilarean Phillips,42,DB,Fr.,6-0,210,"Houston, TX",,0,0
@@ -8394,6 +8399,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5219019,189,Josira Andrews,26,CB,So.,5-10,180,"Brooklyn, NY",,0,0
 5219022,2572,Laquan Robinson,12,DB,Sr.,6-1,210,"Greenville, AL",,0,0
 5219025,142,Kensley Louidor-Faustin,7,S,Jr.,5-11,190,"Naples, FL",,0,0
+5219026,2,Cade Carlson,32,S,So.,6-1,210,"Eads, TN",,0,0
 5219033,328,Seth Wilfred,56,OL,Jr.,6-6,300,"Las Vegas, NV",,0,0
 5219035,290,Cam King,12,WR,Jr.,6-0,200,"Ocala, FL",,0,0
 5219036,55,Dylan Gentry,5,WR,So.,5-9,160,"Phenix City, AL",,0,0
