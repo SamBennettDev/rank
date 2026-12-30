@@ -1134,6 +1134,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 4870938,41,Joshua Mickens,52,DE,Sr.,6-3,255,"Indianapolis, IN",,0,0
 4870941,58,Cameron Seldon,0,WR,Sr.,6-1,220,"Browns Store, VA",,0,0
 4870944,183,Chris Peal,12,DB,Jr.,6-1,200,"Charlotte, NC",,0,0
+4870945,228,Harris Sewell,55,OL,Sr.,6-4,310,"Odessa, TX",,0,0
 4870947,2464,JaSire Peterson,55,DL,Jr.,6-4,285,"Union City, NJ",,0,0
 4870950,194,Jason Moore,94,DT,Sr.,6-6,316,"Fort Washington, MD",,0,0
 4870951,151,Jaquaize Pettaway,19,WR,Sr.,5-10,194,"Houston, TX",,0,0
@@ -3297,6 +3298,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5087303,228,C.J. Wesley,23,DE,Sr.,6-2,245,"West Orange, NJ",,0,0
 5087310,47,J. Augustus Olidge,32,DB,Sr.,6-2,195,"Atlanta, GA",,0,0
 5087319,2582,Timothy Artis Jr.,55,OL,Sr.,6-4,315,"Charlotte, NC",,0,0
+5087328,2483,Derrick Brown Jr.,91,DL,Sr.,6-5,300,"Fort Washington, MD",,0,0
 5087352,160,Elijah Tarlton,31,DL,Sr.,6-3,240,"Chantilly, VA",,0,0
 5087353,119,Jordan Sampson,93,DL,Sr.,6-4,230,"Severn, MD",,0,0
 5087357,2627,DeAndre Buchannon,9,WR,Sr.,5-10,175,"Atlanta, GA",,0,0
@@ -7778,6 +7780,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5207658,239,Bo Onu,21,S,So.,6-0,210,"Carrollton, TX",,0,0
 5207659,2306,Weston Polk,44,LB,So.,6-1,221,"Coppell, TX",,0,0
 5207782,9,Julian Hugo,98,DL,Fr.,6-4,275,"Cibolo, TX",,0,0
+5207789,248,Isaiah Broughton,55,DL,Fr.,6-4,340,"Houston, TX",,0,0
 5207794,248,Chance Bryant,45,DL,So.,6-2,255,"Fulshear, TX",,0,0
 5207795,2534,London Deyon,14,TE,So.,6-4,235,"Galveston, TX",,0,0
 5207797,204,Niklas Fisher,99,LB,Fr.,6-4,260,"Cypress, TX",,0,0
@@ -11307,6 +11310,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5291188,2698,Brody Jones,16,WR,Fr.,5-10,163,"Daphne, AL",,0,0
 5291633,2348,Ashton Dawson,96,DL,Fr.,6-2,285,"Shreveport, LA",,0,0
 5291661,2032,Dallas Boozer,81,WR,Fr.,6-2,175,"Prosper, TX",,0,0
+5291690,197,Broderick Vehrs,8,QB,Fr.,5-11,205,"Gilbert, AZ",,0,0
 5291691,151,David Coleman Jr.,28,DB,Fr.,5-11,165,"Kingsland, GA",,0,0
 5291698,150,Tyson Sanford,26,CB,Fr.,5-11,195,"Suwanee, GA",,0,0
 5291700,21,Koi Taiese,52,DL,Fr.,6-3,315,"Oakland, CA",,0,0
@@ -14010,6 +14014,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5333436,142,Preston Hatfield,28,RB,Fr.,5-9,170,"Lee's Summit, MO",,0,0
 5333528,242,Seth Brown,32,S,Fr.,6-0,180,"Valdosta, GA",,0,0
 5334129,2655,Dylan Brasher,28,LB,Fr.,6-2,218,"Dripping Springs, TX",,0,0
+5334131,197,Dayvon Standard,19,WR,Fr.,6-4,185,"Goodyear, AZ",,0,0
 5334186,2247,Eli Richards,94,DT,Fr.,6-2,300,"Hoschton, GA",,0,0
 5334190,256,Trey Gibson,33,CB,Fr.,6-1,190,"King Of Prussia, PA",,0,0
 5334229,2050,AJ Seymour,42,TE,Fr.,6-4,235,"Brookfield, WI",,0,0
