@@ -592,6 +592,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 4718461,16,Miles Bailey,55,DL,Sr.,6-4,297,"Vallejo, CA",,0,0
 4718462,66,Caden Crawford,92,DE,Sr.,6-4,251,"Lansing, KS",,0,0
 4718463,183,Cornell Perry,19,DB,Sr.,6-1,190,"Brownstown, MI",,0,0
+4720942,96,Coleton Price,72,OL,Sr.,6-3,308,"Bowie, TX",,0,0
 4720950,278,Jahzon Jacks,6,DL,Sr.,6-4,260,"East Palo Alto, CA",,0,0
 4722881,2509,CJ Madden,8,DE,Sr.,6-4,270,"Ellenwood, GA",,0,0
 4726007,142,Marquis Gracial,3,DT,Sr.,6-4,315,"St. Louis, MO",,0,0
@@ -3568,6 +3569,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5092504,145,Lucas Carneiro,17,PK,Sr.,5-11,195,"Cornelius, NC",,0,0
 5092546,248,Jaden Yates,1,LB,Sr.,6-1,225,"Columbus, OH",,0,0
 5092568,2441,Chris Hudson,2,DB,,,,,,0,0
+5092608,213,Blaise Sokach-Minnick,35,LS,Sr.,6-3,216,"West Pittston, PA",,0,0
 5092615,48,Sam Siafa,88,DE,Sr.,6-4,300,"Downingtown, PA",,0,0
 5092616,2329,Andrew Sharga,40,DL,Sr.,6-5,255,"Northampton, PA",,0,0
 5092663,119,Jarvis Jones,12,WR,Jr.,6-2,185,"Jersey City, NJ",,0,0
@@ -6520,6 +6522,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5159013,130,Salesi Moa,12,WR,Fr.,6-2,186,"Ogden, UT",,0,0
 5159015,26,Kenneth Moore III,81,WR,Fr.,5-10,172,"Stockton, CA",,0,0
 5159016,38,Julian Lewis,10,QB,So.,6-1,190,"Carrollton, GA",,0,0
+5159017,96,Denairius Gray,13,WR,Fr.,6-2,181,"Boynton Beach, FL",,0,0
 5159018,2065,Joel Morris,2,QB,Fr.,6-3,210,"Lakeland, FL",,0,0
 5159019,8,Tay Lockett,22,DB,Fr.,6-0,185,"San Diego, CA",,0,0
 5159020,120,Damon Hall Jr.,16,TE,Fr.,6-5,208,"Baltimore, MD",,0,0
@@ -10704,6 +10707,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5243947,68,Bol Bol,91,LB,So.,6-4,240,"Brooks, AB",,0,0
 5244023,2247,Qwantavius Wiggins,24,RB,Fr.,5-11,200,"Fairburn, GA",,0,0
 5244503,221,Reston Lehman,58,DL,Fr.,6-4,235,"Mcmurray, PA",,0,0
+5244730,96,Matt Ponatoski,9,QB,Fr.,6-1,205,"Cincinnati, OH",,0,0
 5244731,135,Roman Voss,4,TE,Fr.,6-4,235,"Lakefield, MN",,0,0
 5244755,195,Levi Davis,7,QB,Fr.,6-0,190,"Lewis Center, OH",,0,0
 5244757,202,Xavier Green,88,WR,Fr.,5-10,165,"The Colony, TX",,0,0
