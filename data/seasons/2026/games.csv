@@ -1651,8 +1651,8 @@ id,season,week,season_type,start_date,neutral_site,completed,home_id,home_team,h
 401874427,2026,1,postseason,2026-12-30T16:30:00.000Z,true,true,2,Auburn,61,97,Louisville,17
 401874428,2026,1,postseason,2026-12-30T20:00:00.000Z,true,true,96,Kentucky,20,213,Penn State,27
 401874429,2026,1,postseason,2026-12-31T17:00:00.000Z,true,true,158,Nebraska,22,57,Florida,18
-401874430,2026,1,postseason,2026-12-31T20:45:00.000Z,true,false,145,Ole Miss,,30,USC,
-401874431,2026,1,postseason,2027-01-01T00:30:00.000Z,true,false,142,Missouri,,239,Baylor,
+401874430,2026,1,postseason,2026-12-31T20:45:00.000Z,true,true,145,Ole Miss,35,30,USC,24
+401874431,2026,1,postseason,2027-01-01T00:30:00.000Z,true,true,142,Missouri,31,239,Baylor,28
 401874432,2026,1,postseason,2027-01-02T17:00:00.000Z,true,false,275,Wisconsin,,201,Oklahoma,
 401874433,2026,1,postseason,2027-01-02T20:30:00.000Z,true,false,2348,Louisiana Tech,,235,Memphis,
 401891330,2026,12,regular,2026-11-21T19:00:00.000Z,false,true,253,Southern Utah,65,2130,Chicago State,3

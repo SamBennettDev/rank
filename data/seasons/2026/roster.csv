@@ -2121,6 +2121,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5077311,2440,Poasa Utu,11,LB,Jr.,6-0,230,"Arlington, TX",,0,0
 5077339,276,Caleb Clark-Glover,0,DB,Jr.,5-11,187,"Cincinnati, OH",,0,0
 5077340,36,Cleto Chol,52,DL,Sr.,6-6,270,"Lynn, MA",,0,0
+5077341,239,Daemian Wimberly,53,DE,Sr.,6-4,263,"Austin, TX",,0,0
 5077358,324,Wyatt Gedeon,34,LB,Sr.,6-1,230,"Avon Lake, OH",,0,0
 5077368,151,Jonathan Akins,21,DB,Sr.,5-11,199,"Madison, FL",,0,0
 5077369,2117,Jamari Allen,21,DB,Jr.,6-0,170,"Detroit, MI",,0,0
@@ -2567,6 +2568,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5081134,292,Malachi Lane,5,RB,Sr.,6-0,220,"San Antonio, TX",,0,0
 5081147,2504,Jalen O'Neal,15,CB,Jr.,6-4,180,"Manvel, TX",,0,0
 5081159,97,Nick Keller,98,PK,Sr.,6-1,200,"Hebron, KY",,0,0
+5081163,142,Anthony Favrow,31,RB,Sr.,5-8,198,"San Clemente, CA",,0,0
 5081172,276,Xayvion Turner-Bradshaw,5,WR,Sr.,5-10,166,"Bluefield, VA",,0,0
 5081186,197,Trip White,30,LB,Sr.,6-3,234,"Little Rock, AR",,0,0
 5081197,328,Grady Brosterhous,9,QB,Sr.,6-3,210,"Charlotte, NC",,0,0
@@ -4535,6 +4537,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5141742,2579,Jabree Coleman,21,RB,Fr.,6-1,215,"Darby Township, PA",,0,0
 5141744,201,Jack Van Dorselaer,88,TE,So.,6-4,250,"Southlake, TX",,0,0
 5141745,96,Tavion Wallace,25,LB,So.,6-1,241,"Jesup, GA",,0,0
+5141746,239,Jacorey Watson,20,RB,So.,5-10,195,"Pearland, TX",,0,0
 5141747,57,Jalen Wiggins,49,DL,So.,6-5,271,"Tallahassee, FL",,0,0
 5141750,228,Ari Watford,17,DE,So.,6-5,240,"Norfolk, VA",,0,0
 5141754,277,Armoni Weaver-Bomar,25,WR,Fr.,5-9,170,"Spartanburg, SC",,0,0
@@ -5033,6 +5036,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5149004,2247,Kyle Washington,4,WR,So.,5-8,175,"Hollywood, FL",,0,0
 5149006,2509,Evans Chuba,1,QB,So.,6-4,220,"Montreal, PQ",,0,0
 5149007,197,Miles Coleman,1,WR,Jr.,5-6,158,"Austin, TX",,0,0
+5149008,142,Gavin Hoffman,88,TE,Jr.,6-5,245,"Leawood, KS",,0,0
 5149009,239,Kyland Reed,10,LB,Jr.,6-1,222,"Arlington, TX",,0,0
 5149056,2117,Jadyn Glasser,5,QB,Fr.,6-3,245,"Tampa, FL",,0,0
 5149057,2132,Chidera Otutu,11,DL,Jr.,6-1,300,"Pflugerville, TX",,0,0
@@ -6713,6 +6717,7 @@ id,team_id,name,jersey,position,year,height,weight,hometown,high_school,games_pl
 5160466,2636,Donald Quaite Jr.,90,DL,Jr.,6-6,340,"Cedar Hill, TX",,0,0
 5160469,30,Trent Mosley,4,WR,Fr.,5-10,180,"Chicago, IL",,0,0
 5160470,356,Cameron Thomas,8,LB,Fr.,6-0,220,"Cincinnati, OH",,0,0
+5160471,239,Quinn Murphy,13,QB,Fr.,6-3,209,"Argyle, TX",,0,0
 5160472,87,Javian Osborne,26,RB,Fr.,5-9,200,"Forney, TX",,0,0
 5160479,120,Cam Brickle II,10,DL,Fr.,6-2,307,"Philadelphia, PA",,0,0
 5160481,194,Simeon Caldwell,28,S,Fr.,6-2,210,"Jacksonville, FL",,0,0

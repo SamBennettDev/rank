@@ -183,6 +183,11 @@
           "id": "week-16",
           "label": "Week 16",
           "final": true
+        },
+        {
+          "id": "week-17",
+          "label": "Week 17",
+          "final": false
         }
       ]
     }
