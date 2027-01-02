@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "season": "2026",
-  "snapshot": {"id":"postseason","label":"Postseason","throughWeek":15,"includePostseason":true,"asOf":"2027-01-02T03:00:00.000Z","status":{"final":false,"games":19,"completed":14,"notPlayed":0,"pending":[{"id":401874321,"startDate":"2027-01-02T01:00:00.000Z","homeId":154,"homeTeam":"Wake Forest","awayId":251,"awayTeam":"Texas"},{"id":401874432,"startDate":"2027-01-02T17:00:00.000Z","homeId":275,"homeTeam":"Wisconsin","awayId":201,"awayTeam":"Oklahoma"},{"id":401874433,"startDate":"2027-01-02T20:30:00.000Z","homeId":2348,"homeTeam":"Louisiana Tech","awayId":235,"awayTeam":"Memphis"},{"id":401923399,"startDate":"2027-01-02T21:30:00.000Z","homeId":2449,"homeTeam":"North Dakota State","awayId":195,"awayTeam":"Ohio"},{"id":401874395,"startDate":"2027-01-03T00:30:00.000Z","homeId":99,"homeTeam":"LSU","awayId":66,"awayTeam":"Iowa State"}]}},
+  "snapshot": {"id":"postseason","label":"Postseason","throughWeek":15,"includePostseason":true,"asOf":"2027-01-02T03:00:00.000Z","status":{"final":false,"games":19,"completed":14,"notPlayed":0,"pending":[{"id":401874432,"startDate":"2027-01-02T17:00:00.000Z","homeId":275,"homeTeam":"Wisconsin","awayId":201,"awayTeam":"Oklahoma"},{"id":401874321,"startDate":"2027-01-02T21:00:00.000Z","homeId":154,"homeTeam":"Wake Forest","awayId":251,"awayTeam":"Texas"},{"id":401874433,"startDate":"2027-01-02T21:00:00.000Z","homeId":2348,"homeTeam":"Louisiana Tech","awayId":235,"awayTeam":"Memphis"},{"id":401923399,"startDate":"2027-01-02T21:30:00.000Z","homeId":2449,"homeTeam":"North Dakota State","awayId":195,"awayTeam":"Ohio"},{"id":401874395,"startDate":"2027-01-03T00:30:00.000Z","homeId":99,"homeTeam":"LSU","awayId":66,"awayTeam":"Iowa State"}]}},
   "manifest": {
     "engine": "rank-engine-14",
     "algorithmVersion": "quality-springs-2-sor25-loo",
@@ -28,7 +28,7 @@
       "fcs"
     ],
     "teamsSha256": "13dba3e50b5e0832df8b423de09027ffa60c42bc411c2f93ccbb218e282cd557",
-    "gamesSha256": "8f6e7b44af53f7e8439317bc08961b8f079095212aa0f8293d2734dc3459d9c6",
+    "gamesSha256": "75e8af02c5e970b6f4383d63673a0394508844f281d67147a909474bec19632e",
     "playsSha256": "d630cdaef6e03ee8a9fd467882724c09c6f593cfa5b2c0dae21af2f11bb47e90",
     "snapsPerGame": 59.170792,
     "resumeBenchmarks": [
@@ -65,7 +65,8 @@
   },
   "predictions": [
     {"gameId":401874432,"home":275,"away":201,"startDate":"2027-01-02T17:00:00.000Z","neutralSite":true,"strengthEdge":-1.11066,"homeProbability":0.469774,"provisional":false},
-    {"gameId":401874433,"home":2348,"away":235,"startDate":"2027-01-02T20:30:00.000Z","neutralSite":true,"strengthEdge":0.450787,"homeProbability":0.512281,"provisional":false},
+    {"gameId":401874321,"home":154,"away":251,"startDate":"2027-01-02T21:00:00.000Z","neutralSite":true,"strengthEdge":-3.968031,"homeProbability":0.393534,"provisional":false},
+    {"gameId":401874433,"home":2348,"away":235,"startDate":"2027-01-02T21:00:00.000Z","neutralSite":true,"strengthEdge":0.450787,"homeProbability":0.512281,"provisional":false},
     {"gameId":401923399,"home":2449,"away":195,"startDate":"2027-01-02T21:30:00.000Z","neutralSite":true,"strengthEdge":9.259375,"homeProbability":0.732863,"provisional":false},
     {"gameId":401874395,"home":99,"away":66,"startDate":"2027-01-03T00:30:00.000Z","neutralSite":true,"strengthEdge":11.581779,"homeProbability":0.779425,"provisional":false},
     {"gameId":401934117,"home":147,"away":2571,"startDate":"2027-01-12T00:30:00.000Z","neutralSite":true,"strengthEdge":0.074903,"homeProbability":0.502041,"provisional":false},

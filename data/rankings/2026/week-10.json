@@ -28,7 +28,7 @@
       "fcs"
     ],
     "teamsSha256": "13dba3e50b5e0832df8b423de09027ffa60c42bc411c2f93ccbb218e282cd557",
-    "gamesSha256": "8f6e7b44af53f7e8439317bc08961b8f079095212aa0f8293d2734dc3459d9c6",
+    "gamesSha256": "75e8af02c5e970b6f4383d63673a0394508844f281d67147a909474bec19632e",
     "playsSha256": "d630cdaef6e03ee8a9fd467882724c09c6f593cfa5b2c0dae21af2f11bb47e90",
     "snapsPerGame": 58.731657,
     "resumeBenchmarks": [
@@ -467,9 +467,9 @@
     {"gameId":401874431,"home":142,"away":239,"startDate":"2027-01-01T00:30:00.000Z","neutralSite":true,"strengthEdge":-0.200131,"homeProbability":0.494547,"provisional":false},
     {"gameId":401874320,"home":87,"away":2294,"startDate":"2027-01-01T17:00:00.000Z","neutralSite":true,"strengthEdge":7.759386,"homeProbability":0.699666,"provisional":false},
     {"gameId":401874342,"home":61,"away":252,"startDate":"2027-01-01T21:00:00.000Z","neutralSite":true,"strengthEdge":9.624692,"homeProbability":0.740585,"provisional":false},
-    {"gameId":401874321,"home":154,"away":251,"startDate":"2027-01-02T01:00:00.000Z","neutralSite":true,"strengthEdge":-5.714991,"homeProbability":0.349125,"provisional":false},
     {"gameId":401874432,"home":275,"away":201,"startDate":"2027-01-02T17:00:00.000Z","neutralSite":true,"strengthEdge":0.02542,"homeProbability":0.500693,"provisional":false},
-    {"gameId":401874433,"home":2348,"away":235,"startDate":"2027-01-02T20:30:00.000Z","neutralSite":true,"strengthEdge":-0.113271,"homeProbability":0.496914,"provisional":false},
+    {"gameId":401874321,"home":154,"away":251,"startDate":"2027-01-02T21:00:00.000Z","neutralSite":true,"strengthEdge":-5.714991,"homeProbability":0.349125,"provisional":false},
+    {"gameId":401874433,"home":2348,"away":235,"startDate":"2027-01-02T21:00:00.000Z","neutralSite":true,"strengthEdge":-0.113271,"homeProbability":0.496914,"provisional":false},
     {"gameId":401923399,"home":2449,"away":195,"startDate":"2027-01-02T21:30:00.000Z","neutralSite":true,"strengthEdge":7.982153,"homeProbability":0.704743,"provisional":false},
     {"gameId":401874395,"home":99,"away":66,"startDate":"2027-01-03T00:30:00.000Z","neutralSite":true,"strengthEdge":14.989427,"homeProbability":0.836679,"provisional":false},
     {"gameId":401934117,"home":147,"away":2571,"startDate":"2027-01-12T00:30:00.000Z","neutralSite":true,"strengthEdge":-0.421639,"homeProbability":0.488513,"provisional":false},
