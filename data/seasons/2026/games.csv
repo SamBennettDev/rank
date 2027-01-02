@@ -1622,7 +1622,7 @@ id,season,week,season_type,start_date,neutral_site,completed,home_id,home_team,h
 401874301,2026,1,postseason,2027-01-16T00:30:00.000Z,true,false,254,Utah,,87,Notre Dame,
 401874320,2026,1,postseason,2027-01-01T17:00:00.000Z,true,true,87,Notre Dame,34,2294,Iowa,21
 401874321,2026,1,postseason,2027-01-02T01:00:00.000Z,true,false,154,Wake Forest,,251,Texas,
-401874342,2026,1,postseason,2027-01-01T21:00:00.000Z,true,false,61,Georgia,,252,BYU,
+401874342,2026,1,postseason,2027-01-01T21:00:00.000Z,true,true,61,Georgia,31,252,BYU,15
 401874395,2026,1,postseason,2027-01-03T00:30:00.000Z,true,false,99,LSU,,66,Iowa State,
 401874396,2026,1,postseason,2026-12-31T19:00:00.000Z,true,true,26,UCLA,30,2567,SMU,0
 401874403,2026,1,postseason,2026-12-15T22:30:00.000Z,true,true,202,Tulsa,29,338,Kennesaw State,23
